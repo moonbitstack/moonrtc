@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/asgi"
+
+import {
+  "moonbitstack/moonasgi/spec",
+  "moonbitstack/moonrtc/whip",
+}
+
+// Values
+pub fn as_app(@whip.SignalingServer, on_ws_message? : (String) -> String) -> @spec.AsgiApplication
+
+pub fn signaling_to_asgi(@whip.SignalingServer, on_ws_message? : (String) -> String) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
+
+pub fn whip_to_asgi(@whip.SignalingServer) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,7 @@
+// RFC 9725 WebRTC-HTTP Ingestion Protocol (WHIP) & WHEP signaling:
+// https://datatracker.ietf.org/doc/html/rfc9725
+import {
+  "moonbitstack/moonasgi/http" @asgi_http,
+  "moonbitstack/moonrtc/sdp",
+  "moonbitlang/core/encoding/utf8",
+}

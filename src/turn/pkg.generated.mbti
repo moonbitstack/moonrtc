@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/turn"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+  "moonbitstack/moonrtc/stun",
+}
+
+// Values
+pub fn allocate_request(Bytes, lifetime? : UInt32) -> @stun.Message
+
+pub fn create_permission_request(Bytes, @moonip.AddrPort) -> @stun.Message
+
+pub fn decode_channel_data(BytesView) -> ChannelData?
+
+pub fn encode_channel_data(ChannelData) -> Bytes
+
+pub fn refresh_request(Bytes, UInt32) -> @stun.Message
+
+pub fn send_indication(Bytes, @moonip.AddrPort, Bytes) -> @stun.Message
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChannelData {
+  channel : Int32
+  payload : Bytes
+}
+
+// Type aliases
+
+// Traits

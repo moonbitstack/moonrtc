@@ -1,0 +1,39 @@
+///|
+test "RTP and RTCP roundtrip" {
+  let pkt : @rtp.Packet = {
+    header: {
+      marker: true,
+      payload_type: 96,
+      seq: 42,
+      timestamp: 90000U,
+      ssrc: 0x12345678U,
+      csrc: [],
+    },
+    payload: b"\xaa\xbb\xcc\xdd",
+  }
+  let wire = pkt.encode()
+  let dec = @rtp.Packet::decode(wire)
+  assert_eq(dec, pkt)
+
+  let sr = @rtp.SenderReport(
+    ssrc=0x12345678U,
+    ntp_hi=1U,
+    ntp_lo=2U,
+    rtp_ts=90000U,
+    packets=10U,
+    octets=1000U,
+  )
+  assert_eq(@rtp.RtcpPacket::decode(sr.encode()), sr)
+
+  let nack = @rtp.Nack(sender_ssrc=1U, media_ssrc=2U, pid=100, blp=0x0003)
+  assert_eq(@rtp.RtcpPacket::decode(nack.encode()), nack)
+}
+
+///|
+test "SeqTracker handles wrap-around" {
+  let tr = @rtp.SeqTracker::new()
+  assert_eq(tr.update(65534), 65534UL)
+  assert_eq(tr.update(65535), 65535UL)
+  assert_eq(tr.update(0), 65536UL)
+  assert_eq(tr.update(1), 65537UL)
+}

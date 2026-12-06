@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/moonip",
+  "moonbitstack/moonrtc",
+  "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moontls/srtp" @moontls_srtp,
+}
+
+pkgtype(kind: "executable")

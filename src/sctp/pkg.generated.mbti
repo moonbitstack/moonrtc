@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/sctp"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SctpError {
+  Truncated
+  BadChecksum
+  InvalidChunk
+}
+pub impl Show for SctpError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AssocState {
+  Closed
+  CookieWait
+  CookieEchoed
+  Established
+}
+
+pub struct Association {
+  local_port : Int32
+  remote_port : Int32
+  local_vtag : UInt32
+  mut remote_vtag : UInt32
+  mut next_tsn : UInt32
+  mut peer_cum_tsn : UInt32
+  stream_seqs : Map[Int32, Int32]
+  mut state : AssocState
+  received : Array[ReceivedData]
+}
+pub fn Association::drain_received(Self) -> Array[ReceivedData]
+pub fn Association::handle_packet(Self, BytesView) -> Array[Bytes] raise SctpError
+pub fn Association::initiate(Self) -> Bytes
+pub fn Association::new(local_port? : Int32, remote_port? : Int32, local_vtag? : UInt32, initial_tsn? : UInt32) -> Self
+pub fn Association::send(Self, Int32, UInt32, Bytes, unordered? : Bool) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Chunk {
+  Data(flags~ : Byte, tsn~ : UInt32, stream_id~ : Int32, seq~ : Int32, ppid~ : UInt32, payload~ : Bytes)
+  Init(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32)
+  InitAck(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32, cookie~ : Bytes)
+  Sack(cum_tsn_ack~ : UInt32, a_rwnd~ : UInt32)
+  Heartbeat(info~ : Bytes)
+  HeartbeatAck(info~ : Bytes)
+  Abort
+  Shutdown(cum_tsn_ack~ : UInt32)
+  ShutdownAck
+  CookieEcho(cookie~ : Bytes)
+  CookieAck
+  ForwardTsn(new_cum_tsn~ : UInt32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Packet {
+  src_port : Int32
+  dst_port : Int32
+  vtag : UInt32
+  chunks : Array[Chunk]
+}
+pub fn Packet::decode(BytesView) -> Self raise SctpError
+pub fn Packet::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReceivedData {
+  stream_id : Int32
+  ppid : UInt32
+  payload : Bytes
+}
+
+// Type aliases
+
+// Traits

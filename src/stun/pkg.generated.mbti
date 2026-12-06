@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/stun"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+}
+
+// Values
+pub fn decode(BytesView) -> Message raise StunError
+
+pub fn encode(Message, integrity_key? : BytesView, with_fingerprint? : Bool) -> Bytes
+
+pub let fingerprint_xor : UInt32
+
+pub let magic_cookie : UInt32
+
+pub fn verify_fingerprint(BytesView) -> Bool
+
+pub fn verify_integrity(BytesView, BytesView) -> Bool
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror StunError {
+  Truncated
+  BadHeader
+  BadAttribute(Int32)
+  InvalidAddress
+}
+pub impl Show for StunError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Attr {
+  MappedAddress(@moonip.AddrPort)
+  XorMappedAddress(@moonip.AddrPort)
+  Username(String)
+  MessageIntegrity(Bytes)
+  ErrorCode(Int32, String)
+  Realm(String)
+  Nonce(String)
+  XorPeerAddress(@moonip.AddrPort)
+  XorRelayedAddress(@moonip.AddrPort)
+  Lifetime(UInt32)
+  RequestedTransport(Byte)
+  Priority(UInt32)
+  UseCandidate
+  IceControlling(UInt64)
+  IceControlled(UInt64)
+  Fingerprint(UInt32)
+  Software(String)
+  Other(Int32, Bytes)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Class {
+  Request
+  Indication
+  SuccessResponse
+  ErrorResponse
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Message {
+  class : Class
+  method_ : Method
+  tx_id : Bytes
+  attrs : Array[Attr]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Method {
+  Binding
+  Allocate
+  Refresh
+  Send
+  Data
+  CreatePermission
+  ChannelBind
+}
+
+// Type aliases
+
+// Traits

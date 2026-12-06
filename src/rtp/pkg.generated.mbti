@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/rtp"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn header_len(BytesView) -> Int32 raise RtpError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror RtpError {
+  Truncated
+  BadVersion(Int32)
+}
+pub impl Show for RtpError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Header {
+  marker : Bool
+  payload_type : Int32
+  seq : Int32
+  timestamp : UInt32
+  ssrc : UInt32
+  csrc : Array[UInt32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Packet {
+  header : Header
+  payload : Bytes
+}
+pub fn Packet::decode(BytesView) -> Self raise RtpError
+pub fn Packet::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RtcpPacket {
+  SenderReport(ssrc~ : UInt32, ntp_hi~ : UInt32, ntp_lo~ : UInt32, rtp_ts~ : UInt32, packets~ : UInt32, octets~ : UInt32)
+  ReceiverReport(ssrc~ : UInt32)
+  Bye(ssrcs~ : Array[UInt32])
+  Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)
+  Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)
+}
+pub fn RtcpPacket::decode(BytesView) -> Self raise RtpError
+pub fn RtcpPacket::encode(Self) -> Bytes
+
+pub struct SeqTracker {
+  mut initialized : Bool
+  mut max_seq : Int32
+  mut roc : UInt32
+}
+pub fn SeqTracker::estimate_index(Self, Int32) -> UInt64
+pub fn SeqTracker::new() -> Self
+pub fn SeqTracker::update(Self, Int32) -> UInt64
+
+// Type aliases
+
+// Traits

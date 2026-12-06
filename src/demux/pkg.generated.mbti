@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/demux"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn classify(BytesView) -> PacketKind
+
+pub fn is_rtcp(BytesView) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PacketKind {
+  Stun
+  TurnChannel
+  Dtls
+  RtpRtcp
+  Unknown
+}
+pub impl Show for PacketKind
+
+// Type aliases
+
+// Traits

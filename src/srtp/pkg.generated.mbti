@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/srtp"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrtc/rtp",
+}
+
+// Values
+pub fn derive_key(BytesView, BytesView, Byte, Int32) -> Bytes raise SrtpError
+
+pub fn derive_session_keys(@moonbitstack/moontls/srtp.Profile, BytesView, BytesView, is_srtcp? : Bool) -> SessionKeys raise SrtpError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SrtpError {
+  InvalidKey
+  InvalidPacket
+  AuthFailed
+  Replay
+}
+pub impl Show for SrtpError
+
+// Types and methods
+pub struct Context {
+  profile : @moonbitstack/moontls/srtp.Profile
+  rtp_keys : SessionKeys
+  rtcp_keys : SessionKeys
+  tracker : @rtp.SeqTracker
+  mut srtcp_index : UInt32
+}
+pub fn Context::from_dtls_keys(@moonbitstack/moontls/srtp.Profile, @moonbitstack/moontls/srtp.Keys, Bool) -> Self raise SrtpError
+pub fn Context::new(@moonbitstack/moontls/srtp.Profile, BytesView, BytesView) -> Self raise SrtpError
+pub fn Context::protect_rtcp(Self, BytesView) -> Bytes raise SrtpError
+pub fn Context::protect_rtp(Self, BytesView) -> Bytes raise SrtpError
+pub fn Context::unprotect_rtcp(Self, BytesView) -> Bytes raise SrtpError
+pub fn Context::unprotect_rtp(Self, BytesView) -> Bytes raise SrtpError
+
+#derive(Eq, @debug.Debug)
+pub struct SessionKeys {
+  cipher_key : Bytes
+  auth_key : Bytes
+  cipher_salt : Bytes
+}
+
+// Type aliases
+
+// Traits

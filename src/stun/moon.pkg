@@ -1,0 +1,9 @@
+// RFC 5389 & RFC 8489 Session Traversal Utilities for NAT (STUN):
+// https://datatracker.ietf.org/doc/html/rfc8489
+import {
+  "moonbitstack/mooncrypt/hash/sha1",
+  "moonbitstack/mooncrypt/mac/hmac",
+  "moonbitstack/mooncrypt/sum/crc32",
+  "moonbitstack/moonip",
+  "moonbitlang/core/encoding/utf8",
+}

@@ -1,0 +1,6 @@
+// RFC 8832 WebRTC Data Channel Establishment Protocol (DCEP):
+// https://datatracker.ietf.org/doc/html/rfc8832
+import {
+  "moonbitstack/moonrtc/sctp",
+  "moonbitlang/core/encoding/utf8",
+}

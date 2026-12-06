@@ -1,0 +1,90 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/ice"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+  "moonbitstack/moonrtc/sdp",
+}
+
+// Values
+pub fn candidate_priority(CandidateType, local_pref? : UInt32, component? : Int32) -> UInt32
+
+pub fn pair_priority(UInt32, UInt32) -> UInt64
+
+// Errors
+
+// Types and methods
+pub struct Agent {
+  role : Role
+  local_creds : @sdp.IceCreds
+  mut remote_creds : @sdp.IceCreds?
+  tie_breaker : UInt64
+  local_candidates : Array[Candidate]
+  remote_candidates : Array[Candidate]
+  pairs : Array[CandidatePair]
+  mut state : IceState
+}
+pub fn Agent::add_local_candidate(Self, Candidate) -> Unit
+pub fn Agent::add_remote_candidate(Self, Candidate) -> Unit
+pub fn Agent::build_check(Self, Int32, Bytes, nominate? : Bool) -> Bytes?
+pub fn Agent::handle_stun(Self, BytesView, @moonip.AddrPort) -> Bytes?
+pub fn Agent::new(Role, @sdp.IceCreds, tie_breaker? : UInt64) -> Self
+pub fn Agent::selected_pair(Self) -> CandidatePair?
+pub fn Agent::set_remote_creds(Self, @sdp.IceCreds) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Candidate {
+  foundation : String
+  component : Int32
+  addr : @moonip.AddrPort
+  typ : CandidateType
+  priority : UInt32
+}
+pub fn Candidate::from_sdp(@sdp.CandidateLine) -> Self?
+pub fn Candidate::to_sdp(Self) -> @sdp.CandidateLine
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CandidatePair {
+  local_cand : Candidate
+  remote_cand : Candidate
+  priority : UInt64
+  mut state : PairState
+  mut nominated : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CandidateType {
+  Host
+  Srflx
+  Prflx
+  Relay
+}
+pub impl Show for CandidateType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IceState {
+  New
+  Checking
+  Connected
+  Completed
+  Failed
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PairState {
+  Waiting
+  InProgress
+  Succeeded
+  Failed
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Role {
+  Controlling
+  Controlled
+}
+
+// Type aliases
+
+// Traits

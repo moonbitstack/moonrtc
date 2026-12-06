@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/whip"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonasgi/http",
+  "moonbitstack/moonrtc/sdp",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EndpointKind {
+  Whip
+  Whep
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Resource {
+  id : String
+  kind : EndpointKind
+  offer_sdp : String
+  answer_sdp : String
+  mut etag : String
+  ice_fragments : Array[String]
+}
+
+pub struct SignalingServer {
+  resources : Map[String, Resource]
+  mut next_id : Int32
+  on_offer : (String, @sdp.SessionDesc, EndpointKind) -> @sdp.SessionDesc
+}
+pub fn SignalingServer::handle(Self, @http.Request) -> @http.Response
+pub fn SignalingServer::new((String, @sdp.SessionDesc, EndpointKind) -> @sdp.SessionDesc) -> Self
+pub fn SignalingServer::to_handler(Self) -> (@http.Request) -> @http.Response
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/dc"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrtc/sctp",
+}
+
+// Values
+pub fn encode_ack() -> Bytes
+
+pub fn is_ack(BytesView) -> Bool
+
+pub let ppid_binary : UInt32
+
+pub let ppid_dcep : UInt32
+
+pub let ppid_string : UInt32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChannelEvent {
+  channel_id : Int32
+  text : String?
+  binary : Bytes?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ChannelType {
+  Reliable
+  ReliableUnordered
+  PartialReliableRexmit
+  PartialReliableRexmitUnordered
+  PartialReliableTimed
+  PartialReliableTimedUnordered
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DataChannel {
+  id : Int32
+  label : String
+  protocol : String
+  channel_type : ChannelType
+  mut open : Bool
+}
+
+pub struct Manager {
+  assoc : @sctp.Association
+  channels : Map[Int32, DataChannel]
+  mut next_stream_id : Int32
+}
+pub fn Manager::new(@sctp.Association, Bool) -> Self
+pub fn Manager::open_channel(Self, String, protocol? : String, channel_type? : ChannelType) -> (DataChannel, Bytes)
+pub fn Manager::poll_events(Self) -> (Array[Bytes], Array[ChannelEvent])
+pub fn Manager::send_binary(Self, Int32, Bytes) -> Bytes
+pub fn Manager::send_text(Self, Int32, String) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpenMessage {
+  channel_type : ChannelType
+  priority : Int32
+  reliability_param : UInt32
+  label : String
+  protocol : String
+}
+pub fn OpenMessage::decode(BytesView) -> Self?
+pub fn OpenMessage::encode(Self) -> Bytes
+
+// Type aliases
+
+// Traits

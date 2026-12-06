@@ -1,0 +1,11 @@
+// ASGI 3.0 adapter for moonrtc WHIP/WHEP HTTP and WebSocket signaling:
+// https://asgi.readthedocs.io/en/latest/specs/main.html
+import {
+  "moonbitstack/moonasgi",
+  "moonbitstack/moonasgi/spec" @asgi_spec,
+  "moonbitstack/moonrtc/whip",
+}
+
+import {
+  "moonbitstack/moonasgi/http" @asgi_http,
+} for "test"

@@ -1,42 +1,20 @@
 # moonrtc
 
-WebRTC is not one protocol but a stack of them. This is that stack, with no
-socket in it.
+Pure MoonBit WebRTC protocol stack covering RFC 7983 demultiplexing, SDP, STUN, TURN, ICE, RTP/RTCP, SRTP/SRTCP, SCTP, DCEP DataChannels, WHIP/WHEP HTTP signaling, and `@moonasgi` ASGI 3.0 hosting.
 
-> **Status: planned.** The repository is set up; nothing is
-> implemented yet.
+## Packages
 
-Each layer is a package, each package takes bytes and hands back events, and
-whoever calls them owns the UDP socket and the event loop. Both sides of every
-layer are in scope — this answers a call as readily as it places one.
-
-| Package | Layer | Specification |
-|:--|:--|:--|
-| `sdp` | Session descriptions, the text both ends exchange to agree on media | [RFC 8866](https://www.rfc-editor.org/rfc/rfc8866) |
-| `stun` | Binding requests: what address the far side actually sees | [RFC 8489](https://www.rfc-editor.org/rfc/rfc8489) |
-| `turn` | Relaying, for when neither side can be reached directly | [RFC 8656](https://www.rfc-editor.org/rfc/rfc8656) |
-| `ice` | Candidate gathering, pairing and the connectivity check state machine | [RFC 8445](https://www.rfc-editor.org/rfc/rfc8445) |
-| `rtp` | Media packets and their sequencing | [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550) |
-| `rtcp` | The reports that drive retransmission and rate control | [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550) |
-| `srtp` | Encrypting those packets, with the ciphers taken from `mooncrypt` | [RFC 3711](https://www.rfc-editor.org/rfc/rfc3711) |
-| `sctp` | The data channel: an association carried over DTLS | [RFC 8831](https://www.rfc-editor.org/rfc/rfc8831), [RFC 4960](https://www.rfc-editor.org/rfc/rfc4960) |
-
-## What is deliberately elsewhere
-
-| Thing | Where it lives | Why |
-|:--|:--|:--|
-| DTLS handshake | [`moontls`](https://github.com/moonbitstack/moontls) | DTLS is TLS over datagrams; a second implementation would be a second thing to get wrong |
-| Ciphers and key derivation | [`mooncrypt`](https://github.com/moonbitstack/mooncrypt) | One algorithm to a package, used by everything here |
-| Opening the socket, running the loop | the server or the application | Every package here is I/O-free, which is what makes it testable |
-| Playlists, containers, ingest | [`moonmedia`](https://github.com/moonbitstack/moonmedia) | Segmented delivery is a different problem from a peer connection |
-| Audio and video codecs | nowhere — out of scope | This library carries media; it does not encode it |
-
-## Install
-
-```bash
-moon add moonbitstack/moonrtc
-```
-
-## Licence
-
-Apache-2.0. See [LICENSE](LICENSE).
+| Package | Purpose |
+| :---: | :---: |
+| `moonbitstack/moonrtc` | High-level `Peer` facade |
+| `moonbitstack/moonrtc/demux` | RFC 7983 first-byte demux |
+| `moonbitstack/moonrtc/sdp` | RFC 8866 / 8829 Offer/Answer SDP |
+| `moonbitstack/moonrtc/stun` | RFC 8489 STUN codec + HMAC/CRC32 |
+| `moonbitstack/moonrtc/turn` | RFC 8656 TURN & ChannelData framing |
+| `moonbitstack/moonrtc/ice` | RFC 8445 ICE agent & nomination |
+| `moonbitstack/moonrtc/rtp` | RFC 3550 / 4585 RTP & RTCP |
+| `moonbitstack/moonrtc/srtp` | RFC 3711 / 7714 SRTP & SRTCP |
+| `moonbitstack/moonrtc/sctp` | RFC 4960 / 8261 user-space SCTP |
+| `moonbitstack/moonrtc/dc` | RFC 8832 DataChannel (DCEP) |
+| `moonbitstack/moonrtc/whip` | RFC 9725 WHIP / WHEP signaling |
+| `moonbitstack/moonrtc/asgi` | ASGI 3.0 HTTP/WebSocket signaling app |

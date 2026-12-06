@@ -1,0 +1,11 @@
+// RFC 3711 & RFC 7714 Secure Real-time Transport Protocol (SRTP / SRTCP):
+// https://datatracker.ietf.org/doc/html/rfc3711
+import {
+  "moonbitstack/mooncrypt/aead/gcm",
+  "moonbitstack/mooncrypt/cipher/aes",
+  "moonbitstack/mooncrypt/cipher/mode",
+  "moonbitstack/mooncrypt/hash/sha1",
+  "moonbitstack/mooncrypt/mac/hmac",
+  "moonbitstack/moonrtc/rtp",
+  "moonbitstack/moontls/srtp" @moontls_srtp,
+}

@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/sdp"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn data_channel_sdp(IceCreds, Fingerprint, SetupRole, candidates? : Array[CandidateLine], mid? : String) -> SessionDesc
+
+pub fn encode(SessionDesc) -> String
+
+pub fn parse(StringView) -> SessionDesc raise SdpError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SdpError {
+  MalformedLine(String)
+  InvalidValue(String)
+}
+pub impl Show for SdpError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CandidateLine {
+  foundation : String
+  component : Int32
+  transport : String
+  priority : UInt32
+  address : String
+  port : Int32
+  typ : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Fingerprint {
+  alg : String
+  hash : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IceCreds {
+  ufrag : String
+  pwd : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaDesc {
+  kind : String
+  port : Int32
+  proto : String
+  formats : Array[String]
+  mid : String?
+  setup : SetupRole?
+  ice : IceCreds?
+  fingerprint : Fingerprint?
+  candidates : Array[CandidateLine]
+  rtpmaps : Array[(Int32, String)]
+  fmtps : Array[(Int32, String)]
+  attrs : Array[(String, String)]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionDesc {
+  version : Int32
+  origin : String
+  session_name : String
+  ice : IceCreds?
+  fingerprint : Fingerprint?
+  group_bundle : Array[String]
+  media : Array[MediaDesc]
+  attrs : Array[(String, String)]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SetupRole {
+  Actpass
+  Active
+  Passive
+}
+pub impl Show for SetupRole
+
+// Type aliases
+
+// Traits

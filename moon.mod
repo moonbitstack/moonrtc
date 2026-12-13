@@ -33,9 +33,5 @@ import {
   "moonbitstack/mooncrypt@0.5.3",
   "moonbitstack/moontls@0.10.5",
   "moonbitstack/moonasgi@0.12.0",
-  "moonbitstack/moonbase@0.5.2",
-  "moonbitstack/moonjson@0.5.2",
-  "moonbitstack/moonrand@0.2.2",
   "moonbitstack/moonip@0.2.2",
-  "moonbitstack/moonurl@0.3.2",
 }

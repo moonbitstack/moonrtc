@@ -47,3 +47,22 @@ test "RFC 5769 §2.1 STUN Binding Request test vector" {
   let decoded = @stun.decode(wire)
   assert_eq(decoded.attrs[1], @stun.Priority(1845494271U))
 }
+
+///|
+test "STUN high-bit 64-bit tie-breaker and 32-bit priority roundtrip" {
+  let tx_id = b"\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c"
+  let msg : @stun.Message = {
+    class: @stun.Request,
+    method_: @stun.Binding,
+    tx_id,
+    attrs: [
+      @stun.Priority(0x80000001U),
+      @stun.IceControlling(0xFFFFFFFFFFFFFFFFUL),
+    ],
+  }
+  let wire = @stun.encode(msg, with_fingerprint=true)
+  assert_true(@stun.verify_fingerprint(wire))
+  let decoded = @stun.decode(wire)
+  assert_eq(decoded.attrs[0], @stun.Priority(0x80000001U))
+  assert_eq(decoded.attrs[1], @stun.IceControlling(0xFFFFFFFFFFFFFFFFUL))
+}

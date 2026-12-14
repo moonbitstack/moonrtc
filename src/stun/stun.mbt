@@ -78,41 +78,46 @@ pub(all) struct Message {
 }
 
 ///|
+fn push_bytes(out : Array[Byte], bytes : Bytes) -> Unit {
+  for b in bytes {
+    out.push(b)
+  }
+}
+
+///|
 fn put_u16(out : Array[Byte], v : Int32) -> Unit {
-  out.push(((v >> 8) & 0xff).to_byte())
-  out.push((v & 0xff).to_byte())
+  let buf = Buffer()
+  @fixed.write_u16(buf, v, order=@fixed.Big)
+  push_bytes(out, buf.contents())
 }
 
 ///|
 fn put_u32(out : Array[Byte], v : UInt32) -> Unit {
-  out.push(((v >> 24) & 0xffU).to_byte())
-  out.push(((v >> 16) & 0xffU).to_byte())
-  out.push(((v >> 8) & 0xffU).to_byte())
-  out.push((v & 0xffU).to_byte())
+  let buf = Buffer()
+  @fixed.write_u32(buf, v, order=@fixed.Big)
+  push_bytes(out, buf.contents())
 }
 
 ///|
 fn put_u64(out : Array[Byte], v : UInt64) -> Unit {
-  put_u32(out, (v >> 32).to_uint())
-  put_u32(out, (v & 0xffffffffUL).to_uint())
+  let buf = Buffer()
+  @fixed.write_u64(buf, v, order=@fixed.Big)
+  push_bytes(out, buf.contents())
 }
 
 ///|
 fn get_u16(b : BytesView, off : Int32) -> Int32 {
-  (b[off].to_int() << 8) | b[off + 1].to_int()
+  @fixed.read_u16(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|
 fn get_u32(b : BytesView, off : Int32) -> UInt32 {
-  (b[off].to_uint() << 24) |
-  (b[off + 1].to_uint() << 16) |
-  (b[off + 2].to_uint() << 8) |
-  b[off + 3].to_uint()
+  @fixed.read_u32(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|
 fn get_u64(b : BytesView, off : Int32) -> UInt64 {
-  (get_u32(b, off).to_uint64() << 32) | get_u32(b, off + 4).to_uint64()
+  @fixed.read_u64(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|

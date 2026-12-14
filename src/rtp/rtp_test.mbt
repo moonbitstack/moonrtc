@@ -37,3 +37,20 @@ test "SeqTracker handles wrap-around" {
   assert_eq(tr.update(0), 65536UL)
   assert_eq(tr.update(1), 65537UL)
 }
+
+///|
+test "RTP high-bit seq, timestamp, and SSRC endian roundtrip" {
+  let pkt : @rtp.Packet = {
+    header: {
+      marker: false,
+      payload_type: 111,
+      seq: 0x80FF,
+      timestamp: 0x80000001U,
+      ssrc: 0xDEADBEEFU,
+      csrc: [0x80000000U, 0xFFFFFFFFU],
+    },
+    payload: b"\x01\x02",
+  }
+  let wire = pkt.encode()
+  assert_eq(@rtp.Packet::decode(wire), pkt)
+}

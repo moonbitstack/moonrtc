@@ -2,4 +2,5 @@
 // https://datatracker.ietf.org/doc/html/rfc8261
 import {
   "moonbitstack/mooncrypt/sum/crc32",
+  "moonbitstack/moonvar/fixed",
 }

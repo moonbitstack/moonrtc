@@ -88,18 +88,16 @@ pub fn derive_session_keys(
 
 ///|
 fn put_u32_be(out : Array[Byte], v : UInt32) -> Unit {
-  out.push(((v >> 24) & 0xffU).to_byte())
-  out.push(((v >> 16) & 0xffU).to_byte())
-  out.push(((v >> 8) & 0xffU).to_byte())
-  out.push((v & 0xffU).to_byte())
+  let buf = Buffer()
+  @fixed.write_u32(buf, v, order=@fixed.Big)
+  for b in buf.contents() {
+    out.push(b)
+  }
 }
 
 ///|
 fn get_u32_be(b : BytesView, off : Int32) -> UInt32 {
-  (b[off].to_uint() << 24) |
-  (b[off + 1].to_uint() << 16) |
-  (b[off + 2].to_uint() << 8) |
-  b[off + 3].to_uint()
+  @fixed.read_u32(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|

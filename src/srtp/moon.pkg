@@ -8,4 +8,5 @@ import {
   "moonbitstack/mooncrypt/mac/hmac",
   "moonbitstack/moonrtc/rtp",
   "moonbitstack/moontls/srtp" @moontls_srtp,
+  "moonbitstack/moonvar/fixed",
 }

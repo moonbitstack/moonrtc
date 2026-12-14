@@ -34,4 +34,5 @@ import {
   "moonbitstack/moontls@0.10.5",
   "moonbitstack/moonasgi@0.12.0",
   "moonbitstack/moonip@0.2.2",
+  "moonbitstack/moonvar@0.3.3",
 }

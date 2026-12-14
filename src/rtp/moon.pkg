@@ -1,4 +1,5 @@
 // RFC 3550 & RFC 4585 RTP / RTCP codec and sequence tracker:
 // https://datatracker.ietf.org/doc/html/rfc3550
 import {
+  "moonbitstack/moonvar/fixed",
 }

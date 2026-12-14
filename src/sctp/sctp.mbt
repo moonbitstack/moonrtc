@@ -62,46 +62,49 @@ pub(all) struct Packet {
 }
 
 ///|
+fn push_bytes(out : Array[Byte], bytes : Bytes) -> Unit {
+  for b in bytes {
+    out.push(b)
+  }
+}
+
+///|
 fn put_u16_be(out : Array[Byte], v : Int32) -> Unit {
-  out.push(((v >> 8) & 0xff).to_byte())
-  out.push((v & 0xff).to_byte())
+  let buf = Buffer()
+  @fixed.write_u16(buf, v, order=@fixed.Big)
+  push_bytes(out, buf.contents())
 }
 
 ///|
 fn put_u32_be(out : Array[Byte], v : UInt32) -> Unit {
-  out.push(((v >> 24) & 0xffU).to_byte())
-  out.push(((v >> 16) & 0xffU).to_byte())
-  out.push(((v >> 8) & 0xffU).to_byte())
-  out.push((v & 0xffU).to_byte())
+  let buf = Buffer()
+  @fixed.write_u32(buf, v, order=@fixed.Big)
+  push_bytes(out, buf.contents())
 }
 
 ///|
 fn put_u32_le(out : Array[Byte], off : Int32, v : UInt32) -> Unit {
-  out[off] = (v & 0xffU).to_byte()
-  out[off + 1] = ((v >> 8) & 0xffU).to_byte()
-  out[off + 2] = ((v >> 16) & 0xffU).to_byte()
-  out[off + 3] = ((v >> 24) & 0xffU).to_byte()
+  let buf = Buffer()
+  @fixed.write_u32(buf, v, order=@fixed.Little)
+  let bytes = buf.contents()
+  for i in 0..<4 {
+    out[off + i] = bytes[i]
+  }
 }
 
 ///|
 fn get_u16_be(b : BytesView, off : Int32) -> Int32 {
-  (b[off].to_int() << 8) | b[off + 1].to_int()
+  @fixed.read_u16(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|
 fn get_u32_be(b : BytesView, off : Int32) -> UInt32 {
-  (b[off].to_uint() << 24) |
-  (b[off + 1].to_uint() << 16) |
-  (b[off + 2].to_uint() << 8) |
-  b[off + 3].to_uint()
+  @fixed.read_u32(b, at=off, order=@fixed.Big).unwrap()
 }
 
 ///|
 fn get_u32_le(b : BytesView, off : Int32) -> UInt32 {
-  b[off].to_uint() |
-  (b[off + 1].to_uint() << 8) |
-  (b[off + 2].to_uint() << 16) |
-  (b[off + 3].to_uint() << 24)
+  @fixed.read_u32(b, at=off, order=@fixed.Little).unwrap()
 }
 
 ///|

@@ -5,5 +5,6 @@ import {
   "moonbitstack/mooncrypt/mac/hmac",
   "moonbitstack/mooncrypt/sum/crc32",
   "moonbitstack/moonip",
+  "moonbitstack/moonvar/fixed",
   "moonbitlang/core/encoding/utf8",
 }

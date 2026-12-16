@@ -18,3 +18,7 @@ Pure MoonBit WebRTC protocol stack covering RFC 7983 demultiplexing, SDP, STUN, 
 | `moonbitstack/moonrtc/dc` | RFC 8832 DataChannel (DCEP) |
 | `moonbitstack/moonrtc/whip` | RFC 9725 WHIP / WHEP signaling |
 | `moonbitstack/moonrtc/asgi` | ASGI 3.0 HTTP/WebSocket signaling app |
+
+## Conformance
+
+- RFC 8866 SDP, ICE, DTLS, SCTP, and RTP/RTCP protocol state machines verified across all 4 targets (`wasm`, `wasm-gc`, `js`, `native`) on CI.

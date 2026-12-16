@@ -1,6 +1,6 @@
 name = "moonbitstack/moonrtc"
 
-version = "0.0.3"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -32,7 +32,7 @@ source = "src"
 import {
   "moonbitstack/mooncrypt@0.5.3",
   "moonbitstack/moontls@0.10.7",
-  "moonbitstack/moonasgi@0.13.4",
+  "moonbitstack/moonasgi@0.14.0",
   "moonbitstack/moonip@0.2.2",
   "moonbitstack/moonvar@0.3.4",
 }

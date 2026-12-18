@@ -1,8 +1,8 @@
 /* Simplified Chinese strings for the moonrtc documentation site.
    English lives in the HTML itself; site.js swaps text when the reader
-   picks zh-hans (or their browser prefers it on first visit). */
+   picks zh (or their browser prefers it on first visit). */
 window.MOONRTC_I18N = {
-  "zh-hans": {
+  "zh": {
     "nav.overview": "概览",
     "nav.guide": "指南",
     "nav.api": "API",
@@ -160,7 +160,7 @@ window.MOONRTC_I18N = {
     "api.title": "API 参考",
     "api.lead": "全部公开的类型、值、函数与方法，按包分组，由各包的接口文件与源码文档注释生成。",
     "api.toc": "包",
-    "api.filterPh": "筛选包、类型与函数",
+    "api.filterPh": "筛选 API 条目",
     "api.filterStatus": "输入关键字以筛选条目",
     "api.empty": "没有匹配该筛选条件的条目。"
   }

@@ -5,7 +5,9 @@
 :root {
   color-scheme: light;
   --paper: #f2f8fd;
-  --paper-grid: rgba(28, 108, 163, 0.055);
+  --paper-wash-1: rgba(108, 192, 238, 0.24);
+  --paper-wash-2: rgba(44, 137, 194, 0.10);
+  --paper-ring: rgba(26, 102, 155, 0.085);
   --sheet: #ffffff;
   --wash: #e9f3fb;
   --wash-2: #dcecf8;
@@ -52,7 +54,9 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --paper: #07141f;
-  --paper-grid: rgba(124, 196, 240, 0.05);
+  --paper-wash-1: rgba(74, 165, 217, 0.16);
+  --paper-wash-2: rgba(44, 137, 194, 0.13);
+  --paper-ring: rgba(124, 196, 241, 0.075);
   --sheet: #0d2030;
   --wash: #0a1a28;
   --wash-2: #10283a;
@@ -125,11 +129,13 @@ body {
   min-height: 100vh;
   background-color: var(--paper);
   background-image:
-    linear-gradient(var(--paper-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(1050px 720px at 92% -10%, var(--paper-wash-1), transparent 64%),
+    radial-gradient(900px 640px at -8% 88%, var(--paper-wash-2), transparent 66%),
+    radial-gradient(circle at 110% 20%, transparent 0, transparent 262px, var(--paper-ring) 262px, var(--paper-ring) 263.4px, transparent 263.4px, transparent 392px, var(--paper-ring) 392px, var(--paper-ring) 393.4px, transparent 393.4px),
+    radial-gradient(circle at -6% 10%, transparent 0, transparent 172px, var(--paper-ring) 172px, var(--paper-ring) 173.4px, transparent 173.4px, transparent 268px, var(--paper-ring) 268px, var(--paper-ring) 269.4px, transparent 269.4px);
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 16px;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
@@ -207,7 +213,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   color: var(--deep);
   font-weight: 600;
   line-height: 1.18;
@@ -228,7 +234,7 @@ p {
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   border-radius: 4px;
   padding: 0.08em 0.38em;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.88em;
   overflow-wrap: anywhere;
 }
@@ -278,31 +284,14 @@ p {
   position: relative;
   width: 100vw;
   height: var(--header-h);
-  background:
-    radial-gradient(120% 180% at 8% -40%, rgba(108, 192, 238, 0.35), transparent 55%),
-    linear-gradient(180deg, #155680 0%, #0f4161 100%);
+  background: #11476b;
   color: var(--header-ink);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 10px 26px -22px rgba(4, 26, 42, 0.9);
 }
 
 html[data-theme="dark"] .site-header {
-  background:
-    radial-gradient(120% 180% at 8% -40%, rgba(90, 170, 220, 0.22), transparent 55%),
-    linear-gradient(180deg, #0e2c42 0%, #081d2d 100%);
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 47px,
-    rgba(255, 255, 255, 0.045) 47px 48px
-  );
-  opacity: 0.8;
+  background: #0a2438;
 }
 
 .header-inner {
@@ -342,7 +331,7 @@ html[data-theme="dark"] .site-header {
 }
 
 .brand-word {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-weight: 700;
   font-size: 1.42rem;
   letter-spacing: -0.01em;
@@ -559,7 +548,7 @@ html[data-theme="dark"] .option-btn[aria-pressed="true"] {
   min-width: 0;
   height: 32px;
   padding: 0 9px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.78rem;
   border: 1px solid var(--fab-line);
   background: var(--sheet);
@@ -588,7 +577,7 @@ html[data-theme="dark"] .option-btn[aria-pressed="true"] {
 
 .tz-presets button {
   padding: 3px 7px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.7rem;
   border: 1px solid var(--fab-line);
   background: transparent;
@@ -612,7 +601,7 @@ html[data-theme="dark"] .option-btn[aria-pressed="true"] {
 
 .clock-note {
   margin-top: 4px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.72rem;
 }
 
@@ -703,7 +692,7 @@ html[data-theme="dark"] .site-footer {
 
 .footer-brand strong {
   display: block;
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 1.15rem;
   color: #f3f9ff;
   font-weight: 600;
@@ -717,7 +706,7 @@ html[data-theme="dark"] .site-footer {
 }
 
 .footer-col h2 {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -752,12 +741,12 @@ html[data-theme="dark"] .site-footer {
   gap: 8px 18px;
   padding: 14px 0 18px;
   border-top: 1px solid rgba(190, 224, 246, 0.18);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.7rem;
   color: #93b8d2;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;

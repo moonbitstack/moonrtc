@@ -1,5 +1,23 @@
 /* Responsive rules for every page; loaded last so narrow layouts win. */
 
+@media (max-width: 1519px) {
+  .fab-version .fab-version-long {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1519px) {
+  .doc-layout {
+    padding-right: calc(26px + 84px);
+  }
+}
+
+@media (min-width: 1520px) and (max-width: 1619px) {
+  .doc-layout {
+    padding-right: calc(26px + 48px);
+  }
+}
+
 @media (max-width: 1020px) {
   .lab-grid,
   .install-row {
@@ -35,7 +53,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding-left: 14px;
-    padding-right: 14px;
+    padding-right: 64px;
     padding-top: calc(var(--header-h) + var(--crumb-h) + 20px);
   }
   .doc-side {
@@ -105,13 +123,38 @@
     gap: 6px;
   }
   .fab {
-    min-height: 34px;
-    padding: 6px 10px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    gap: 0;
     font-size: 0.74rem;
   }
+  .fab-label,
+  .fab-colon,
+  .fab-chevron {
+    display: none;
+  }
+  .fab-help .fab-icon {
+    display: block;
+  }
+  .doc-fabs .fab-version {
+    display: none;
+  }
   .fab-top {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+  }
+  .lang-tray {
+    padding: 3px;
+  }
+  .fab-pop,
+  .lang-tray {
+    right: 0;
+    bottom: calc(100% + 10px);
+  }
+  .fab-pop {
+    transform-origin: right bottom;
   }
   .stack-table thead,
   .spec-table thead {
@@ -191,5 +234,41 @@
   }
   .crumbs li + li::before {
     margin-right: 0;
+  }
+}
+
+/* Keep footer copy clear of the fixed documentation controls. */
+@media (min-width: 1520px) and (max-width: 1679px) {
+  .site-footer .wrap {
+    padding-right: 110px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1519px) {
+  .site-footer .wrap {
+    padding-right: 190px;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-footer .wrap {
+    padding-left: 14px;
+    padding-right: 70px;
+  }
+}
+
+/* Five lab tabs balance as three on the first row and two on the second. */
+@media (min-width: 1180px) {
+  .lab-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .lab-tab {
+    grid-column: span 2;
+  }
+  .lab-tab:nth-child(4),
+  .lab-tab:nth-child(5) {
+    grid-column: span 3;
   }
 }

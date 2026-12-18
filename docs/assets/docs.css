@@ -49,7 +49,7 @@
 }
 
 .side-heading {
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -107,7 +107,7 @@
 }
 
 .side-no {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.72rem;
   color: var(--faint);
   flex: none;
@@ -196,7 +196,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -230,7 +230,7 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   margin-top: 18px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.76rem;
   color: var(--faint);
 }
@@ -268,7 +268,7 @@
 }
 
 .chapno {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -278,7 +278,7 @@
 }
 
 .anchor-link {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-weight: 400;
   font-size: 0.82em;
   color: var(--faint);
@@ -376,7 +376,7 @@ figure.code figcaption {
   padding: 7px 10px 7px 14px;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--tint) 72%, var(--sheet));
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -447,7 +447,7 @@ pre.sig:hover::-webkit-scrollbar-thumb,
 
 figure.code pre {
   padding: 15px 16px;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.84rem;
   line-height: 1.62;
   color: var(--code-ink);
@@ -466,7 +466,7 @@ figure.code pre {
 
 .plate-label {
   display: inline-block;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -475,7 +475,7 @@ figure.code pre {
 }
 
 .output-plate pre {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.8rem;
   line-height: 1.58;
   color: var(--muted);
@@ -492,7 +492,7 @@ figure.code pre {
   background: var(--fab-bg);
   color: var(--muted);
   border-radius: 4px;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -521,7 +521,7 @@ figure.code pre {
   z-index: 70;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 8px;
   pointer-events: none;
 }
@@ -533,14 +533,15 @@ figure.code pre {
 .fab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 7px 14px;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 11px;
   background: var(--fab-bg);
   color: var(--ink);
   border: 1px solid var(--fab-line);
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 500;
   line-height: 1.2;
   box-shadow: 0 8px 18px -14px rgba(15, 50, 75, 0.55);
@@ -559,11 +560,18 @@ figure.code pre {
 }
 
 .fab-chevron {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   flex: none;
   transition: transform 0.18s var(--ease);
   color: var(--muted);
+}
+
+.fab-icon {
+  display: none;
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 
 .fab[aria-expanded="true"] .fab-chevron {
@@ -571,6 +579,7 @@ figure.code pre {
 }
 
 .fab-top {
+  align-self: flex-end;
   width: 38px;
   height: 38px;
   padding: 0;
@@ -592,15 +601,19 @@ figure.code pre {
 }
 
 .lang-tray {
+  position: absolute;
+  right: calc(100% + 10px);
+  bottom: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 5px;
   padding: 4px;
-  background: color-mix(in srgb, var(--fab-bg) 82%, transparent);
+  background: var(--fab-bg);
   border: 1px solid var(--fab-line);
   border-radius: 6px;
   box-shadow: 0 8px 18px -14px rgba(15, 50, 75, 0.55);
-  transform-origin: right center;
+  transform-origin: right bottom;
   transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
 }
 
@@ -615,7 +628,7 @@ figure.code pre {
   border-radius: 4px;
   background: transparent;
   color: var(--muted);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.74rem;
 }
 
@@ -637,7 +650,13 @@ html[data-theme="dark"] .lang-chip[aria-pressed="true"] {
 }
 
 .fab-pop {
-  width: min(300px, calc(100vw - 32px));
+  position: absolute;
+  right: calc(100% + 10px);
+  bottom: 0;
+  z-index: 2;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
   padding: 14px 15px;
   background: var(--fab-bg);
   border: 1px solid var(--fab-line);
@@ -651,7 +670,7 @@ html[data-theme="dark"] .lang-chip[aria-pressed="true"] {
 }
 
 .fab-pop h3 {
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.76rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -686,8 +705,10 @@ html[data-theme="dark"] .lang-chip[aria-pressed="true"] {
 }
 
 .fab-pop li a span {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
+  flex: none;
+  white-space: nowrap;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
+  font-size: 0.68rem;
   color: var(--faint);
 }
 

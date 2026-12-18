@@ -9,7 +9,7 @@
   var TZ_KEY = "moonrtc.tz";
   var LANG_KEY = "moonrtc.lang";
   var MODES = ["system", "light", "dark", "scheduled"];
-  var DICT = (window.MOONRTC_I18N && window.MOONRTC_I18N["zh-hans"]) || {};
+  var DICT = (window.MOONRTC_I18N && window.MOONRTC_I18N["zh"]) || {};
   var media = window.matchMedia("(prefers-color-scheme: dark)");
 
   function store(key, value) {
@@ -200,10 +200,10 @@
 
   function detectLanguage() {
     var saved = read(LANG_KEY);
-    if (saved === "en" || saved === "zh-hans") return saved;
+    if (saved === "en" || saved === "zh") return saved;
     var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     var first = String(languages[0] || "en").toLowerCase();
-    return first.indexOf("zh") === 0 ? "zh-hans" : "en";
+    return first.indexOf("zh") === 0 ? "zh" : "en";
   }
 
   var currentLanguage = null;
@@ -211,21 +211,21 @@
   function applyLanguage(language) {
     currentLanguage = language;
     root.setAttribute("data-lang", language);
-    root.lang = language === "zh-hans" ? "zh-Hans" : "en";
+    root.lang = language === "zh" ? "zh" : "en";
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (node) {
       if (!node.hasAttribute("data-en-html")) node.setAttribute("data-en-html", node.innerHTML);
       var key = node.getAttribute("data-i18n");
-      node.innerHTML = language === "zh-hans" ? (DICT[key] || node.getAttribute("data-en-html")) : node.getAttribute("data-en-html");
+      node.innerHTML = language === "zh" ? (DICT[key] || node.getAttribute("data-en-html")) : node.getAttribute("data-en-html");
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (node) {
       if (!node.hasAttribute("data-en-ph")) node.setAttribute("data-en-ph", node.getAttribute("placeholder") || "");
       var key = node.getAttribute("data-i18n-ph");
-      node.setAttribute("placeholder", language === "zh-hans" ? (DICT[key] || node.getAttribute("data-en-ph")) : node.getAttribute("data-en-ph"));
+      node.setAttribute("placeholder", language === "zh" ? (DICT[key] || node.getAttribute("data-en-ph")) : node.getAttribute("data-en-ph"));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (node) {
       if (!node.hasAttribute("data-en-aria")) node.setAttribute("data-en-aria", node.getAttribute("aria-label") || "");
       var key = node.getAttribute("data-i18n-aria");
-      node.setAttribute("aria-label", language === "zh-hans" ? (DICT[key] || node.getAttribute("data-en-aria")) : node.getAttribute("data-en-aria"));
+      node.setAttribute("aria-label", language === "zh" ? (DICT[key] || node.getAttribute("data-en-aria")) : node.getAttribute("data-en-aria"));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang-chip]"), function (chip) {
       chip.setAttribute("aria-pressed", chip.getAttribute("data-lang-chip") === language ? "true" : "false");
@@ -239,7 +239,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-lang-chip]"), function (chip) {
     chip.addEventListener("click", function () {
       var next = chip.getAttribute("data-lang-chip");
-      if (next !== "en" && next !== "zh-hans") return;
+      if (next !== "en" && next !== "zh") return;
       store(LANG_KEY, next);
       applyLanguage(next);
       if (langTray) langTray.hidden = true;
@@ -446,7 +446,7 @@
       if (!pre) return;
       var original = button.getAttribute("data-label") || button.textContent;
       copyText(pre.textContent || "").then(function () {
-        button.textContent = currentLanguage === "zh-hans" ? "已复制" : "Copied";
+        button.textContent = currentLanguage === "zh" ? "已复制" : "Copied";
         button.classList.add("is-done");
         window.setTimeout(function () {
           button.textContent = original;
@@ -582,7 +582,7 @@
       });
       if (status) {
         status.textContent = query
-          ? shown + " / " + entries.length + (currentLanguage === "zh-hans" ? " 条匹配" : " entries match")
+          ? shown + " / " + entries.length + (currentLanguage === "zh" ? " 条匹配" : " entries match")
           : "";
       }
       if (empty) empty.classList.toggle("is-visible", query && shown === 0);

@@ -17,13 +17,13 @@
   flex: 1 1 auto;
   display: flex;
   align-items: baseline;
-  gap: 7px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 7px 8px;
   border: 1px solid transparent;
   border-radius: 4px;
   background: transparent;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
@@ -32,8 +32,8 @@
 
 .lab-tab .tab-no {
   flex: none;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.66rem;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
+  font-size: 0.6rem;
   color: var(--faint);
   white-space: nowrap;
 }
@@ -87,7 +87,7 @@
 }
 
 .field span {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -103,7 +103,7 @@
   border-radius: 4px;
   background: var(--sheet);
   color: var(--ink);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.8rem;
 }
 
@@ -187,7 +187,7 @@
 }
 
 .run-status {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.72rem;
   color: var(--faint);
   min-height: 1.2em;
@@ -229,7 +229,7 @@
 .plate-head h4,
 .plate-title {
   margin: 0;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.76rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -238,7 +238,7 @@
 }
 
 .plate-head .plate-meta {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif, monospace;
   font-size: 0.7rem;
   color: var(--faint);
 }

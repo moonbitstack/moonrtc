@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/examples/browser"
+
+// Values
+pub fn exported_demux_map() -> String
+
+pub fn exported_demux_probe(String) -> String
+
+pub fn exported_ice_punch(String, String, String, String, String, String, String) -> String
+
+pub fn exported_rtp_lab(String, String, String, String, String, String) -> String
+
+pub fn exported_sctp_lab(String, String) -> String
+
+pub fn exported_sdp_negotiate(String, String, String, String, String, String) -> String
+
+pub fn exported_srtp_lab(String, String, String, String, String, String, String) -> String
+
+pub fn exported_turn_lab(String, String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

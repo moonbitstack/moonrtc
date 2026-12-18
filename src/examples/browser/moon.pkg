@@ -1,0 +1,26 @@
+// Browser glue for the documentation site. It runs the published packages
+// against the inputs typed on the page and returns JSON; it is not part of
+// the published module.
+
+import {
+  "moonbitstack/moonrtc" @rtc,
+  "moonbitstack/moonrtc/dc",
+  "moonbitstack/moonrtc/demux",
+  "moonbitstack/moonrtc/ice",
+  "moonbitstack/moonrtc/rtp",
+  "moonbitstack/moonrtc/sctp",
+  "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moonrtc/srtp",
+  "moonbitstack/moonrtc/stun",
+  "moonbitstack/moonrtc/turn",
+  "moonbitstack/moontls/srtp" @moontls_srtp,
+  "moonbitstack/moonip",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+}
+
+import {
+  "moonbitlang/core/json",
+} for "test"
+
+pkgtype(kind: "foreign_library")

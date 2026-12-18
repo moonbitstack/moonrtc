@@ -478,7 +478,7 @@ html[data-theme="dark"] .site-header {
   position: absolute;
   right: 0;
   top: 44px;
-  width: 300px;
+  width: 320px;
   padding: 16px 16px 14px;
   background: var(--fab-bg);
   color: var(--ink);
@@ -504,16 +504,18 @@ html[data-theme="dark"] .site-header {
 }
 
 .option-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
 }
 
 .option-btn {
-  padding: 7px 4px;
+  flex: 1 1 auto;
+  padding: 7px 9px;
   font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   border: 1px solid var(--fab-line);
   background: var(--wash);
   color: var(--ink);

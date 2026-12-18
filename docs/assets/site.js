@@ -82,7 +82,8 @@
   }
 
   function tr(key, fallback) {
-    return DICT[key] || fallback;
+    var lang = currentLanguage || detectLanguage();
+    return lang === "zh" ? (DICT[key] || fallback) : fallback;
   }
 
   var optionButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-option]"));
@@ -122,7 +123,7 @@
     root.setAttribute("data-mode", mode);
     root.style.colorScheme = resolved;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", resolved === "dark" ? "#0e2c42" : "#155680");
+    if (meta) meta.setAttribute("content", resolved === "dark" ? "#0a2438" : "#11476b");
     paintThemeControls();
   }
 

@@ -242,66 +242,135 @@
       if (next !== "en" && next !== "zh") return;
       store(LANG_KEY, next);
       applyLanguage(next);
-      if (langTray) langTray.hidden = true;
-      if (langToggle) langToggle.setAttribute("aria-expanded", "false");
     });
   });
 
   /* ---------------------------------------------------------------- */
   /* Floating controls (Getting Help / Language / Version / Top)       */
+  /* Hover previews a popover; a click pins it open until an entry is   */
+  /* chosen, the trigger is clicked again or a click lands outside.     */
   /* ---------------------------------------------------------------- */
 
-  var langToggle = document.querySelector("[data-lang-toggle]");
-  var langTray = document.querySelector("[data-lang-tray]");
+  var fabPops = Array.prototype.slice.call(document.querySelectorAll("[data-fab-pop], [data-lang-tray]"));
+  var fabStacks = Array.prototype.slice.call(document.querySelectorAll(".doc-fabs .fab-stack"));
+  var scrollTopButton = document.querySelector("[data-scroll-top]");
+  var openPop = null;
+  var openMode = null;
+  var closeTimer = null;
 
-  function closeFabs(except) {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-fab-pop], [data-lang-tray]"), function (pop) {
-      if (pop === except) return;
-      pop.hidden = true;
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-fab-toggle], [data-lang-toggle]"), function (button) {
-      var id = button.getAttribute("data-fab-toggle") || "lang-tray";
-      var target = document.getElementById(id);
-      if (!target || target === except) return;
-      button.setAttribute("aria-expanded", "false");
-    });
+  function triggerForStack(stack) {
+    return stack ? stack.querySelector("[data-fab-toggle], [data-lang-toggle]") : null;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-fab-toggle]"), function (button) {
+  function popForStack(stack) {
+    return stack ? stack.querySelector("[data-fab-pop], [data-lang-tray]") : null;
+  }
+
+  function clearCloseTimer() {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
+
+  function closePop(pop) {
+    if (!pop) return;
+    pop.hidden = true;
+    var owner = triggerForStack(pop.parentElement);
+    if (owner) owner.setAttribute("aria-expanded", "false");
+    clearCloseTimer();
+    if (openPop === pop) {
+      openPop = null;
+      openMode = null;
+    }
+  }
+
+  function closeAllPops(except) {
+    clearCloseTimer();
+    Array.prototype.forEach.call(fabPops, function (pop) {
+      if (pop !== except) closePop(pop);
+    });
+    if (!except) {
+      openPop = null;
+      openMode = null;
+    }
+  }
+
+  function showPop(stack, pop, button, mode) {
+    clearCloseTimer();
+    if (openPop && openPop !== pop) closeAllPops(pop);
+    pop.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    openPop = pop;
+    openMode = mode;
+  }
+
+  function scheduleHoverClose(pop) {
+    clearCloseTimer();
+    closeTimer = window.setTimeout(function () {
+      closeTimer = null;
+      if (openPop === pop && openMode === "hover") closePop(pop);
+    }, 220);
+  }
+
+  Array.prototype.forEach.call(fabStacks, function (stack) {
+    var pop = popForStack(stack);
+    var button = triggerForStack(stack);
+    if (!pop || !button) return;
+
     button.addEventListener("click", function (event) {
       event.stopPropagation();
-      var id = button.getAttribute("data-fab-toggle");
-      var target = document.getElementById(id);
-      if (!target) return;
-      var open = target.hidden;
-      closeFabs(target);
-      target.hidden = !open;
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      clearCloseTimer();
+      if (openPop === pop && openMode === "pinned") {
+        closePop(pop);
+      } else if (openPop === pop && openMode === "hover") {
+        openMode = "pinned";
+        button.setAttribute("aria-expanded", "true");
+      } else {
+        showPop(stack, pop, button, "pinned");
+      }
+    });
+
+    stack.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      clearCloseTimer();
+      if (openPop === pop) return;
+      if (openMode === "pinned") return;
+      showPop(stack, pop, button, "hover");
+    });
+
+    stack.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "touch") return;
+      if (openPop === pop && openMode === "hover") scheduleHoverClose(pop);
+    });
+
+    pop.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      clearCloseTimer();
+    });
+
+    pop.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "touch") return;
+      if (openPop === pop && openMode === "hover") scheduleHoverClose(pop);
+    });
+
+    pop.addEventListener("click", function (event) {
+      if (event.target.closest && event.target.closest("a, [data-lang-chip]")) closePop(pop);
     });
   });
 
-  if (langToggle && langTray) {
-    langToggle.addEventListener("click", function (event) {
-      event.stopPropagation();
-      var open = langTray.hidden;
-      closeFabs(langTray);
-      langTray.hidden = !open;
-      langToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-
   document.addEventListener("click", function (event) {
-    if (event.target.closest("[data-fab-pop]") || event.target.closest("[data-lang-tray]")) return;
-    closeFabs(null);
+    if (event.target.closest("[data-fab-pop], [data-lang-tray], [data-fab-toggle], [data-lang-toggle]")) return;
+    closeAllPops(null);
   });
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
-      closeFabs(null);
+      var wasOpen = openPop;
+      closeAllPops(null);
       closeAppearance();
-      var openPop = document.querySelector("[data-fab-pop]:not([hidden])");
-      if (openPop) {
-        var owner = document.querySelector("[aria-controls='" + openPop.id + "']");
+      if (wasOpen) {
+        var owner = triggerForStack(wasOpen.parentElement);
         if (owner) owner.focus();
       }
     }
@@ -330,7 +399,21 @@
     var total = doc.scrollHeight;
     var max = Math.max(0, total - viewport);
     var y = window.scrollY || doc.scrollTop || 0;
-    root.classList.toggle("has-scrolled", y > 4);
+    var atTop = y <= 4;
+    root.classList.toggle("has-scrolled", !atTop);
+    if (scrollTopButton) {
+      if (atTop) {
+        if (!scrollTopButton.classList.contains("is-hidden-top")) {
+          scrollTopButton.classList.add("is-hidden-top");
+          scrollTopButton.setAttribute("aria-hidden", "true");
+          scrollTopButton.tabIndex = -1;
+        }
+      } else if (scrollTopButton.classList.contains("is-hidden-top")) {
+        scrollTopButton.classList.remove("is-hidden-top");
+        scrollTopButton.removeAttribute("aria-hidden");
+        scrollTopButton.tabIndex = 0;
+      }
+    }
     if (!thumb) return;
     var track = Math.max(40, viewport - 16);
     var height = Math.max(36, Math.min(track, Math.round((viewport / total) * track)));

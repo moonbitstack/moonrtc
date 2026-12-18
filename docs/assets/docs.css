@@ -585,6 +585,14 @@ figure.code pre {
   padding: 0;
   justify-content: center;
   color: var(--blue);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.fab-top.is-hidden-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .fab-top svg {

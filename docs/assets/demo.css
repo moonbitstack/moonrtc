@@ -1,0 +1,255 @@
+/* ------------------------------------------------------------------ */
+/* Demo page shared shell                                             */
+/* ------------------------------------------------------------------ */
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 6px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.lab-tab {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.lab-tab .tab-no {
+  flex: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.lab-tab:hover {
+  color: var(--deep);
+  background: color-mix(in srgb, var(--sheet) 70%, transparent);
+}
+
+.lab-tab[aria-selected="true"] {
+  background: var(--sheet);
+  color: var(--deep);
+  border-color: var(--line-strong);
+  box-shadow: 0 2px 8px -6px rgba(15, 50, 75, 0.5);
+}
+
+.lab-tab[aria-selected="true"] .tab-no {
+  color: var(--blue);
+}
+
+.lab-panel[hidden] {
+  display: none;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.lab-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--wash) 45%, var(--sheet));
+}
+
+.lab-form h3,
+.lab-panel h3 {
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+}
+
+.field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.field span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue-2);
+  box-shadow: var(--focus);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-row.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.check-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #0e4a70;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1c6ea3, #145a87);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.run-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #2179b1, #17608f);
+}
+
+.run-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.ghost-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.ghost-btn:hover {
+  border-color: var(--blue-2);
+  color: var(--blue);
+}
+
+.run-status {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--faint);
+  min-height: 1.2em;
+}
+
+.run-status.is-error {
+  color: var(--bad);
+}
+
+.run-status.is-ok {
+  color: var(--ok);
+}
+
+.lab-out {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.plate {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--tint) 55%, var(--sheet));
+}
+
+.plate-head h4,
+.plate-title {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.plate-head .plate-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--faint);
+}
+
+.plate-body {
+  padding: 12px 13px 14px;
+  min-width: 0;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>moonrtc — WebRTC protocol stack in pure MoonBit</title>
+  <meta name="description" content="moonrtc is a pure MoonBit WebRTC stack: SDP, STUN, TURN, ICE, RTP/RTCP, SRTP, SCTP, DataChannels, WHIP/WHEP signaling and an ASGI 3.0 adapter, with no I/O layer.">
+  <meta name="theme-color" content="#155680">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 46 C 8 28 22 8 52 18' fill='none' stroke='%232b88c2' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M12 46 C 32 56 56 40 52 18' fill='none' stroke='%237ccdf3' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M22 37 C 25 37 26 32 29 32 C 32 32 33 37 36 37 C 39 37 41 25 44 25' fill='none' stroke='%23f6ad4c' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='46' r='5.6' fill='%23dd8620' stroke='%23fffdf8' stroke-width='1.8'/%3E%3Ccircle cx='52' cy='18' r='5.6' fill='%23134a70' stroke='%23c8ebff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var m = sessionStorage.getItem("moonrtc.theme");
+        if (["system", "light", "dark", "scheduled"].indexOf(m) === -1) m = "system";
+        var z = sessionStorage.getItem("moonrtc.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        r.setAttribute("data-theme", t);
+        r.setAttribute("data-mode", m);
+        r.style.colorScheme = t;
+        var l = sessionStorage.getItem("moonrtc.lang");
+        if (l !== "en" && l !== "zh-hans") {
+          var p = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          l = String(p).toLowerCase().indexOf("zh") === 0 ? "zh-hans" : "en";
+        }
+        r.setAttribute("data-lang", l);
+        if (l === "zh-hans") r.lang = "zh-Hans";
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="moonrtc home">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+          <span class="brand-word">moon<em>rtc</em></span>
+          <span class="brand-tag">WebRTC protocol stack<br>for MoonBit</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page" data-i18n="nav.overview">Overview</a>
+          <a href="guide.html" data-i18n="nav.guide">Guide</a>
+          <a href="api.html" data-i18n="nav.api">API</a>
+          <a href="demo.html" data-i18n="nav.demo">Demo</a>
+          <a class="nav-github" href="https://github.com/moonbitstack/moonrtc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+        <label class="header-search">
+          <span class="sr-only">Search the sidebar</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4L14 14" stroke-linecap="round"/></svg>
+          <input type="search" data-site-search placeholder="Search this page" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="appearance-menu">
+          <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearance-panel" aria-label="Appearance and timezone" data-i18n-aria="appearance.aria">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.4v1.6M8 13v1.6M1.4 8H3M13 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1"/></svg>
+            <span data-i18n="appearance.label">Appearance</span>
+          </button>
+          <div class="appearance-panel" id="appearance-panel" data-appearance-panel hidden>
+            <h2 data-i18n="appearance.title">Appearance</h2>
+            <p class="panel-lead" data-i18n="appearance.lead">Follow the system, pin a surface, or switch with daylight hours in your timezone.</p>
+            <div class="option-grid" role="group" aria-label="Theme mode">
+              <button class="option-btn" type="button" data-theme-option="system" aria-pressed="true" data-i18n="theme.system">System</button>
+              <button class="option-btn" type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+              <button class="option-btn" type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+              <button class="option-btn" type="button" data-theme-option="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+            </div>
+            <label class="panel-lead" for="tz-input" data-i18n="theme.tz">Daylight timezone (IANA)</label>
+            <form class="tz-form" data-tz-form>
+              <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/Berlin">
+              <button type="submit" data-i18n="theme.set">Set</button>
+            </form>
+            <div class="tz-presets">
+              <button type="button" data-tz-preset="UTC">UTC</button>
+              <button type="button" data-tz-preset="Europe/Berlin">Europe/Berlin</button>
+              <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+              <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+              <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+            </div>
+            <p class="panel-status" data-tz-status aria-live="polite"></p>
+            <p class="clock-note" data-theme-clock></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <div class="wrap">
+        <ol>
+          <li><a href="index.html" data-i18n="crumb.home">Home</a></li>
+          <li><a href="index.html" data-i18n="crumb.docs">Documentation</a></li>
+          <li><span aria-current="page" data-i18n="crumb.overview">Overview</span></li>
+        </ol>
+      </div>
+    </nav>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-side" data-spy aria-label="On this page">
+      <p class="side-heading" data-i18n="index.toc">On this page</p>
+      <ol class="side-nav">
+        <li><a href="#overview"><span class="side-no">00</span><span data-i18n="index.s0">Overview</span></a></li>
+        <li><a href="#install"><span class="side-no">01</span><span data-i18n="index.s1">Install and quick start</span></a></li>
+        <li><a href="#architecture"><span class="side-no">02</span><span data-i18n="index.s2">Architecture</span></a></li>
+        <li><a href="#capabilities"><span class="side-no">03</span><span data-i18n="index.s3">What the stack does</span></a></li>
+        <li><a href="#packages"><span class="side-no">04</span><span data-i18n="index.s4">Packages</span></a></li>
+        <li><a href="#vectors"><span class="side-no">05</span><span data-i18n="index.s5">Conformance</span></a></li>
+        <li><a href="#demo"><span class="side-no">06</span><span data-i18n="index.s6">Live demo</span></a></li>
+      </ol>
+      <p class="side-note" data-i18n="index.sidenote">New here? Read the <a href="guide.html">eleven-chapter guide</a> or jump to the <a href="api.html">API reference</a>.</p>
+    </aside>
+
+    <main class="doc-main" id="content">
+      <article class="doc-sheet">
+        <section id="overview">
+          <div class="hero">
+            <div class="hero-main">
+              <span class="eyebrow" data-i18n="index.eyebrow">WebRTC protocol stack · Pure MoonBit</span>
+              <h1>moon<em>rtc</em></h1>
+              <p class="lead" data-i18n="index.heroLead">A complete peer-to-peer stack — SDP, STUN, TURN, ICE, RTP/RTCP, SRTP, SCTP, DataChannels, WHIP/WHEP signaling and ASGI hosting. Every package is a byte-in, events-out state machine with no I/O layer; sockets and timers stay in your runtime.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="guide.html"><span data-i18n="index.ctaGuide">Get started</span> <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost" href="api.html" data-i18n="index.ctaApi">API reference</a>
+                <a class="btn btn-ghost" href="demo.html" data-i18n="index.ctaDemo">Open the live demo</a>
+              </div>
+              <div class="hero-stats" aria-label="Project facts">
+                <div><strong><!-- items -->127<!-- /items --></strong><span data-i18n="index.statItems">public items</span></div>
+                <div><strong><!-- packages -->12<!-- /packages --></strong><span data-i18n="index.statPackages">packages</span></div>
+                <div><strong><!-- targets -->4<!-- /targets --></strong><span data-i18n="index.statTargets">build targets</span></div>
+                <div><strong><!-- tests -->55<!-- /tests --></strong><span data-i18n="index.statTests">tests per target</span></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-label="Protocol stack map">
+              <div class="ladder">
+                <div class="ladder-head"><span>Layer</span><span>moonrtc modules</span></div>
+                <div class="ladder-row">
+                  <span class="ladder-layer">L5</span>
+                  <div class="ladder-body"><strong>Signaling</strong><span>SDP offer/answer · WHIP/WHEP · ASGI 3.0</span></div>
+                </div>
+                <div class="ladder-row">
+                  <span class="ladder-layer">L4</span>
+                  <div class="ladder-body"><strong>NAT traversal</strong><span>STUN Binding · TURN relay · ICE checks</span></div>
+                </div>
+                <div class="ladder-row">
+                  <span class="ladder-layer">L3</span>
+                  <div class="ladder-body"><strong>Media</strong><span>RTP · RTCP · SRTP / SRTCP</span></div>
+                </div>
+                <div class="ladder-row">
+                  <span class="ladder-layer">L2</span>
+                  <div class="ladder-body"><strong>Data</strong><span>SCTP association · DCEP DataChannels</span></div>
+                </div>
+                <div class="ladder-row">
+                  <span class="ladder-layer">L1</span>
+                  <div class="ladder-body"><strong>One UDP port</strong><span>RFC 7983 first-byte demultiplexer</span></div>
+                </div>
+                <div class="demo-strip">
+                  <div class="demo-strip-title">RFC 7983 first-byte map · one multiplexed port</div>
+                  <div class="demo-scale" aria-hidden="true">
+                    <i class="stun"></i><i class="dtls"></i><i class="turn"></i><i class="rtp"></i>
+                  </div>
+                  <div class="demo-scale-marks"><span>0 STUN</span><span>20 DTLS</span><span>64 TURN</span><span>128 RTP</span><span>255</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="install">
+          <h2 class="section-title" data-i18n="index.installTitle">Install and quick start<a class="anchor-link" href="#install" aria-label="Link to install">¶</a></h2>
+          <p class="section-intro" data-i18n="index.installLead">Add the module, import the packages you need, and build an offer in six lines. The snippet below compiles against the source on this branch.</p>
+          <div class="install-row">
+            <div>
+              <figure class="code">
+                <figcaption><span>Shell</span></figcaption>
+                <pre data-lang="shell"><code>moon add moonbitstack/moonrtc</code></pre>
+              </figure>
+              <figure class="code">
+                <figcaption><span>moon.pkg</span><span>configuration</span></figcaption>
+                <pre data-lang="moonbit" data-nocheck><code>import {
+  "moonbitstack/moonrtc",
+  "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moonip",
+}</code></pre>
+              </figure>
+            </div>
+            <div>
+              <figure class="code">
+                <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+                <pre data-lang="mbt"><code>let addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 10), 60001)
+let peer = @moonrtc.Peer::new(
+  @moonrtc.Offerer,
+  { ufrag: "demo", pwd: "demo-password-22-bytes!" },
+  addr,
+  { alg: "sha-256", hash: "AA:BB:CC:DD" },
+)
+let offer = @sdp.encode(peer.create_sdp())
+println("offer ready: " + offer.contains("a=setup:actpass").to_string())</code></pre>
+              </figure>
+              <div class="output-plate"><span class="plate-label">Output</span><pre>offer ready: true</pre></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="architecture">
+          <h2 class="section-title" data-i18n="index.archTitle">The stack, top to bottom<a class="anchor-link" href="#architecture" aria-label="Link to architecture">¶</a></h2>
+          <p class="section-intro" data-i18n="index.archLead">Twelve packages, one responsibility each. Import only what a program needs; the root package wires them together for the common path.</p>
+          <table class="stack-table">
+            <thead><tr><th>Layer</th><th>Packages</th><th>Specifications</th></tr></thead>
+            <tbody>
+              <tr><td>Signaling</td><td><code>sdp</code> · <code>whip</code> · <code>asgi</code></td><td>RFC 8866, 8829, 9725 · ASGI 3.0</td></tr>
+              <tr><td>NAT traversal</td><td><code>stun</code> · <code>turn</code> · <code>ice</code></td><td>RFC 8489, 8656, 8445</td></tr>
+              <tr><td>Media</td><td><code>rtp</code> · <code>srtp</code></td><td>RFC 3550, 4585, 3711, 7714</td></tr>
+              <tr><td>Data</td><td><code>sctp</code> · <code>dc</code></td><td>RFC 9260, 8261, 8831, 8832</td></tr>
+              <tr><td>Demux</td><td><code>demux</code></td><td>RFC 7983 §7, RFC 5761 §4</td></tr>
+              <tr><td>Facade</td><td><code>moonrtc</code></td><td><code>Peer</code> over all of the above</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="capabilities">
+          <h2 class="section-title" data-i18n="index.capTitle">What the stack does<a class="anchor-link" href="#capabilities" aria-label="Link to capabilities">¶</a></h2>
+          <div class="feature-list">
+            <div class="feature-row">
+              <h3 data-i18n="index.f1t">One Peer facade</h3>
+              <p data-i18n="index.f1">Create a peer, exchange SDP, run ICE checks, send SRTP-protected RTP, open DataChannels and receive every event through one <code>receive</code> call.</p>
+            </div>
+            <div class="feature-row">
+              <h3 data-i18n="index.f2t">Sans-I/O state machines</h3>
+              <p data-i18n="index.f2">No sockets, threads or clocks inside the packages. Bytes go in, packets and events come out, so tests replay the same input on wasm, wasm-gc, js and native.</p>
+            </div>
+            <div class="feature-row">
+              <h3 data-i18n="index.f3t">Media protection beside the codec</h3>
+              <p data-i18n="index.f3">SRTP and SRTCP with AES-CM and AES-GCM profiles, 10- or 4-byte authentication tags, replay-tracked indices and constant-time verification.</p>
+            </div>
+            <div class="feature-row">
+              <h3 data-i18n="index.f4t">DataChannels end to end</h3>
+              <p data-i18n="index.f4">User-space SCTP with CRC32c checksums, the four-way handshake and SACKs, plus DCEP OPEN/ACK and text or binary messages over any stream.</p>
+            </div>
+            <div class="feature-row">
+              <h3 data-i18n="index.f5t">Signaling ready to mount</h3>
+              <p data-i18n="index.f5">A WHIP/WHEP HTTP router with CORS, session resources and trickle ICE, exposed as an ASGI 3.0 app for HTTP, WebSocket and lifespan events.</p>
+            </div>
+            <div class="feature-row">
+              <h3 data-i18n="index.f6t">IPv4 and IPv6 candidates</h3>
+              <p data-i18n="index.f6">XOR-encoded STUN addresses, TURN ChannelData framing and ICE priority formulas follow RFC 8489 and RFC 8445 for both address families.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="packages">
+          <h2 class="section-title" data-i18n="index.pkgTitle">Packages<a class="anchor-link" href="#packages" aria-label="Link to packages">¶</a></h2>
+          <p class="section-intro" data-i18n="index.pkgLead">Every package publishes its interface in <code>pkg.generated.mbti</code>; the API reference is generated from those files and the <code>///</code> comments in source.</p>
+          <div class="pkg-index">
+            <a class="pkg-row" href="api.html#moonrtc-top"><span class="pkg-no">01</span><span><span class="pkg-name">moonbitstack/moonrtc</span><span class="pkg-desc">High-level Peer facade over SDP, ICE, SRTP, SCTP and DataChannels.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#sdp-top"><span class="pkg-no">02</span><span><span class="pkg-name">moonrtc/sdp</span><span class="pkg-desc">RFC 8866 / 8829 SDP parsing, canonical serialization and DataChannel offers.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#stun-top"><span class="pkg-no">03</span><span><span class="pkg-name">moonrtc/stun</span><span class="pkg-desc">RFC 8489 codec with XOR addresses, HMAC-SHA1 integrity and CRC-32 fingerprint.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#turn-top"><span class="pkg-no">04</span><span><span class="pkg-name">moonrtc/turn</span><span class="pkg-desc">RFC 8656 control messages and padded ChannelData framing.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#ice-top"><span class="pkg-no">05</span><span><span class="pkg-name">moonrtc/ice</span><span class="pkg-desc">RFC 8445 candidate priorities, pair checks and nomination.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#rtp-top"><span class="pkg-no">06</span><span><span class="pkg-name">moonrtc/rtp</span><span class="pkg-desc">RFC 3550 / 4585 RTP, RTCP reports and feedback, 48-bit sequence tracker.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#srtp-top"><span class="pkg-no">07</span><span><span class="pkg-name">moonrtc/srtp</span><span class="pkg-desc">RFC 3711 / 7714 key derivation, AES-CM and AES-GCM protection.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#sctp-top"><span class="pkg-no">08</span><span><span class="pkg-name">moonrtc/sctp</span><span class="pkg-desc">RFC 9260 user-space association, chunks and CRC32c packet codec.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#dc-top"><span class="pkg-no">09</span><span><span class="pkg-name">moonrtc/dc</span><span class="pkg-desc">RFC 8832 DCEP open/ack, channel state and text or binary messages.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#demux-top"><span class="pkg-no">10</span><span><span class="pkg-name">moonrtc/demux</span><span class="pkg-desc">RFC 7983 first-byte classification of a multiplexed UDP port.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#whip-top"><span class="pkg-no">11</span><span><span class="pkg-name">moonrtc/whip</span><span class="pkg-desc">RFC 9725 WHIP and WHEP HTTP signaling router.</span></span><span class="pkg-go">API →</span></a>
+            <a class="pkg-row" href="api.html#asgi-top"><span class="pkg-no">12</span><span><span class="pkg-name">moonrtc/asgi</span><span class="pkg-desc">ASGI 3.0 HTTP, WebSocket and lifespan app for the signaling server.</span></span><span class="pkg-go">API →</span></a>
+          </div>
+        </section>
+
+        <section class="section" id="vectors">
+          <h2 class="section-title" data-i18n="index.vecTitle">Conformance<a class="anchor-link" href="#vectors" aria-label="Link to conformance">¶</a></h2>
+          <p class="section-intro" data-i18n="index.vecLead">The test suite pins published reference vectors and round-trips every codec on all four build targets.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Area</th><th>Reference</th><th>What is checked</th></tr></thead>
+              <tbody>
+                <tr><td>STUN</td><td>RFC 5769 §2.1</td><td>Binding request wire bytes with SOFTWARE, PRIORITY, ICE-CONTROLLING, MESSAGE-INTEGRITY and FINGERPRINT; integrity verified with the published key.</td></tr>
+                <tr><td>SRTP</td><td>RFC 3711 §B.3</td><td>Session keys derived from the appendix master key and salt match the published cipher key, auth key and salt byte for byte.</td></tr>
+                <tr><td>ICE</td><td>RFC 8445 §5.1.2.1, §6.1.2.3</td><td>Candidate priority weights for host, srflx, prflx and relay; pair priority ordering; nomination through USE-CANDIDATE.</td></tr>
+                <tr><td>RTP / RTCP</td><td>RFC 3550, RFC 4585</td><td>Big-endian headers, 64-bit timestamps and SSRCs, Sender Report, Receiver Report, BYE, PLI and NACK round-trips.</td></tr>
+                <tr><td>SRTP / SRTCP</td><td>RFC 3711, RFC 7714</td><td>Protect and unprotect across AES-CM and AES-GCM profiles; one-bit tampering raises authentication failure.</td></tr>
+                <tr><td>SCTP / DCEP</td><td>RFC 9260, RFC 8832</td><td>CRC32c checksum, four-way handshake, DATA/SACK chunks, DCEP OPEN with every channel type and one-byte ACK.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-band">
+            <span class="verdict ok"><!-- tests -->55<!-- /tests --> tests · per target</span>
+            <span class="verdict ok"><!-- targets -->4<!-- /targets --> build targets</span>
+            <span class="verdict ok">zero sockets in the library</span>
+          </div>
+        </section>
+
+        <section class="section" id="demo">
+          <h2 class="section-title" data-i18n="index.demoTitle">Try it in the browser<a class="anchor-link" href="#demo" aria-label="Link to demo">¶</a></h2>
+          <p class="section-intro" data-i18n="index.demoLead">The demo compiles this module to JavaScript and runs it live: negotiate SDP, punch STUN checks, inspect RTP and SRTP byte by byte, or watch SCTP and DCEP complete a handshake. Nothing is simulated in JavaScript.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="demo.html" data-i18n="index.demoOpen">Open the interactive labs</a>
+            <a class="btn btn-ghost" href="guide.html" data-i18n="index.demoGuide">Read the guide first</a>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <div>
+          <strong>moonrtc</strong>
+          <p data-i18n="footer.tag">Pure MoonBit WebRTC stack: signaling, NAT traversal, media protection and data channels.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.docs">Documentation</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+          <li><a href="guide.html" data-i18n="nav.guide">Guide</a></li>
+          <li><a href="api.html" data-i18n="nav.api">API reference</a></li>
+          <li><a href="demo.html" data-i18n="nav.demo">Live demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.repo">Repository</h2>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc">Source on GitHub</a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Issues</a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.specs">Specifications</h2>
+        <ul>
+          <li>RFC 7983 · 8866 · 8829</li>
+          <li>RFC 8489 · 8656 · 8445</li>
+          <li>RFC 3550 · 3711 · 7714</li>
+          <li>RFC 9260 · 8831 · 8832 · 9725</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>moonrtc · Apache-2.0 · MoonBit</span>
+      <span data-i18n="footer.note">Documentation regenerated from src on every push.</span>
+    </div>
+  </footer>
+
+  <div class="doc-fabs" role="region" aria-label="Documentation controls">
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-help" data-fab-pop hidden>
+        <h3 data-i18n="fab.help.title">Getting help</h3>
+        <ul>
+          <li><a href="guide.html" data-i18n="fab.help.guide">Read the guide <span>11 chapters</span></a></li>
+          <li><a href="api.html" data-i18n="fab.help.api">Browse the API reference <span>all items</span></a></li>
+          <li><a href="demo.html" data-i18n="fab.help.demo">Run the live demo <span>browser</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Ask on GitHub Issues <span>github.com</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">Open mooncakes.io <span>package</span></a></li>
+        </ul>
+      </div>
+      <button class="fab" type="button" data-fab-toggle="fab-help" aria-expanded="false" aria-controls="fab-help">
+        <span data-i18n="fab.help">Getting Help</span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="lang-tray" id="lang-tray" data-lang-tray hidden>
+        <button class="lang-chip" type="button" data-lang-chip="en" aria-pressed="true">en</button>
+        <button class="lang-chip" type="button" data-lang-chip="zh-hans" aria-pressed="false">zh-hans</button>
+      </div>
+      <button class="fab" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-tray">
+        <span><span data-i18n="fab.lang">Language</span>: <strong data-lang-label>en</strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-version" data-fab-pop hidden>
+        <h3 data-i18n="fab.version.title">Module version</h3>
+        <p data-i18n="fab.version.body">This site documents the source on the master branch, whose moon.mod reads 0.1.1.</p>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc/blob/master/moon.mod">moon.mod on GitHub <span>version</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/releases">Releases <span>tags</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io <span>published</span></a></li>
+        </ul>
+      </div>
+      <button class="fab fab-version" type="button" data-fab-toggle="fab-version" aria-expanded="false" aria-controls="fab-version">
+        <span><span data-i18n="fab.version">Module version</span>: <strong><!-- version -->0.1.1<!-- /version --></strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <button class="fab fab-top" type="button" data-scroll-top aria-label="Back to top" data-i18n-aria="fab.top">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="page-scroll" aria-hidden="true"><div class="page-scroll-thumb" data-scroll-thumb></div></div>
+</body>
+</html>

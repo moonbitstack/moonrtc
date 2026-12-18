@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide — moonrtc</title>
+  <meta name="description" content="A progressive guide to moonrtc: build peers, exchange SDP, run ICE checks, protect RTP with SRTP, open DataChannels over SCTP, serve WHIP/WHEP and demultiplex one UDP port.">
+  <meta name="theme-color" content="#155680">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 46 C 8 28 22 8 52 18' fill='none' stroke='%232b88c2' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M12 46 C 32 56 56 40 52 18' fill='none' stroke='%237ccdf3' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M22 37 C 25 37 26 32 29 32 C 32 32 33 37 36 37 C 39 37 41 25 44 25' fill='none' stroke='%23f6ad4c' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='46' r='5.6' fill='%23dd8620' stroke='%23fffdf8' stroke-width='1.8'/%3E%3Ccircle cx='52' cy='18' r='5.6' fill='%23134a70' stroke='%23c8ebff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var m = sessionStorage.getItem("moonrtc.theme");
+        if (["system", "light", "dark", "scheduled"].indexOf(m) === -1) m = "system";
+        var z = sessionStorage.getItem("moonrtc.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        r.setAttribute("data-theme", t);
+        r.setAttribute("data-mode", m);
+        r.style.colorScheme = t;
+        var l = sessionStorage.getItem("moonrtc.lang");
+        if (l !== "en" && l !== "zh-hans") {
+          var p = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          l = String(p).toLowerCase().indexOf("zh") === 0 ? "zh-hans" : "en";
+        }
+        r.setAttribute("data-lang", l);
+        if (l === "zh-hans") r.lang = "zh-Hans";
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="moonrtc home">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+          <span class="brand-word">moon<em>rtc</em></span>
+          <span class="brand-tag">WebRTC protocol stack<br>for MoonBit</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-i18n="nav.overview">Overview</a>
+          <a href="guide.html" aria-current="page" data-i18n="nav.guide">Guide</a>
+          <a href="api.html" data-i18n="nav.api">API</a>
+          <a href="demo.html" data-i18n="nav.demo">Demo</a>
+          <a class="nav-github" href="https://github.com/moonbitstack/moonrtc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+        <label class="header-search">
+          <span class="sr-only">Search the sidebar</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4L14 14" stroke-linecap="round"/></svg>
+          <input type="search" data-site-search placeholder="Search this page" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="appearance-menu">
+          <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearance-panel" aria-label="Appearance and timezone" data-i18n-aria="appearance.aria">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.4v1.6M8 13v1.6M1.4 8H3M13 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1"/></svg>
+            <span data-i18n="appearance.label">Appearance</span>
+          </button>
+          <div class="appearance-panel" id="appearance-panel" data-appearance-panel hidden>
+            <h2 data-i18n="appearance.title">Appearance</h2>
+            <p class="panel-lead" data-i18n="appearance.lead">Follow the system, pin a surface, or switch with daylight hours in your timezone.</p>
+            <div class="option-grid" role="group" aria-label="Theme mode">
+              <button class="option-btn" type="button" data-theme-option="system" aria-pressed="true" data-i18n="theme.system">System</button>
+              <button class="option-btn" type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+              <button class="option-btn" type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+              <button class="option-btn" type="button" data-theme-option="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+            </div>
+            <label class="panel-lead" for="tz-input" data-i18n="theme.tz">Daylight timezone (IANA)</label>
+            <form class="tz-form" data-tz-form>
+              <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/Berlin">
+              <button type="submit" data-i18n="theme.set">Set</button>
+            </form>
+            <div class="tz-presets">
+              <button type="button" data-tz-preset="UTC">UTC</button>
+              <button type="button" data-tz-preset="Europe/Berlin">Europe/Berlin</button>
+              <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+              <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+              <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+            </div>
+            <p class="panel-status" data-tz-status aria-live="polite"></p>
+            <p class="clock-note" data-theme-clock></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <div class="wrap">
+        <ol>
+          <li><a href="index.html" data-i18n="crumb.home">Home</a></li>
+          <li><a href="index.html" data-i18n="crumb.docs">Documentation</a></li>
+          <li><span aria-current="page" data-i18n="nav.guide">Guide</span></li>
+        </ol>
+      </div>
+    </nav>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-side" data-spy aria-label="On this page">
+      <p class="side-heading" data-i18n="guide.toc">On this page</p>
+      <ol class="side-nav">
+        <li><a href="#ch-01"><span class="side-no">01</span><span data-i18n="guide.c1">Install and create a peer</span></a></li>
+        <li><a href="#ch-02"><span class="side-no">02</span><span data-i18n="guide.c2">Offer and answer over SDP</span></a></li>
+        <li><a href="#ch-03"><span class="side-no">03</span><span data-i18n="guide.c3">ICE connectivity checks</span></a></li>
+        <li><a href="#ch-04"><span class="side-no">04</span><span data-i18n="guide.c4">RTP and RTCP packets</span></a></li>
+        <li><a href="#ch-05"><span class="side-no">05</span><span data-i18n="guide.c5">Protect media with SRTP</span></a></li>
+        <li><a href="#ch-06"><span class="side-no">06</span><span data-i18n="guide.c6">SCTP and DataChannel</span></a></li>
+        <li><a href="#ch-07"><span class="side-no">07</span><span data-i18n="guide.c7">TURN ChannelData</span></a></li>
+        <li><a href="#ch-08"><span class="side-no">08</span><span data-i18n="guide.c8">WHIP and WHEP signaling</span></a></li>
+        <li><a href="#ch-09"><span class="side-no">09</span><span data-i18n="guide.c9">Mount the ASGI app</span></a></li>
+        <li><a href="#ch-10"><span class="side-no">10</span><span data-i18n="guide.c10">Send media through Peer</span></a></li>
+        <li><a href="#ch-11"><span class="side-no">11</span><span data-i18n="guide.c11">Demultiplex one port</span></a></li>
+      </ol>
+      <p class="side-note" data-i18n="guide.sidenote">Every MoonBit block on this page compiles against the current source and its output comes from running it. The <a href="api.html">API reference</a> lists every public item.</p>
+    </aside>
+
+    <main class="doc-main" id="content">
+      <article class="doc-sheet">
+        <header class="page-head">
+          <span class="eyebrow" data-i18n="guide.eyebrow">Progressive guide</span>
+          <h1 data-i18n="guide.title">From an SDP offer to a DataChannel message</h1>
+          <p class="lead" data-i18n="guide.lead">Eleven short chapters carry one session from two bare peers to encrypted media, open DataChannels, a WHIP endpoint and a demultiplexed UDP port. Read them in order: later chapters reuse the peers built earlier.</p>
+          <div class="meta-line">
+            <span>11 chapters</span>
+            <span>12 compiled blocks</span>
+            <span>4 build targets</span>
+          </div>
+        </header>
+
+        <section class="chapter" id="ch-01">
+          <h2><span class="chapno">01</span><span data-i18n="guide.c1">Install and create a peer</span><a class="anchor-link" href="#ch-01" aria-label="Link to chapter 1">¶</a></h2>
+          <p data-i18n="guide.p1">Add the module to a MoonBit project. The stack has no I/O layer: each package turns bytes into events and events into bytes, so the same code runs on wasm, wasm-gc, js and native.</p>
+          <figure class="code">
+            <figcaption><span>Shell</span></figcaption>
+            <pre data-lang="shell"><code>moon add moonbitstack/moonrtc</code></pre>
+          </figure>
+          <p data-i18n="guide.p2">The guide uses these imports. Aliases are declared where a package name alone is ambiguous:</p>
+          <figure class="code">
+            <figcaption><span>moon.pkg</span><span>configuration</span></figcaption>
+            <pre data-lang="moonbit" data-nocheck><code>import {
+  "moonbitstack/moonrtc",
+  "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moonrtc/stun",
+  "moonbitstack/moonrtc/ice",
+  "moonbitstack/moonrtc/rtp",
+  "moonbitstack/moonrtc/srtp",
+  "moonbitstack/moonrtc/sctp",
+  "moonbitstack/moonrtc/turn",
+  "moonbitstack/moonrtc/demux",
+  "moonbitstack/moonrtc/whip",
+  "moonbitstack/moonrtc/asgi",
+  "moonbitstack/moonasgi/http" @asgi_http,
+  "moonbitstack/moonasgi/spec" @asgi_spec,
+  "moonbitstack/moontls/srtp" @moontls_srtp,
+  "moonbitstack/moonip",
+  "moonbitlang/core/encoding/utf8",
+}</code></pre>
+          </figure>
+          <p data-i18n="guide.p3">A peer is created from its role, ICE credentials, host candidate address and certificate fingerprint. The offerer is the ICE controlling side; the answerer is controlled.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let alice_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 10), 60001)
+let alice = @moonrtc.Peer::new(
+  @moonrtc.Offerer,
+  { ufrag: "alice", pwd: "alice-password-22-bytes!" },
+  alice_addr,
+  { alg: "sha-256", hash: "AA:BB:CC:DD" },
+)
+println("local candidates: " + alice.ice.local_candidates.length().to_string())
+println("state is New: " + (alice.state == @moonrtc.New).to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B01">local candidates: 1
+state is New: true</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-02">
+          <h2><span class="chapno">02</span><span data-i18n="guide.c2">Offer and answer over SDP</span><a class="anchor-link" href="#ch-02" aria-label="Link to chapter 2">¶</a></h2>
+          <p data-i18n="guide.p4">The offerer serializes its session with <code>create_sdp</code>, the answerer parses it, attaches its own credentials and produces the answer, and the offerer applies that answer. Both sides are now <code>Connecting</code>.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let bob_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 20), 60002)
+let bob = @moonrtc.Peer::new(
+  @moonrtc.Answerer,
+  { ufrag: "bob", pwd: "bob-password-22-bytes!!" },
+  bob_addr,
+  { alg: "sha-256", hash: "11:22:33:44" },
+)
+let offer = @sdp.encode(alice.create_sdp())
+bob.set_remote_sdp(@sdp.parse(offer))
+let answer = @sdp.encode(bob.create_sdp())
+alice.set_remote_sdp(@sdp.parse(answer))
+println(offer)
+println("--- answer ---")
+println(answer)
+let connecting = alice.state == @moonrtc.Connecting &amp;&amp; bob.state == @moonrtc.Connecting
+println("peers connecting: " + connecting.to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B02">v=0
+o=- 1 1 IN IP4 127.0.0.1
+s=-
+t=0 0
+a=ice-ufrag:alice
+a=ice-pwd:alice-password-22-bytes!
+a=fingerprint:sha-256 AA:BB:CC:DD
+a=group:BUNDLE 0
+m=application 9 UDP/DTLS/SCTP webrtc-datachannel
+c=IN IP4 0.0.0.0
+a=ice-ufrag:alice
+a=ice-pwd:alice-password-22-bytes!
+a=fingerprint:sha-256 AA:BB:CC:DD
+a=setup:actpass
+a=mid:0
+a=candidate:1 1 udp 2130706431 203.0.113.10 60001 typ host
+a=sctp-port:5000
+--- answer ---
+v=0
+o=- 1 1 IN IP4 127.0.0.1
+s=-
+t=0 0
+a=ice-ufrag:bob
+a=ice-pwd:bob-password-22-bytes!!
+a=fingerprint:sha-256 11:22:33:44
+a=group:BUNDLE 0
+m=application 9 UDP/DTLS/SCTP webrtc-datachannel
+c=IN IP4 0.0.0.0
+a=ice-ufrag:bob
+a=ice-pwd:bob-password-22-bytes!!
+a=fingerprint:sha-256 11:22:33:44
+a=setup:passive
+a=mid:0
+a=candidate:1 1 udp 2130706431 203.0.113.20 60002 typ host
+a=sctp-port:5000
+peers connecting: true</pre></div>
+          <p data-i18n="guide.p5">Parsing the answer gives back structured fields. The media section is a bundle member with <code>sctp-port:5000</code>, a host candidate and the DTLS role <code>passive</code>.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let parsed = @sdp.parse(answer)
+let media = parsed.media[0]
+println("bundle=" + parsed.group_bundle.join(",") + " kind=" + media.kind + " proto=" + media.proto)
+println("formats=" + media.formats.join(",") + " candidates=" + media.candidates.length().to_string())
+println("media attrs=" + media.attrs.map(fn(a) { a.0 + "=" + a.1 }).join(", "))</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B03">bundle=0 kind=application proto=UDP/DTLS/SCTP
+formats=webrtc-datachannel candidates=1
+media attrs=sctp-port=5000</pre></div>
+          <aside class="note"><p><strong data-i18n="guide.note1.t">Role negotiation.</strong> <span data-i18n="guide.note1">The offerer advertises <code>a=setup:actpass</code> so the answerer can choose <code>passive</code>; the DTLS handshake itself runs through <code>moontls</code>.</span></p></aside>
+        </section>
+
+        <section class="chapter" id="ch-03">
+          <h2><span class="chapno">03</span><span data-i18n="guide.c3">ICE connectivity checks</span><a class="anchor-link" href="#ch-03" aria-label="Link to chapter 3">¶</a></h2>
+          <p data-i18n="guide.p6">The offerer builds a STUN Binding request carrying <code>USERNAME</code>, <code>PRIORITY</code>, <code>ICE-CONTROLLING</code>, the <code>USE-CANDIDATE</code> flag, HMAC-SHA1 <code>MESSAGE-INTEGRITY</code> and a CRC-32 <code>FINGERPRINT</code>. The answerer authenticates it, marks the pair succeeded and answers with <code>XOR-MAPPED-ADDRESS</code>.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let tx_id = b"moonrtc-tx01"
+let request = alice.build_ice_check(tx_id, nominate=true).unwrap()
+let msg = @stun.decode(request)
+let is_binding = msg.method_ == @stun.Binding
+println("request: " + request.length().to_string() + " bytes, Binding=" + is_binding.to_string() + ", attrs=" + msg.attrs.length().to_string())
+let integrity = @stun.verify_integrity(request, @utf8.encode("bob-password-22-bytes!!"))
+let fingerprint = @stun.verify_fingerprint(request)
+println("integrity=" + integrity.to_string() + " fingerprint=" + fingerprint.to_string())
+let (bob_out, _) = bob.receive(request, alice_addr)
+let response = bob_out[0]
+let (alice_out, _) = alice.receive(response, bob_addr)
+println("response: " + response.length().to_string() + " bytes; alice outbound=" + alice_out.length().to_string())
+let alice_ice = alice.ice.state == @ice.Completed
+let bob_ice = bob.ice.state == @ice.Completed
+println("ice: alice Completed=" + alice_ice.to_string() + " bob Completed=" + bob_ice.to_string())
+let pair = alice.ice.selected_pair().unwrap()
+println(
+  "selected pair: " +
+  pair.local_cand.addr.addr().to_string() +
+  ":" +
+  pair.local_cand.addr.port().to_string() +
+  " -> " +
+  pair.remote_cand.addr.addr().to_string() +
+  ":" +
+  pair.remote_cand.addr.port().to_string() +
+  " nominated=" +
+  pair.nominated.to_string(),
+)</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B04">request: 92 bytes, Binding=true, attrs=6
+integrity=true fingerprint=true
+response: 64 bytes; alice outbound=0
+ice: alice Completed=true bob Completed=true
+selected pair: 203.0.113.10:60001 -&gt; 203.0.113.20:60002 nominated=true</pre></div>
+          <aside class="note"><p><strong data-i18n="guide.note2.t">Candidate priority.</strong> <span data-i18n="guide.note2"><code>candidate_priority(Host)</code> yields <code>2130706431</code>: type preference 126 in the high byte, local preference 65535 in the middle and <code>256 − component</code> in the low byte (RFC 8445 §5.1.2.1).</span></p></aside>
+        </section>
+
+        <section class="chapter" id="ch-04">
+          <h2><span class="chapno">04</span><span data-i18n="guide.c4">RTP and RTCP packets</span><a class="anchor-link" href="#ch-04" aria-label="Link to chapter 4">¶</a></h2>
+          <p data-i18n="guide.p7">Media travels in RTP packets with a 12-byte header; control and feedback travel in RTCP. <code>SeqTracker</code> extends the 16-bit sequence number to the 48-bit index <code>(ROC &lt;&lt; 16) | seq</code> that SRTP needs, surviving wraparound.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let packet : @rtp.Packet = {
+  header: {
+    marker: true,
+    payload_type: 111,
+    seq: 4100,
+    timestamp: 96000U,
+    ssrc: 0x0badcafeU,
+    csrc: [],
+  },
+  payload: @utf8.encode("opus frame 001"),
+}
+let wire = packet.encode()
+println("rtp bytes: " + wire.length().to_string())
+let back = @rtp.Packet::decode(wire)
+println(
+  "decoded: pt=" +
+  back.header.payload_type.to_string() +
+  " seq=" +
+  back.header.seq.to_string() +
+  " ts=" +
+  back.header.timestamp.to_string() +
+  " ssrc=" +
+  back.header.ssrc.to_string() +
+  " marker=" +
+  back.header.marker.to_string() +
+  " payload=" +
+  @utf8.decode_lossy(back.payload),
+)
+let sr = @rtp.SenderReport(
+  ssrc=0x0badcafeU,
+  ntp_hi=1U,
+  ntp_lo=2U,
+  rtp_ts=96000U,
+  packets=3U,
+  octets=38U,
+).encode()
+let nack = @rtp.Nack(sender_ssrc=0x0badcafeU, media_ssrc=0x11223344U, pid=4100, blp=0x0001).encode()
+println("rtcp sr bytes=" + sr.length().to_string() + " nack bytes=" + nack.length().to_string())
+let tracker = @rtp.SeqTracker::new()
+let i1 = tracker.update(65535)
+let i2 = tracker.update(0)
+println("wrap: 65535 -> " + i1.to_string() + ", 0 -> " + i2.to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B05">rtp bytes: 26
+decoded: pt=111 seq=4100 ts=96000 ssrc=195939070 marker=true payload=opus frame 001
+rtcp sr bytes=28 nack bytes=16
+wrap: 65535 -&gt; 65535, 0 -&gt; 65536</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-05">
+          <h2><span class="chapno">05</span><span data-i18n="guide.c5">Protect media with SRTP</span><a class="anchor-link" href="#ch-05" aria-label="Link to chapter 5">¶</a></h2>
+          <p data-i18n="guide.p8">An SRTP context derives session keys from one master key and salt, encrypts the payload and appends an authentication tag. The header stays in the clear, authenticated as associated data; the extra ten bytes on the wire are the truncated HMAC-SHA1 tag.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let key = b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"
+let salt = b"\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad"
+let tx = @srtp.Context::new(@moontls_srtp.Aes128CmSha1Tag80, key, salt)
+let rx = @srtp.Context::new(@moontls_srtp.Aes128CmSha1Tag80, key, salt)
+let cipher_packet = tx.protect_rtp(wire)
+let opened = rx.unprotect_rtp(cipher_packet)
+println("plain=" + wire.length().to_string() + " cipher=" + cipher_packet.length().to_string() + " opened=" + opened.length().to_string())
+println("roundtrip: " + (opened == wire).to_string())
+let keys = @srtp.derive_session_keys(@moontls_srtp.Aes128CmSha1Tag80, key, salt)
+println("derived cipher key length=" + keys.cipher_key.length().to_string() + " auth key length=" + keys.auth_key.length().to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B06">plain=26 cipher=36 opened=26
+roundtrip: true
+derived cipher key length=16 auth key length=20</pre></div>
+          <aside class="note warn"><p><strong data-i18n="guide.note3.t">Tampering is rejected.</strong> <span data-i18n="guide.note3">Flipping one bit of the tag makes <code>unprotect_rtp</code> raise <code>AuthFailed</code> before any payload byte is returned.</span></p></aside>
+        </section>
+
+        <section class="chapter" id="ch-06">
+          <h2><span class="chapno">06</span><span data-i18n="guide.c6">SCTP and DataChannel</span><a class="anchor-link" href="#ch-06" aria-label="Link to chapter 6">¶</a></h2>
+          <p data-i18n="guide.p9">DataChannels ride on SCTP. The association performs the four-way handshake (INIT, INIT ACK, COOKIE ECHO, COOKIE ACK), then the DCEP layer opens a stream with a <code>DATA_CHANNEL_OPEN</code> message and waits for the one-byte acknowledgement.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let init = alice.initiate_sctp()
+let (s1, _) = bob.receive_sctp(init)
+let (s2, _) = alice.receive_sctp(s1[0])
+let (s3, _) = bob.receive_sctp(s2[0])
+let (s4, _) = alice.receive_sctp(s3[0])
+let total_packets = 1 + s1.length() + s2.length() + s3.length() + s4.length()
+println("handshake packets: " + total_packets.to_string())
+let established = alice.sctp.state == @sctp.Established &amp;&amp; bob.sctp.state == @sctp.Established
+println("established: " + established.to_string())
+let (channel, open_packet) = alice.open_channel("lab")
+let (acks, _) = bob.receive_sctp(open_packet)
+for pkt in acks {
+  let _ = alice.receive_sctp(pkt)
+}
+println("channel id=" + channel.id.to_string() + " label=" + channel.label + " open=" + channel.open.to_string())
+let text_packet = alice.send_text(channel.id, "hello moonrtc")
+let (_, events) = bob.receive_sctp(text_packet)
+println("bob received: " + events[0].text.unwrap_or(""))</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B07">handshake packets: 4
+established: true
+channel id=0 label=lab open=true
+bob received: hello moonrtc</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-07">
+          <h2><span class="chapno">07</span><span data-i18n="guide.c7">TURN ChannelData</span><a class="anchor-link" href="#ch-07" aria-label="Link to chapter 7">¶</a></h2>
+          <p data-i18n="guide.p10">When a relay is needed, TURN binds a channel number in <code>0x4000..=0x7fff</code>. ChannelData frames carry the payload behind a four-byte header and pad to a four-byte boundary so the receiver can skip frames without knowing the payload format.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let frame : @turn.ChannelData = { channel: 0x4001, payload: @utf8.encode("relay me") }
+let frame_wire = @turn.encode_channel_data(frame)
+let frame_back = @turn.decode_channel_data(frame_wire).unwrap()
+println("channelData bytes=" + frame_wire.length().to_string() + " channel=" + frame_back.channel.to_string() + " payload=" + @utf8.decode_lossy(frame_back.payload))</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B08">channelData bytes=12 channel=16385 payload=relay me</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-08">
+          <h2><span class="chapno">08</span><span data-i18n="guide.c8">WHIP and WHEP signaling</span><a class="anchor-link" href="#ch-08" aria-label="Link to chapter 8">¶</a></h2>
+          <p data-i18n="guide.p11">The signaling server accepts an SDP offer on <code>POST /whip</code> (or <code>/whep</code>), answers with status <code>201</code>, a <code>Location</code> header and an answer body of type <code>application/sdp</code>. Trickle ICE fragments arrive later as <code>PATCH</code> requests on the session URL.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let server = @whip.SignalingServer::new((_id, _offer, _kind) =&gt; {
+  @sdp.data_channel_sdp(
+    { ufrag: "media", pwd: "media-password-22-bytes!" },
+    { alg: "sha-256", hash: "55:66:77:88" },
+    @sdp.Passive,
+  )
+})
+let post : @asgi_http.Request = {
+  http_method: "POST",
+  path: "/whip",
+  query_string: b"",
+  headers: [("content-type", "application/sdp")],
+  body: @utf8.encode(offer),
+}
+let created = server.handle(post)
+println("status=" + created.status.to_string() + " location=" + created.header("location").unwrap_or(""))
+let patch : @asgi_http.Request = {
+  http_method: "PATCH",
+  path: "/whip/s1",
+  query_string: b"",
+  headers: [("content-type", "application/trickle-ice-sdpfrag")],
+  body: @utf8.encode("a=candidate:2 1 udp 2130706431 203.0.113.10 60001 typ host\r\n"),
+}
+let patched = server.handle(patch)
+println("patch status=" + patched.status.to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B09">status=201 location=/whip/s1
+patch status=204</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-09">
+          <h2><span class="chapno">09</span><span data-i18n="guide.c9">Mount the ASGI app</span><a class="anchor-link" href="#ch-09" aria-label="Link to chapter 9">¶</a></h2>
+          <p data-i18n="guide.p12"><code>as_app</code> boxes the same server as an <code>AsgiApplication</code>. The callable handles HTTP, WebSocket trickle signaling and lifespan shutdown, so it can run under <code>mooncat</code> or mount inside <code>moonapi</code> without another adapter.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let app = @asgi.as_app(server)
+let app_kind = match app {
+  @asgi_spec.Single(_) =&gt; "Single"
+  _ =&gt; "other"
+}
+println("asgi application: " + app_kind)</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B10">asgi application: Single</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-10">
+          <h2><span class="chapno">10</span><span data-i18n="guide.c10">Send media through Peer</span><a class="anchor-link" href="#ch-10" aria-label="Link to chapter 10">¶</a></h2>
+          <p data-i18n="guide.p13">With SRTP keys installed on both peers, <code>Peer::send_rtp</code> encrypts and <code>Peer::receive</code> classifies the datagram, decrypts it and emits an <code>RtpPacket</code> event with the original payload.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>alice.set_srtp_keys(@moontls_srtp.Aes128CmSha1Tag80, key, salt, key, salt)
+bob.set_srtp_keys(@moontls_srtp.Aes128CmSha1Tag80, key, salt, key, salt)
+let media_packet : @rtp.Packet = {
+  header: {
+    marker: true,
+    payload_type: 111,
+    seq: 4101,
+    timestamp: 96000U,
+    ssrc: 0x0badcafeU,
+    csrc: [],
+  },
+  payload: @utf8.encode("opus frame 002"),
+}
+let srtp_wire = alice.send_rtp(media_packet)
+let (_, media_events) = bob.receive(srtp_wire, alice_addr)
+println("srtp wire=" + srtp_wire.length().to_string() + " bytes, events=" + media_events.length().to_string())
+let decoded_media = match media_events[0] {
+  @moonrtc.RtpPacket(p) =&gt; @utf8.decode_lossy(p.payload)
+  _ =&gt; "unexpected"
+}
+println("bob decoded payload: " + decoded_media)</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B11">srtp wire=36 bytes, events=1
+bob decoded payload: opus frame 002</pre></div>
+        </section>
+
+        <section class="chapter" id="ch-11">
+          <h2><span class="chapno">11</span><span data-i18n="guide.c11">Demultiplex one port</span><a class="anchor-link" href="#ch-11" aria-label="Link to chapter 11">¶</a></h2>
+          <p data-i18n="guide.p14">One UDP port carries everything. <code>demux.classify</code> reads only the first byte (RFC 7983): 0–3 STUN, 20–63 DTLS, 64–79 TURN ChannelData, 128–191 RTP or RTCP. Within the RTP range, <code>is_rtcp</code> checks the masked payload type.</p>
+          <figure class="code">
+            <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
+            <pre data-lang="mbt"><code>let classify = fn(bytes : Bytes) {
+  match @demux.classify(bytes) {
+    @demux.Stun =&gt; ("STUN")
+    @demux.TurnChannel =&gt; ("TURN ChannelData")
+    @demux.Dtls =&gt; ("DTLS")
+    @demux.RtpRtcp =&gt; ("RTP/RTCP")
+    @demux.Unknown =&gt; ("Unknown")
+  }
+}
+println(
+  "stun=" +
+  classify(request) +
+  " turn=" +
+  classify(frame_wire) +
+  " rtp=" +
+  classify(wire) +
+  " dtls=" +
+  classify(b"\x16\xfe\xfd") +
+  " unknown=" +
+  classify(b"\x50\x00"),
+)
+println("rtcp flag: sr=" + @demux.is_rtcp(sr).to_string() + " rtp=" + @demux.is_rtcp(wire).to_string())</code></pre>
+          </figure>
+          <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B12">stun=STUN turn=TURN ChannelData rtp=RTP/RTCP dtls=DTLS unknown=Unknown
+rtcp flag: sr=true rtp=false</pre></div>
+          <aside class="note"><p><strong data-i18n="guide.note4.t">Next step.</strong> <span data-i18n="guide.note4">Try the same operations in the browser with editable inputs on the <a href="demo.html">live demo</a>, or look up every signature in the <a href="api.html">API reference</a>.</span></p></aside>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <div>
+          <strong>moonrtc</strong>
+          <p data-i18n="footer.tag">Pure MoonBit WebRTC stack: signaling, NAT traversal, media protection and data channels.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.docs">Documentation</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+          <li><a href="guide.html" data-i18n="nav.guide">Guide</a></li>
+          <li><a href="api.html" data-i18n="nav.api">API reference</a></li>
+          <li><a href="demo.html" data-i18n="nav.demo">Live demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.repo">Repository</h2>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc">Source on GitHub</a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Issues</a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.specs">Specifications</h2>
+        <ul>
+          <li>RFC 7983 · 8866 · 8829</li>
+          <li>RFC 8489 · 8656 · 8445</li>
+          <li>RFC 3550 · 3711 · 7714</li>
+          <li>RFC 9260 · 8831 · 8832 · 9725</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>moonrtc · Apache-2.0 · MoonBit</span>
+      <span data-i18n="footer.note">Documentation regenerated from src on every push.</span>
+    </div>
+  </footer>
+
+  <div class="doc-fabs" role="region" aria-label="Documentation controls">
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-help" data-fab-pop hidden>
+        <h3 data-i18n="fab.help.title">Getting help</h3>
+        <ul>
+          <li><a href="guide.html" data-i18n="fab.help.guide">Read the guide <span>11 chapters</span></a></li>
+          <li><a href="api.html" data-i18n="fab.help.api">Browse the API reference <span>all items</span></a></li>
+          <li><a href="demo.html" data-i18n="fab.help.demo">Run the live demo <span>browser</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Ask on GitHub Issues <span>github.com</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">Open mooncakes.io <span>package</span></a></li>
+        </ul>
+      </div>
+      <button class="fab" type="button" data-fab-toggle="fab-help" aria-expanded="false" aria-controls="fab-help">
+        <span data-i18n="fab.help">Getting Help</span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="lang-tray" id="lang-tray" data-lang-tray hidden>
+        <button class="lang-chip" type="button" data-lang-chip="en" aria-pressed="true">en</button>
+        <button class="lang-chip" type="button" data-lang-chip="zh-hans" aria-pressed="false">zh-hans</button>
+      </div>
+      <button class="fab" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-tray">
+        <span><span data-i18n="fab.lang">Language</span>: <strong data-lang-label>en</strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-version" data-fab-pop hidden>
+        <h3 data-i18n="fab.version.title">Module version</h3>
+        <p data-i18n="fab.version.body">This site documents the source on the master branch, whose moon.mod reads 0.1.1.</p>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc/blob/master/moon.mod">moon.mod on GitHub <span>version</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/releases">Releases <span>tags</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io <span>published</span></a></li>
+        </ul>
+      </div>
+      <button class="fab fab-version" type="button" data-fab-toggle="fab-version" aria-expanded="false" aria-controls="fab-version">
+        <span><span data-i18n="fab.version">Module version</span>: <strong><!-- version -->0.1.1<!-- /version --></strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <button class="fab fab-top" type="button" data-scroll-top aria-label="Back to top" data-i18n-aria="fab.top">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="page-scroll" aria-hidden="true"><div class="page-scroll-thumb" data-scroll-thumb></div></div>
+</body>
+</html>

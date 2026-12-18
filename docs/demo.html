@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demo — moonrtc</title>
+  <meta name="description" content="Interactive moonrtc labs running the library compiled to JavaScript: SDP offer/answer negotiation, STUN and ICE connectivity checks, RTP/SRTP packet anatomy, SCTP/DCEP DataChannels and the RFC 7983 demultiplexer.">
+  <meta name="theme-color" content="#155680">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 46 C 8 28 22 8 52 18' fill='none' stroke='%232b88c2' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M12 46 C 32 56 56 40 52 18' fill='none' stroke='%237ccdf3' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M22 37 C 25 37 26 32 29 32 C 32 32 33 37 36 37 C 39 37 41 25 44 25' fill='none' stroke='%23f6ad4c' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='46' r='5.6' fill='%23dd8620' stroke='%23fffdf8' stroke-width='1.8'/%3E%3Ccircle cx='52' cy='18' r='5.6' fill='%23134a70' stroke='%23c8ebff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var m = sessionStorage.getItem("moonrtc.theme");
+        if (["system", "light", "dark", "scheduled"].indexOf(m) === -1) m = "system";
+        var z = sessionStorage.getItem("moonrtc.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        r.setAttribute("data-theme", t);
+        r.setAttribute("data-mode", m);
+        r.style.colorScheme = t;
+        var l = sessionStorage.getItem("moonrtc.lang");
+        if (l !== "en" && l !== "zh-hans") {
+          var p = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          l = String(p).toLowerCase().indexOf("zh") === 0 ? "zh-hans" : "en";
+        }
+        r.setAttribute("data-lang", l);
+        if (l === "zh-hans") r.lang = "zh-Hans";
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/demo.css">
+  <link rel="stylesheet" href="assets/workbench.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+  <link rel="stylesheet" href="assets/demo.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-top">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="moonrtc home">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+          <span class="brand-word">moon<em>rtc</em></span>
+          <span class="brand-tag">WebRTC protocol stack<br>for MoonBit</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-i18n="nav.overview">Overview</a>
+          <a href="guide.html" data-i18n="nav.guide">Guide</a>
+          <a href="api.html" data-i18n="nav.api">API</a>
+          <a href="demo.html" aria-current="page" data-i18n="nav.demo">Demo</a>
+          <a class="nav-github" href="https://github.com/moonbitstack/moonrtc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+        <label class="header-search">
+          <span class="sr-only">Search the sidebar</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4L14 14" stroke-linecap="round"/></svg>
+          <input type="search" data-site-search placeholder="Search this page" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="appearance-menu">
+          <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearance-panel" aria-label="Appearance and timezone" data-i18n-aria="appearance.aria">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.4v1.6M8 13v1.6M1.4 8H3M13 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1"/></svg>
+            <span data-i18n="appearance.label">Appearance</span>
+          </button>
+          <div class="appearance-panel" id="appearance-panel" data-appearance-panel hidden>
+            <h2 data-i18n="appearance.title">Appearance</h2>
+            <p class="panel-lead" data-i18n="appearance.lead">Follow the system, pin a surface, or switch with daylight hours in your timezone.</p>
+            <div class="option-grid" role="group" aria-label="Theme mode">
+              <button class="option-btn" type="button" data-theme-option="system" aria-pressed="true" data-i18n="theme.system">System</button>
+              <button class="option-btn" type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+              <button class="option-btn" type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+              <button class="option-btn" type="button" data-theme-option="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+            </div>
+            <label class="panel-lead" for="tz-input" data-i18n="theme.tz">Daylight timezone (IANA)</label>
+            <form class="tz-form" data-tz-form>
+              <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/Berlin">
+              <button type="submit" data-i18n="theme.set">Set</button>
+            </form>
+            <div class="tz-presets">
+              <button type="button" data-tz-preset="UTC">UTC</button>
+              <button type="button" data-tz-preset="Europe/Berlin">Europe/Berlin</button>
+              <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+              <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+              <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+            </div>
+            <p class="panel-status" data-tz-status aria-live="polite"></p>
+            <p class="clock-note" data-theme-clock></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <div class="wrap">
+        <ol>
+          <li><a href="index.html" data-i18n="crumb.home">Home</a></li>
+          <li><a href="index.html" data-i18n="crumb.docs">Documentation</a></li>
+          <li><span aria-current="page" data-i18n="nav.demo">Live demo</span></li>
+        </ol>
+      </div>
+    </nav>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-side" aria-label="Labs">
+      <p class="side-heading" data-i18n="demo.toc">Labs</p>
+      <ol class="side-nav">
+        <li><a href="#lab-sdp" data-lab-link="sdp"><span class="side-no">01</span><span data-i18n="demo.tab1">SDP offer / answer</span></a></li>
+        <li><a href="#lab-ice" data-lab-link="ice"><span class="side-no">02</span><span data-i18n="demo.tab2">STUN / ICE checks</span></a></li>
+        <li><a href="#lab-packet" data-lab-link="packet"><span class="side-no">03</span><span data-i18n="demo.tab3">RTP / SRTP packets</span></a></li>
+        <li><a href="#lab-data" data-lab-link="data"><span class="side-no">04</span><span data-i18n="demo.tab4">SCTP / DataChannel</span></a></li>
+        <li><a href="#lab-demux" data-lab-link="demux"><span class="side-no">05</span><span data-i18n="demo.tab5">RFC 7983 demux</span></a></li>
+      </ol>
+      <p class="side-note" data-i18n="demo.sidenote">Every output on this page is produced by the library compiled to JavaScript from <code>src/examples/browser</code>. Edit any input and run it again.</p>
+    </aside>
+
+    <main class="doc-main" id="content">
+      <article class="doc-sheet">
+        <header class="page-head">
+          <span class="eyebrow" data-i18n="demo.eyebrow">Live workbench</span>
+          <h1 data-i18n="demo.title">Five labs, one compiled engine</h1>
+          <p class="lead" data-i18n="demo.lead">The inputs are real and so are the bytes. Each lab calls the MoonBit packages through a small JavaScript glue and renders what comes back: SDP text, STUN attributes, packet fields, handshake states and the first-byte map of a multiplexed UDP port.</p>
+          <div class="meta-line">
+            <span>engine: src/examples/browser → js</span>
+            <span>version <!-- version -->0.1.1<!-- /version --></span>
+            <span>no network calls</span>
+          </div>
+        </header>
+
+        <div class="lab-tabs" role="tablist" aria-label="Interactive labs">
+          <button class="lab-tab" type="button" role="tab" id="tab-sdp" aria-selected="true" aria-controls="lab-sdp" data-lab-tab="sdp"><span class="tab-no">01</span><span data-i18n="demo.tab1">SDP offer / answer</span></button>
+          <button class="lab-tab" type="button" role="tab" id="tab-ice" aria-selected="false" aria-controls="lab-ice" data-lab-tab="ice" tabindex="-1"><span class="tab-no">02</span><span data-i18n="demo.tab2">STUN / ICE checks</span></button>
+          <button class="lab-tab" type="button" role="tab" id="tab-packet" aria-selected="false" aria-controls="lab-packet" data-lab-tab="packet" tabindex="-1"><span class="tab-no">03</span><span data-i18n="demo.tab3">RTP / SRTP packets</span></button>
+          <button class="lab-tab" type="button" role="tab" id="tab-data" aria-selected="false" aria-controls="lab-data" data-lab-tab="data" tabindex="-1"><span class="tab-no">04</span><span data-i18n="demo.tab4">SCTP / DataChannel</span></button>
+          <button class="lab-tab" type="button" role="tab" id="tab-demux" aria-selected="false" aria-controls="lab-demux" data-lab-tab="demux" tabindex="-1"><span class="tab-no">05</span><span data-i18n="demo.tab5">RFC 7983 demux</span></button>
+        </div>
+
+        <section class="lab-panel" id="lab-sdp" role="tabpanel" aria-labelledby="tab-sdp" data-lab-panel="sdp">
+          <div class="lab-grid">
+            <form class="lab-form" data-form="sdp" novalidate>
+              <h3 data-i18n="demo.sdp.form">Offer / answer inputs</h3>
+              <div class="field-row">
+                <label class="field"><span>Offerer ufrag</span><input id="sdp-offer-ufrag" type="text" value="moonr" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span>Offerer password</span><input id="sdp-offer-pwd" type="text" value="moonrtc-offer-password" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <label class="field"><span>Offerer candidate · host:port</span><input id="sdp-offer-addr" type="text" value="203.0.113.10:60001" autocomplete="off" spellcheck="false"></label>
+              <div class="field-row">
+                <label class="field"><span>Answerer ufrag</span><input id="sdp-answer-ufrag" type="text" value="moona" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span>Answerer password</span><input id="sdp-answer-pwd" type="text" value="moonrtc-answer-password" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <label class="field"><span>Answerer candidate · host:port</span><input id="sdp-answer-addr" type="text" value="203.0.113.20:60002" autocomplete="off" spellcheck="false"></label>
+              <div class="lab-actions">
+                <button class="run-btn" type="submit" data-i18n="demo.sdp.run">Negotiate SDP</button>
+                <span class="run-status" data-status="sdp" aria-live="polite">Loading engine…</span>
+              </div>
+            </form>
+            <div class="lab-out" data-out="sdp"></div>
+          </div>
+        </section>
+
+        <section class="lab-panel" id="lab-ice" role="tabpanel" aria-labelledby="tab-ice" data-lab-panel="ice" hidden>
+          <div class="lab-grid">
+            <form class="lab-form" data-form="ice" novalidate>
+              <h3 data-i18n="demo.ice.form">Connectivity check inputs</h3>
+              <div class="field-row">
+                <label class="field"><span>Offerer ufrag</span><input id="ice-ufrag-a" type="text" value="moonr" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span>Offerer password</span><input id="ice-pwd-a" type="text" value="moonrtc-offer-password" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <label class="field"><span>Offerer candidate · host:port</span><input id="ice-addr-a" type="text" value="203.0.113.10:60001" autocomplete="off" spellcheck="false"></label>
+              <div class="field-row">
+                <label class="field"><span>Answerer ufrag</span><input id="ice-ufrag-b" type="text" value="moona" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span>Answerer password</span><input id="ice-pwd-b" type="text" value="moonrtc-answer-password" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <label class="field"><span>Answerer candidate · host:port</span><input id="ice-addr-b" type="text" value="203.0.113.20:60002" autocomplete="off" spellcheck="false"></label>
+              <label class="check-row"><input id="ice-nominate" type="checkbox" checked><span data-i18n="demo.ice.nominate">Add USE-CANDIDATE on the first check</span></label>
+              <div class="lab-actions">
+                <button class="run-btn" type="submit" data-i18n="demo.ice.run">Run connectivity checks</button>
+                <span class="run-status" data-status="ice" aria-live="polite">Loading engine…</span>
+              </div>
+            </form>
+            <div class="lab-out" data-out="ice"></div>
+          </div>
+        </section>
+
+        <section class="lab-panel" id="lab-packet" role="tabpanel" aria-labelledby="tab-packet" data-lab-panel="packet" hidden>
+          <div class="lab-grid">
+            <form class="lab-form" data-form="packet" novalidate>
+              <h3 data-i18n="demo.packet.form">Packet inputs</h3>
+              <div class="field-row three">
+                <label class="field"><span>Payload type</span><input id="pk-pt" type="text" value="111" autocomplete="off"></label>
+                <label class="field"><span>Sequence</span><input id="pk-seq" type="text" value="4100" autocomplete="off"></label>
+                <label class="field"><span>SSRC</span><input id="pk-ssrc" type="text" value="0x0badcafe" autocomplete="off"></label>
+              </div>
+              <label class="field"><span>Payload text</span><input id="pk-payload" type="text" value="opus frame 001" autocomplete="off"></label>
+              <label class="check-row"><input id="pk-marker" type="checkbox" checked><span data-i18n="demo.packet.marker">Marker bit on the RTP header</span></label>
+              <div class="field-row">
+                <label class="field"><span>SRTP profile</span>
+                  <select id="pk-profile">
+                    <option value="aes128-cm-sha1-80">AES-128-CM · HMAC-SHA1-80</option>
+                    <option value="aes128-cm-sha1-32">AES-128-CM · HMAC-SHA1-32</option>
+                    <option value="null-sha1-80">NULL cipher · HMAC-SHA1-80</option>
+                    <option value="aead-aes-128-gcm">AEAD AES-128-GCM</option>
+                    <option value="aead-aes-256-gcm">AEAD AES-256-GCM</option>
+                  </select>
+                </label>
+                <label class="field"><span>Master key · hex</span><input id="pk-key" type="text" value="000102030405060708090a0b0c0d0e0f" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <label class="field"><span>Master salt · hex</span><input id="pk-salt" type="text" value="a0a1a2a3a4a5a6a7a8a9aaabacadae" autocomplete="off" spellcheck="false"></label>
+              <div class="lab-actions">
+                <button class="run-btn" type="submit" data-i18n="demo.packet.run">Encode and protect</button>
+                <span class="run-status" data-status="packet" aria-live="polite">Loading engine…</span>
+              </div>
+            </form>
+            <div class="lab-out" data-out="packet"></div>
+          </div>
+        </section>
+
+        <section class="lab-panel" id="lab-data" role="tabpanel" aria-labelledby="tab-data" data-lab-panel="data" hidden>
+          <div class="lab-grid">
+            <form class="lab-form" data-form="data" novalidate>
+              <h3 data-i18n="demo.data.form">DataChannel inputs</h3>
+              <label class="field"><span>Channel label</span><input id="dc-label" type="text" value="chat" autocomplete="off" spellcheck="false"></label>
+              <label class="field"><span>Text message</span><input id="dc-text" type="text" value="hello moonrtc" autocomplete="off" spellcheck="false"></label>
+              <div class="lab-actions">
+                <button class="run-btn" type="submit" data-i18n="demo.data.run">Run handshake and send</button>
+                <span class="run-status" data-status="data" aria-live="polite">Loading engine…</span>
+              </div>
+            </form>
+            <div class="lab-out" data-out="data"></div>
+          </div>
+        </section>
+
+        <section class="lab-panel" id="lab-demux" role="tabpanel" aria-labelledby="tab-demux" data-lab-panel="demux" hidden>
+          <div class="lab-grid">
+            <div class="lab-form">
+              <h3 data-i18n="demo.demux.form">Probe a datagram</h3>
+              <p class="lead" data-i18n="demo.demux.lead">The map and every classification below come from <code>demux.classify</code> compiled to JavaScript. Pick a preset or type hexadecimal bytes.</p>
+              <label class="field"><span>Datagram hex</span><input id="demux-input" type="text" value="00 01 00 00" autocomplete="off" spellcheck="false"></label>
+              <div class="probe-input-row">
+                <button class="run-btn" type="button" id="demux-run" data-i18n="demo.demux.run">Classify</button>
+                <span class="run-status" data-status="demux" aria-live="polite">Loading engine…</span>
+              </div>
+              <div class="probe-presets" id="demux-presets">
+                <button type="button" data-preset="stun">STUN Binding</button>
+                <button type="button" data-preset="dtls">DTLS record</button>
+                <button type="button" data-preset="turn">TURN ChannelData</button>
+                <button type="button" data-preset="rtp">RTP media</button>
+                <button type="button" data-preset="rtcp">RTCP Sender Report</button>
+                <button type="button" data-preset="unknown">ZRTP byte</button>
+              </div>
+            </div>
+            <div class="lab-out" data-out="demux-probe"></div>
+          </div>
+          <div class="plate" style="margin-top:18px">
+            <div class="plate-head">
+              <h4 data-i18n="demo.demux.mapTitle">RFC 7983 first-byte map · all 256 leading bytes</h4>
+              <span class="plate-meta" data-ruler-meta>256 bytes classified by the engine</span>
+            </div>
+            <div class="plate-body">
+              <div class="ruler-wrap">
+                <div class="ruler" data-ruler aria-label="Classification of every leading byte"></div>
+                <div class="ruler-ticks" aria-hidden="true">
+                  <span style="left:0%">0</span><span style="left:25%">64</span><span style="left:50%">128</span><span style="left:75%">192</span><span style="left:100%">255</span>
+                </div>
+              </div>
+              <ul class="field-legend" data-demux-legend></ul>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <div>
+          <strong>moonrtc</strong>
+          <p data-i18n="footer.tag">Pure MoonBit WebRTC stack: signaling, NAT traversal, media protection and data channels.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.docs">Documentation</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+          <li><a href="guide.html" data-i18n="nav.guide">Guide</a></li>
+          <li><a href="api.html" data-i18n="nav.api">API reference</a></li>
+          <li><a href="demo.html" data-i18n="nav.demo">Live demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.repo">Repository</h2>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc">Source on GitHub</a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Issues</a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.specs">Specifications</h2>
+        <ul>
+          <li>RFC 7983 · 8866 · 8829</li>
+          <li>RFC 8489 · 8656 · 8445</li>
+          <li>RFC 3550 · 3711 · 7714</li>
+          <li>RFC 9260 · 8831 · 8832 · 9725</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>moonrtc · Apache-2.0 · MoonBit</span>
+      <span data-i18n="footer.note">Documentation regenerated from src on every push.</span>
+    </div>
+  </footer>
+
+  <div class="doc-fabs" role="region" aria-label="Documentation controls">
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-help" data-fab-pop hidden>
+        <h3 data-i18n="fab.help.title">Getting help</h3>
+        <ul>
+          <li><a href="guide.html" data-i18n="fab.help.guide">Read the guide <span>11 chapters</span></a></li>
+          <li><a href="api.html" data-i18n="fab.help.api">Browse the API reference <span>all items</span></a></li>
+          <li><a href="demo.html" data-i18n="fab.help.demo">Run the live demo <span>browser</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/issues">Ask on GitHub Issues <span>github.com</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">Open mooncakes.io <span>package</span></a></li>
+        </ul>
+      </div>
+      <button class="fab" type="button" data-fab-toggle="fab-help" aria-expanded="false" aria-controls="fab-help">
+        <span data-i18n="fab.help">Getting Help</span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="lang-tray" id="lang-tray" data-lang-tray hidden>
+        <button class="lang-chip" type="button" data-lang-chip="en" aria-pressed="true">en</button>
+        <button class="lang-chip" type="button" data-lang-chip="zh-hans" aria-pressed="false">zh-hans</button>
+      </div>
+      <button class="fab" type="button" data-lang-toggle aria-expanded="false" aria-controls="lang-tray">
+        <span><span data-i18n="fab.lang">Language</span>: <strong data-lang-label>en</strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="fab-stack">
+      <div class="fab-pop" id="fab-version" data-fab-pop hidden>
+        <h3 data-i18n="fab.version.title">Module version</h3>
+        <p data-i18n="fab.version.body">This site documents the source on the master branch, whose moon.mod reads 0.1.1.</p>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moonrtc/blob/master/moon.mod">moon.mod on GitHub <span>version</span></a></li>
+          <li><a href="https://github.com/moonbitstack/moonrtc/releases">Releases <span>tags</span></a></li>
+          <li><a href="https://mooncakes.io/docs/#/moonbitstack/moonrtc">mooncakes.io <span>published</span></a></li>
+        </ul>
+      </div>
+      <button class="fab fab-version" type="button" data-fab-toggle="fab-version" aria-expanded="false" aria-controls="fab-version">
+        <span><span data-i18n="fab.version">Module version</span>: <strong><!-- version -->0.1.1<!-- /version --></strong></span>
+        <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <button class="fab fab-top" type="button" data-scroll-top aria-label="Back to top" data-i18n-aria="fab.top">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="page-scroll" aria-hidden="true"><div class="page-scroll-thumb" data-scroll-thumb></div></div>
+</body>
+</html>

@@ -3,10 +3,15 @@
 /// per RFC 7983 §7.
 #derive(Eq, Debug)
 pub(all) enum PacketKind {
+  /// STUN message: leading byte `0..=3`.
   Stun
+  /// TURN ChannelData frame: leading byte `64..=79`.
   TurnChannel
+  /// DTLS record: leading byte `20..=63`.
   Dtls
+  /// RTP or RTCP packet: leading byte `128..=191`.
   RtpRtcp
+  /// Zero-length datagram, ZRTP (`16..=19`) or any unassigned leading byte.
   Unknown
 }
 

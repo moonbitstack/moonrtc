@@ -1,9 +1,14 @@
 ///|
+/// Error raised by SRTP key derivation and packet protection.
 #derive(Eq, Debug)
 pub(all) suberror SrtpError {
+  /// The master key, salt or derived key has an unusable size or value.
   InvalidKey
+  /// The packet is shorter than its RTP header or authentication tag.
   InvalidPacket
+  /// The authentication tag or GCM tag did not verify.
   AuthFailed
+  /// The packet index was already seen (replay).
   Replay
 }
 
@@ -51,14 +56,20 @@ pub fn derive_key(
 }
 
 ///|
+/// Session keys derived from one master key and salt (RFC 3711 §4.3).
 #derive(Eq, Debug)
 pub struct SessionKeys {
+  /// Cipher key used by AES-CM or AES-GCM.
   cipher_key : Bytes
+  /// Authentication key for HMAC-SHA1 profiles, empty for GCM.
   auth_key : Bytes
+  /// Cipher salt mixed into the per-packet IV or nonce.
   cipher_salt : Bytes
 }
 
 ///|
+/// Derive the RTP or SRTCP session keys for `profile` from a master key and
+/// salt. Set `is_srtcp` to true for the SRTCP key set.
 pub fn derive_session_keys(
   profile : @moontls_srtp.Profile,
   master_key : BytesView,
@@ -150,6 +161,8 @@ fn const_time_eq(a : BytesView, b : BytesView) -> Bool {
 }
 
 ///|
+/// One direction of an SRTP session: derived keys, RTP sequence tracker and
+/// SRTCP index counter.
 pub struct Context {
   profile : @moontls_srtp.Profile
   rtp_keys : SessionKeys
@@ -159,6 +172,8 @@ pub struct Context {
 }
 
 ///|
+/// Create a context for `profile` from a master key and salt, deriving both
+/// the RTP and the SRTCP key sets.
 pub fn Context::new(
   profile : @moontls_srtp.Profile,
   master_key : BytesView,
@@ -184,6 +199,8 @@ pub fn Context::new(
 }
 
 ///|
+/// Create a context from DTLS-exported SRTP keys. `is_sender_client` selects
+/// the client key and salt; the server side takes the server pair.
 pub fn Context::from_dtls_keys(
   profile : @moontls_srtp.Profile,
   keys : @moontls_srtp.Keys,

@@ -1,15 +1,22 @@
 ///|
+/// Fixed magic cookie in every STUN header (RFC 8489 §6).
 pub let magic_cookie : UInt32 = 0x2112a442U
 
 ///|
+/// XOR constant applied to the CRC-32 in the FINGERPRINT attribute.
 pub let fingerprint_xor : UInt32 = 0x5354554eU
 
 ///|
+/// Error raised while parsing a STUN message.
 #derive(Eq, Debug)
 pub(all) suberror StunError {
+  /// The buffer ends before the header or an attribute completes.
   Truncated
+  /// The message type, magic cookie or class is invalid.
   BadHeader
+  /// An attribute has a length or value the codec cannot accept.
   BadAttribute(Int32)
+  /// An address attribute carries an invalid family or address bytes.
   InvalidAddress
 }
 
@@ -25,55 +32,92 @@ pub impl Show for StunError with fn output(self, logger) {
 }
 
 ///|
+/// STUN message class encoded in the two class bits of the header.
 #derive(Eq, Debug)
 pub(all) enum Class {
+  /// A request expecting a response.
   Request
+  /// A one-way indication with no response.
   Indication
+  /// A successful response carrying attributes such as XOR-MAPPED-ADDRESS.
   SuccessResponse
+  /// An error response carrying ERROR-CODE.
   ErrorResponse
 }
 
 ///|
+/// STUN method encoded in the twelve method bits of the header.
 #derive(Eq, Debug)
 pub(all) enum Method {
+  /// Binding: connectivity checks and address discovery.
   Binding
+  /// TURN Allocate: request a relayed transport address.
   Allocate
+  /// TURN Refresh: extend or release an allocation.
   Refresh
+  /// TURN Send: carry data to a peer without a channel.
   Send
+  /// TURN Data: data indication from a peer.
   Data
+  /// TURN CreatePermission: allow traffic to a peer address.
   CreatePermission
+  /// TURN ChannelBind: bind a channel number to a peer.
   ChannelBind
 }
 
 ///|
+/// A STUN attribute, typed by its attribute number and value layout.
 #derive(Eq, Debug)
 pub(all) enum Attr {
+  /// MAPPED-ADDRESS (0x0001).
   MappedAddress(@moonip.AddrPort)
+  /// XOR-MAPPED-ADDRESS (0x0020), masked with the magic cookie.
   XorMappedAddress(@moonip.AddrPort)
+  /// USERNAME (0x0006).
   Username(String)
+  /// MESSAGE-INTEGRITY (0x0008), a 20-byte HMAC-SHA1.
   MessageIntegrity(Bytes)
+  /// ERROR-CODE (0x0009), numeric code and reason phrase.
   ErrorCode(Int32, String)
+  /// REALM (0x0014).
   Realm(String)
+  /// NONCE (0x0015).
   Nonce(String)
+  /// XOR-PEER-ADDRESS (0x0012).
   XorPeerAddress(@moonip.AddrPort)
+  /// XOR-RELAYED-ADDRESS (0x0016).
   XorRelayedAddress(@moonip.AddrPort)
+  /// LIFETIME (0x000D) in seconds.
   Lifetime(UInt32)
+  /// REQUESTED-TRANSPORT (0x0019), `17` for UDP.
   RequestedTransport(Byte)
+  /// PRIORITY (0x0024).
   Priority(UInt32)
+  /// USE-CANDIDATE (0x0025), an empty flag attribute.
   UseCandidate
+  /// ICE-CONTROLLING (0x802A), 64-bit tie-breaker.
   IceControlling(UInt64)
+  /// ICE-CONTROLLED (0x8029), 64-bit tie-breaker.
   IceControlled(UInt64)
+  /// FINGERPRINT (0x8028), CRC-32 XOR the fingerprint constant.
   Fingerprint(UInt32)
+  /// SOFTWARE (0x8022).
   Software(String)
+  /// Any other attribute kept as `(type, raw value)`.
   Other(Int32, Bytes)
 }
 
 ///|
+/// A decoded STUN message.
 #derive(Eq, Debug)
 pub(all) struct Message {
+  /// Message class.
   class : Class
+  /// Message method.
   method_ : Method
+  /// Twelve-byte transaction identifier.
   tx_id : Bytes
+  /// Attributes in wire order.
   attrs : Array[Attr]
 }
 

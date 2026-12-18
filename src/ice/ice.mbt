@@ -1,9 +1,14 @@
 ///|
+/// Kind of ICE candidate, ordered by the RFC 8445 type preference.
 #derive(Eq, Debug)
 pub(all) enum CandidateType {
+  /// Address on an interface of the host itself (type preference 126).
   Host
+  /// Server-reflexive address learned from a STUN server (type preference 100).
   Srflx
+  /// Peer-reflexive address discovered while checking (type preference 110).
   Prflx
+  /// Address allocated on a TURN relay (type preference 0).
   Relay
 }
 
@@ -18,48 +23,74 @@ pub impl Show for CandidateType with fn output(self, logger) {
 }
 
 ///|
+/// ICE controlling or controlled role of the agent.
 #derive(Eq, Debug)
 pub(all) enum Role {
+  /// The offerer: runs checks, nominates the selected pair and drives state.
   Controlling
+  /// The answerer: responds to checks and accepts the nomination.
   Controlled
 }
 
 ///|
+/// State of one candidate pair.
 #derive(Eq, Debug)
 pub(all) enum PairState {
+  /// No check has been sent yet.
   Waiting
+  /// A check has been sent and the response is pending.
   InProgress
+  /// A Binding response confirmed the pair works.
   Succeeded
+  /// The check exhausted its retransmissions.
   Failed
 }
 
 ///|
+/// State of the ICE agent.
 #derive(Eq, Debug)
 pub(all) enum IceState {
+  /// No remote candidate has been paired yet.
   New
+  /// At least one pair exists and checks are running.
   Checking
+  /// A pair succeeded; the controlling side has not nominated yet.
   Connected
+  /// A pair succeeded and was nominated.
   Completed
+  /// Every pair failed.
   Failed
 }
 
 ///|
+/// One ICE candidate: transport address, type and priority.
 #derive(Eq, Debug)
 pub(all) struct Candidate {
+  /// Foundation grouping candidates of the same type and base.
   foundation : String
+  /// Component identifier; `1` for RTP.
   component : Int32
+  /// Transport address the candidate refers to.
   addr : @moonip.AddrPort
+  /// Candidate type.
   typ : CandidateType
+  /// 32-bit priority computed by `candidate_priority`.
   priority : UInt32
 }
 
 ///|
+/// A local and a remote candidate waiting to be checked together.
 #derive(Eq, Debug)
 pub(all) struct CandidatePair {
+  /// Candidate belonging to this agent.
   local_cand : Candidate
+  /// Candidate belonging to the remote peer.
   remote_cand : Candidate
+  /// 64-bit pair priority computed by `pair_priority`.
   priority : UInt64
+  /// Current check state of the pair.
   mut state : PairState
+  /// True once the pair was nominated by the controlling agent.
   mut nominated : Bool
 }
 
@@ -106,6 +137,7 @@ pub fn pair_priority(
 }
 
 ///|
+/// Render the candidate as an SDP `a=candidate` line.
 pub fn Candidate::to_sdp(self : Candidate) -> @sdp.CandidateLine {
   {
     foundation: self.foundation,
@@ -119,6 +151,8 @@ pub fn Candidate::to_sdp(self : Candidate) -> @sdp.CandidateLine {
 }
 
 ///|
+/// Parse a candidate from its SDP line. Returns `None` when the address or
+/// port is invalid.
 pub fn Candidate::from_sdp(line : @sdp.CandidateLine) -> Candidate? {
   let addr = try @moonip.Addr::parse(line.address) catch {
     _ => return None
@@ -147,6 +181,7 @@ pub fn Candidate::from_sdp(line : @sdp.CandidateLine) -> Candidate? {
 }
 
 ///|
+/// The ICE agent of one peer: candidates, pairs and connectivity checks.
 pub struct Agent {
   role : Role
   local_creds : @sdp.IceCreds
@@ -159,6 +194,8 @@ pub struct Agent {
 }
 
 ///|
+/// Create an agent for `role` with local ICE credentials and the given
+/// tie-breaker used in `ICE-CONTROLLING` and `ICE-CONTROLLED` attributes.
 pub fn Agent::new(
   role : Role,
   local_creds : @sdp.IceCreds,
@@ -177,16 +214,21 @@ pub fn Agent::new(
 }
 
 ///|
+/// Register a local candidate. Pairs are formed later when remote candidates
+/// arrive.
 pub fn Agent::add_local_candidate(self : Agent, cand : Candidate) -> Unit {
   self.local_candidates.push(cand)
 }
 
 ///|
+/// Store the remote peer's ICE credentials used for integrity keys.
 pub fn Agent::set_remote_creds(self : Agent, creds : @sdp.IceCreds) -> Unit {
   self.remote_creds = Some(creds)
 }
 
 ///|
+/// Register a remote candidate and pair it with every local candidate on the
+/// same component, ordered by `pair_priority`.
 pub fn Agent::add_remote_candidate(self : Agent, cand : Candidate) -> Unit {
   self.remote_candidates.push(cand)
   for lc in self.local_candidates {
@@ -316,6 +358,8 @@ pub fn Agent::handle_stun(
 }
 
 ///|
+/// Return the nominated succeeded pair when one exists, otherwise the first
+/// succeeded pair, otherwise `None`.
 pub fn Agent::selected_pair(self : Agent) -> CandidatePair? {
   for pair in self.pairs {
     if pair.nominated && pair.state == Succeeded {

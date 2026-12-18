@@ -1,27 +1,42 @@
 ///|
+/// Which side of the SDP exchange a `Peer` plays.
 #derive(Eq, Debug)
 pub(all) enum PeerRole {
+  /// Creates the offer and nominates the selected ICE pair.
   Offerer
+  /// Answers the offer and waits for nomination.
   Answerer
 }
 
 ///|
+/// Connection state of a `Peer`.
 #derive(Eq, Debug)
 pub(all) enum PeerState {
+  /// No remote description has been applied yet.
   New
+  /// A remote description or candidate exists; ICE checks may run.
   Connecting
+  /// ICE connectivity checks succeeded on at least one pair.
   Connected
+  /// The peer has been shut down.
   Closed
 }
 
 ///|
+/// An event produced by `Peer::receive`.
 #derive(Eq, Debug)
 pub(all) enum IncomingEvent {
+  /// A STUN packet handled by the ICE agent.
   StunPacket
+  /// A decoded RTP media packet.
   RtpPacket(@rtp.Packet)
+  /// A decoded RTCP sender or receiver report or feedback packet.
   RtcpPacket(@rtp.RtcpPacket)
+  /// A DataChannel message or state change.
   DataChannelEvent(@dc.ChannelEvent)
+  /// A DTLS record handed upward for decryption.
   DtlsPacket(Bytes)
+  /// A datagram that did not match any RFC 7983 range.
   UnknownPacket
 }
 
@@ -39,6 +54,8 @@ pub struct Peer {
 }
 
 ///|
+/// Create a peer and register its host ICE candidate for `local_addr`.
+/// The offerer starts as the ICE controlling agent, the answerer as controlled.
 pub fn Peer::new(
   role : PeerRole,
   ice_creds : @sdp.IceCreds,
@@ -72,6 +89,8 @@ pub fn Peer::new(
 }
 
 ///|
+/// Build the local SDP offer or answer: a bundled DataChannel description
+/// with the peer's ICE credentials, fingerprint and host candidates.
 pub fn Peer::create_sdp(self : Peer) -> @sdp.SessionDesc {
   let setup = match self.role {
     Offerer => @sdp.Actpass
@@ -90,6 +109,8 @@ pub fn Peer::create_sdp(self : Peer) -> @sdp.SessionDesc {
 }
 
 ///|
+/// Apply a remote SDP description: store its ICE credentials and add every
+/// advertised candidate. Moves a `New` peer to `Connecting`.
 pub fn Peer::set_remote_sdp(self : Peer, desc : @sdp.SessionDesc) -> Unit {
   match desc.ice {
     Some(creds) => self.ice.set_remote_creds(creds)
@@ -115,6 +136,9 @@ pub fn Peer::set_remote_sdp(self : Peer, desc : @sdp.SessionDesc) -> Unit {
 }
 
 ///|
+/// Install SRTP/SRTCP keys for both directions. Packets passed to `send_rtp`
+/// are protected with the TX context; inbound SRTP and SRTCP are unprotected
+/// with the RX context.
 pub fn Peer::set_srtp_keys(
   self : Peer,
   profile : @moontls_srtp.Profile,
@@ -128,6 +152,8 @@ pub fn Peer::set_srtp_keys(
 }
 
 ///|
+/// Build a STUN Binding Request for the first candidate pair. `nominate`
+/// adds `USE-CANDIDATE` so the controlling peer selects the pair on success.
 pub fn Peer::build_ice_check(
   self : Peer,
   tx_id : Bytes,
@@ -137,11 +163,14 @@ pub fn Peer::build_ice_check(
 }
 
 ///|
+/// Start the SCTP association handshake and return the initial packet.
 pub fn Peer::initiate_sctp(self : Peer) -> Bytes {
   self.sctp.initiate()
 }
 
 ///|
+/// Open a DataChannel with `label` and return it with the SCTP packet
+/// carrying the DCEP OPEN message.
 pub fn Peer::open_channel(
   self : Peer,
   label : String,
@@ -150,11 +179,15 @@ pub fn Peer::open_channel(
 }
 
 ///|
+/// Send a UTF-8 text message on an open DataChannel and return the SCTP
+/// packet to transmit.
 pub fn Peer::send_text(self : Peer, channel_id : Int32, text : String) -> Bytes {
   self.dc.send_text(channel_id, text)
 }
 
 ///|
+/// Encode an RTP packet and protect it with SRTP when keys are installed;
+/// otherwise return the plain RTP bytes.
 pub fn Peer::send_rtp(
   self : Peer,
   pkt : @rtp.Packet,

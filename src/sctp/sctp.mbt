@@ -1,8 +1,12 @@
 ///|
+/// Error raised while decoding an SCTP packet.
 #derive(Eq, Debug)
 pub(all) suberror SctpError {
+  /// The buffer ends before the header or a chunk completes.
   Truncated
+  /// The CRC32c checksum does not match the packet contents.
   BadChecksum
+  /// A chunk has an unknown type, a bad length or a short body.
   InvalidChunk
 }
 
@@ -16,8 +20,10 @@ pub impl Show for SctpError with fn output(self, logger) {
 }
 
 ///|
+/// An SCTP chunk (RFC 9260 §3.2) as carried inside a packet.
 #derive(Eq, Debug)
 pub(all) enum Chunk {
+  /// DATA chunk (type 0): user data on one stream with TSN and PPID.
   Data(
     flags~ : Byte,
     tsn~ : UInt32,
@@ -26,6 +32,7 @@ pub(all) enum Chunk {
     ppid~ : UInt32,
     payload~ : Bytes,
   )
+  /// INIT chunk (type 1): association initiation parameters.
   Init(
     init_tag~ : UInt32,
     a_rwnd~ : UInt32,
@@ -33,6 +40,7 @@ pub(all) enum Chunk {
     in_streams~ : Int32,
     init_tsn~ : UInt32,
   )
+  /// INIT ACK chunk (type 2): initiation parameters plus the state cookie.
   InitAck(
     init_tag~ : UInt32,
     a_rwnd~ : UInt32,
@@ -41,23 +49,37 @@ pub(all) enum Chunk {
     init_tsn~ : UInt32,
     cookie~ : Bytes,
   )
+  /// SACK chunk (type 3): cumulative TSN acknowledgement and receive window.
   Sack(cum_tsn_ack~ : UInt32, a_rwnd~ : UInt32)
+  /// HEARTBEAT chunk (type 4) carrying opaque info.
   Heartbeat(info~ : Bytes)
+  /// HEARTBEAT ACK chunk (type 5) echoing the heartbeat info.
   HeartbeatAck(info~ : Bytes)
+  /// ABORT chunk (type 6).
   Abort
+  /// SHUTDOWN chunk (type 7) with the final cumulative TSN.
   Shutdown(cum_tsn_ack~ : UInt32)
+  /// SHUTDOWN ACK chunk (type 8).
   ShutdownAck
+  /// COOKIE ECHO chunk (type 10) returning the state cookie.
   CookieEcho(cookie~ : Bytes)
+  /// COOKIE ACK chunk (type 11) completing the handshake.
   CookieAck
+  /// FORWARD TSN chunk (type 192) moving the cumulative TSN forward.
   ForwardTsn(new_cum_tsn~ : UInt32)
 }
 
 ///|
+/// An SCTP packet: ports, verification tag and its chunks.
 #derive(Eq, Debug)
 pub(all) struct Packet {
+  /// Source port (5000 for WebRTC data channels).
   src_port : Int32
+  /// Destination port.
   dst_port : Int32
+  /// Verification tag checked against the peer's initiate tag.
   vtag : UInt32
+  /// Chunks in wire order.
   chunks : Array[Chunk]
 }
 
@@ -333,19 +355,28 @@ pub fn Packet::decode(packet : BytesView) -> Packet raise SctpError {
 }
 
 ///|
+/// Handshake state of an SCTP association.
 #derive(Eq, Debug)
 pub(all) enum AssocState {
+  /// No handshake is in progress.
   Closed
+  /// INIT was sent and the peer's INIT ACK is awaited.
   CookieWait
+  /// INIT ACK was processed and COOKIE ECHO was sent.
   CookieEchoed
+  /// COOKIE ACK arrived; data transfer is allowed.
   Established
 }
 
 ///|
+/// A DATA chunk delivered to the application, with its stream and PPID.
 #derive(Eq, Debug)
 pub(all) struct ReceivedData {
+  /// SCTP stream identifier.
   stream_id : Int32
+  /// Payload Protocol Identifier, for example `51` for UTF-8 text.
   ppid : UInt32
+  /// Delivered payload bytes.
   payload : Bytes
 }
 
@@ -364,6 +395,8 @@ pub struct Association {
 }
 
 ///|
+/// Create a closed association. WebRTC uses ports `5000`, a local
+/// verification tag and an initial TSN of `1`.
 pub fn Association::new(
   local_port~ : Int32 = 5000,
   remote_port~ : Int32 = 5000,
@@ -384,6 +417,7 @@ pub fn Association::new(
 }
 
 ///|
+/// Start the handshake: move to `CookieWait` and return the INIT packet.
 pub fn Association::initiate(self : Association) -> Bytes {
   self.state = CookieWait
   Packet::encode({
@@ -403,6 +437,8 @@ pub fn Association::initiate(self : Association) -> Bytes {
 }
 
 ///|
+/// Wrap `payload` in a DATA chunk on `stream_id` with `ppid`, allocating the
+/// next TSN and, for ordered delivery, the next stream sequence number.
 pub fn Association::send(
   self : Association,
   stream_id : Int32,
@@ -429,6 +465,9 @@ pub fn Association::send(
 }
 
 ///|
+/// Process an incoming SCTP packet: answer INIT, INIT ACK, COOKIE ECHO,
+/// HEARTBEAT and SHUTDOWN, queue DATA chunks and SACK received data.
+/// Returns the packets to send back.
 pub fn Association::handle_packet(
   self : Association,
   raw : BytesView,
@@ -526,6 +565,7 @@ pub fn Association::handle_packet(
 }
 
 ///|
+/// Take the DATA chunks received so far and clear the receive queue.
 pub fn Association::drain_received(self : Association) -> Array[ReceivedData] {
   let out = self.received.copy()
   self.received.clear()

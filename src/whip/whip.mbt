@@ -1,18 +1,28 @@
 ///|
+/// Which RFC 9725 endpoint created a session.
 #derive(Eq, Debug)
 pub(all) enum EndpointKind {
+  /// Ingest endpoint at `POST /whip`.
   Whip
+  /// Egress endpoint at `POST /whep`.
   Whep
 }
 
 ///|
+/// A live WHIP or WHEP session created from one offer.
 #derive(Eq, Debug)
 pub(all) struct Resource {
+  /// Server-assigned session identifier, also used in the `Location` header.
   id : String
+  /// Endpoint that created the session.
   kind : EndpointKind
+  /// Original offer SDP exactly as received.
   offer_sdp : String
+  /// Answer SDP returned with status `201`.
   answer_sdp : String
+  /// Current entity tag, advanced on every trickle PATCH.
   mut etag : String
+  /// Trickle ICE SDP fragments received through PATCH.
   ice_fragments : Array[String]
 }
 
@@ -25,6 +35,8 @@ pub struct SignalingServer {
 }
 
 ///|
+/// Create a signaling server. `on_offer` receives the session id, the parsed
+/// offer and the endpoint kind, and returns the answer description to serve.
 pub fn SignalingServer::new(
   on_offer : (String, @sdp.SessionDesc, EndpointKind) -> @sdp.SessionDesc,
 ) -> SignalingServer {
@@ -126,6 +138,8 @@ pub fn SignalingServer::handle(
 }
 
 ///|
+/// Return the request handler backed by this server, for use with
+/// `@moonasgi` adapters or direct calls.
 pub fn SignalingServer::to_handler(
   self : SignalingServer,
 ) -> (@asgi_http.Request) -> @asgi_http.Response {

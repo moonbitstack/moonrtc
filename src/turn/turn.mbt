@@ -1,7 +1,10 @@
 ///|
+/// A TURN ChannelData frame: a 16-bit channel number and opaque payload.
 #derive(Eq, Debug)
 pub(all) struct ChannelData {
+  /// Channel number bound by `ChannelBind`, in `0x4000..=0x7fff`.
   channel : Int32
+  /// Application data carried for the bound peer.
   payload : Bytes
 }
 

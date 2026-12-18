@@ -1,30 +1,46 @@
 ///|
+/// Payload Protocol Identifier of a DCEP control message.
 pub let ppid_dcep : UInt32 = 50U
 
 ///|
+/// Payload Protocol Identifier of an UTF-8 text message.
 pub let ppid_string : UInt32 = 51U
 
 ///|
+/// Payload Protocol Identifier of a binary message.
 pub let ppid_binary : UInt32 = 53U
 
 ///|
+/// Reliability and ordering mode requested for a DataChannel.
 #derive(Eq, Debug)
 pub(all) enum ChannelType {
+  /// Reliable and ordered delivery.
   Reliable
+  /// Reliable delivery, messages may arrive out of order.
   ReliableUnordered
+  /// Retransmit a limited number of times, ordered.
   PartialReliableRexmit
+  /// Retransmit a limited number of times, unordered.
   PartialReliableRexmitUnordered
+  /// Retransmit within a time limit, ordered.
   PartialReliableTimed
+  /// Retransmit within a time limit, unordered.
   PartialReliableTimedUnordered
 }
 
 ///|
+/// The DCEP `DATA_CHANNEL_OPEN` control message (RFC 8832 §5.1).
 #derive(Eq, Debug)
 pub(all) struct OpenMessage {
+  /// Reliability and ordering mode of the channel.
   channel_type : ChannelType
+  /// Scheduling priority; `0` is the default.
   priority : Int32
+  /// Reliability parameter for the partial-reliable modes.
   reliability_param : UInt32
+  /// UTF-8 channel label.
   label : String
+  /// UTF-8 subprotocol name, empty when unused.
   protocol : String
 }
 
@@ -53,6 +69,7 @@ fn channel_type_from_byte(b : Byte) -> ChannelType {
 }
 
 ///|
+/// Encode the message to its DCEP wire form.
 pub fn OpenMessage::encode(self : OpenMessage) -> Bytes {
   let out : Array[Byte] = []
   out.push(b'\x03') // DATA_CHANNEL_OPEN
@@ -79,6 +96,8 @@ pub fn OpenMessage::encode(self : OpenMessage) -> Bytes {
 }
 
 ///|
+/// Decode a DCEP `DATA_CHANNEL_OPEN` payload. Returns `None` when the
+/// message type byte is not `0x03` or the declared lengths exceed the input.
 pub fn OpenMessage::decode(raw : BytesView) -> OpenMessage? {
   if raw.length() < 12 || raw[0] != b'\x03' {
     return None
@@ -100,34 +119,47 @@ pub fn OpenMessage::decode(raw : BytesView) -> OpenMessage? {
 }
 
 ///|
+/// Return the single-byte DCEP `DATA_CHANNEL_ACK` payload.
 pub fn encode_ack() -> Bytes {
   b"\x02"
 }
 
 ///|
+/// Return true when a DCEP payload is a `DATA_CHANNEL_ACK` message.
 pub fn is_ack(raw : BytesView) -> Bool {
   raw.length() >= 1 && raw[0] == b'\x02'
 }
 
 ///|
+/// An open DataChannel as tracked by the `Manager`.
 #derive(Eq, Debug)
 pub(all) struct DataChannel {
+  /// SCTP stream identifier carrying the channel.
   id : Int32
+  /// Channel label announced in DCEP.
   label : String
+  /// Subprotocol announced in DCEP.
   protocol : String
+  /// Reliability and ordering mode.
   channel_type : ChannelType
+  /// True once the peer acknowledged the channel and traffic may flow.
   mut open : Bool
 }
 
 ///|
+/// An inbound DataChannel message or state change.
 #derive(Eq, Debug)
 pub(all) struct ChannelEvent {
+  /// Stream identifier the event belongs to.
   channel_id : Int32
+  /// UTF-8 text when the message carried `ppid_string`.
   text : String?
+  /// Raw bytes when the message carried `ppid_binary`.
   binary : Bytes?
 }
 
 ///|
+/// State machine for DataChannels carried by one SCTP association.
 pub struct Manager {
   assoc : @sctp.Association
   channels : Map[Int32, DataChannel]
@@ -135,6 +167,8 @@ pub struct Manager {
 }
 
 ///|
+/// Wrap an SCTP association. `is_dtls_client` selects the even stream ids a
+/// DTLS client owns; the server side takes odd ids.
 pub fn Manager::new(
   assoc : @sctp.Association,
   is_dtls_client : Bool,
@@ -173,6 +207,8 @@ pub fn Manager::open_channel(
 }
 
 ///|
+/// Encode `text` as a UTF-8 DataChannel message on `channel_id` and return
+/// the SCTP packet to transmit. Unordered channels set the unordered flag.
 pub fn Manager::send_text(
   self : Manager,
   channel_id : Int32,
@@ -189,6 +225,7 @@ pub fn Manager::send_text(
 }
 
 ///|
+/// Send raw bytes as a binary DataChannel message on `channel_id`.
 pub fn Manager::send_binary(
   self : Manager,
   channel_id : Int32,

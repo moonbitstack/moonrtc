@@ -1,7 +1,10 @@
 ///|
+/// Error raised while parsing an RTP or RTCP packet.
 #derive(Eq, Debug)
 pub(all) suberror RtpError {
+  /// The buffer ends before a required header or field completes.
   Truncated
+  /// The two-bit version field is not `2`.
   BadVersion(Int32)
 }
 
@@ -14,26 +17,38 @@ pub impl Show for RtpError with fn output(self, logger) {
 }
 
 ///|
+/// Fixed and CSRC fields of an RTP header (RFC 3550 §5.1).
 #derive(Eq, Debug)
 pub(all) struct Header {
+  /// Marker bit, set on the last packet of a video frame or audio talkspurt.
   marker : Bool
+  /// 7-bit payload type, for example `96` for dynamic Opus.
   payload_type : Int32
+  /// 16-bit sequence number; wraps at 65536.
   seq : Int32
+  /// 32-bit sampling instant in the payload's clock rate.
   timestamp : UInt32
+  /// Synchronization source identifier of the stream.
   ssrc : UInt32
+  /// Contributing source identifiers that shaped the payload.
   csrc : Array[UInt32]
 }
 
 ///|
+/// An RTP media packet: header plus payload bytes.
 #derive(Eq, Debug)
 pub(all) struct Packet {
+  /// RTP header fields.
   header : Header
+  /// Payload bytes after the header and any CSRC list.
   payload : Bytes
 }
 
 ///|
+/// An RTCP packet: reports and feedback messages from RFC 3550 and RFC 4585.
 #derive(Eq, Debug)
 pub(all) enum RtcpPacket {
+  /// Sender Report (PT 200) with NTP timestamp, RTP timestamp and counters.
   SenderReport(
     ssrc~ : UInt32,
     ntp_hi~ : UInt32,
@@ -42,9 +57,13 @@ pub(all) enum RtcpPacket {
     packets~ : UInt32,
     octets~ : UInt32,
   )
+  /// Receiver Report (PT 201) carrying the reporter SSRC.
   ReceiverReport(ssrc~ : UInt32)
+  /// BYE (PT 203) listing the SSRCs leaving the session.
   Bye(ssrcs~ : Array[UInt32])
+  /// Payload-Specific Feedback Picture Loss Indication (PT 206, FMT 1).
   Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)
+  /// Transport-Layer Feedback Generic NACK (PT 205, FMT 1).
   Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)
 }
 
@@ -109,6 +128,7 @@ pub fn header_len(packet : BytesView) -> Int32 raise RtpError {
 }
 
 ///|
+/// Encode the packet in network byte order: fixed header, CSRC list, payload.
 pub fn Packet::encode(self : Packet) -> Bytes {
   let out : Array[Byte] = []
   let cc = self.header.csrc.length() & 0x0f
@@ -128,6 +148,7 @@ pub fn Packet::encode(self : Packet) -> Bytes {
 }
 
 ///|
+/// Decode an RTP packet, validating version and header length.
 pub fn Packet::decode(packet : BytesView) -> Packet raise RtpError {
   let hlen = header_len(packet)
   let cc = packet[0].to_int() & 0x0f
@@ -147,6 +168,7 @@ pub fn Packet::decode(packet : BytesView) -> Packet raise RtpError {
 }
 
 ///|
+/// Encode an RTCP packet in its big-endian wire format.
 pub fn RtcpPacket::encode(self : RtcpPacket) -> Bytes {
   let out : Array[Byte] = []
   match self {
@@ -197,6 +219,7 @@ pub fn RtcpPacket::encode(self : RtcpPacket) -> Bytes {
 }
 
 ///|
+/// Decode an RTCP packet by payload type (200, 201, 203, 205, 206).
 pub fn RtcpPacket::decode(packet : BytesView) -> RtcpPacket raise RtpError {
   if packet.length() < 8 {
     raise Truncated
@@ -259,6 +282,8 @@ pub struct SeqTracker {
 }
 
 ///|
+/// Create an uninitialized tracker; the first observed sequence number sets
+/// the starting rollover counter.
 pub fn SeqTracker::new() -> SeqTracker {
   { initialized: false, max_seq: 0, roc: 0U, }
 }
@@ -285,6 +310,8 @@ pub fn SeqTracker::estimate_index(self : SeqTracker, seq : Int32) -> UInt64 {
 }
 
 ///|
+/// Estimate the index for `seq` and advance the tracker when the packet is
+/// newer than the highest one seen so far.
 pub fn SeqTracker::update(self : SeqTracker, seq : Int32) -> UInt64 {
   let idx = self.estimate_index(seq)
   let new_roc = (idx >> 16).to_uint()

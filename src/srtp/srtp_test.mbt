@@ -68,3 +68,118 @@ test "SRTP and SRTCP protect/unprotect roundtrip and tamper rejection" {
     assert_eq(rx.unprotect_rtcp(prot_rtcp), rtcp)
   }
 }
+
+///|
+test "SRTP derive_key rejects a short master salt" {
+  let mut invalid = false
+  try {
+    let _ = @srtp.derive_key(b"\x00", b"\x01", b'\x00', 16)
+  } catch {
+    e =>
+      match e {
+        @srtp.InvalidKey => invalid = true
+        _ => ()
+      }
+  }
+  assert_true(invalid)
+}
+
+///|
+test "SRTP Context::from_dtls_keys selects client or server material" {
+  let keys : @moontls_srtp.Keys = {
+    client_key: b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f",
+    server_key: b"\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f",
+    client_salt: b"\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad",
+    server_salt: b"\xb0\xb1\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xbb\xbc\xbd",
+  }
+  let client = @srtp.Context::from_dtls_keys(
+    @moontls_srtp.Aes128CmSha1Tag80,
+    keys,
+    true,
+  )
+  let server = @srtp.Context::from_dtls_keys(
+    @moontls_srtp.Aes128CmSha1Tag80,
+    keys,
+    false,
+  )
+  let pkt : @rtp.Packet = {
+    header: {
+      marker: false,
+      payload_type: 111,
+      seq: 1,
+      timestamp: 100U,
+      ssrc: 5U,
+      csrc: [],
+    },
+    payload: b"media",
+  }
+  let plain = pkt.encode()
+  let encrypted = client.protect_rtp(plain)
+  let peer = @srtp.Context::new(
+    @moontls_srtp.Aes128CmSha1Tag80,
+    keys.client_key,
+    keys.client_salt,
+  )
+  assert_eq(peer.unprotect_rtp(encrypted), plain)
+  let server_protected = server.protect_rtp(plain)
+  assert_not_eq(server_protected, encrypted)
+}
+
+///|
+test "SRTP null and GCM profiles roundtrip and reject short packets" {
+  let key16 = b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"
+  let key32 = b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f"
+  let salt = b"\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad"
+  let pkt : @rtp.Packet = {
+    header: {
+      marker: false,
+      payload_type: 111,
+      seq: 9,
+      timestamp: 960U,
+      ssrc: 0x01020304U,
+      csrc: [],
+    },
+    payload: b"hello srtp",
+  }
+  let plain = pkt.encode()
+  let cases : Array[(@moontls_srtp.Profile, Bytes)] = [
+    (@moontls_srtp.NullSha1Tag80, key16),
+    (@moontls_srtp.NullSha1Tag32, key16),
+    (@moontls_srtp.Aes128CmSha1Tag32, key16),
+    (@moontls_srtp.Aead256Gcm, key32),
+  ]
+  for item in cases {
+    let profile = item.0
+    let key = item.1
+    let tx = @srtp.Context::new(profile, key, salt)
+    let rx = @srtp.Context::new(profile, key, salt)
+    let encrypted = tx.protect_rtp(plain)
+    assert_eq(rx.unprotect_rtp(encrypted), plain)
+    let rtcp = @rtp.ReceiverReport(ssrc=7U).encode()
+    let protected_rtcp = tx.protect_rtcp(rtcp)
+    assert_eq(rx.unprotect_rtcp(protected_rtcp), rtcp)
+  }
+  let ctx = @srtp.Context::new(@moontls_srtp.Aes128CmSha1Tag80, key16, salt)
+  let mut invalid_rtp = false
+  try {
+    let _ = ctx.protect_rtp(b"\x80")
+  } catch {
+    e =>
+      match e {
+        @srtp.InvalidPacket => invalid_rtp = true
+        _ => ()
+      }
+  }
+  assert_true(invalid_rtp)
+  let mut invalid_rtcp = false
+  try {
+    let _ = ctx.unprotect_rtcp(b"\x80")
+  } catch {
+    e =>
+      match e {
+        @srtp.InvalidPacket => invalid_rtcp = true
+        _ => ()
+      }
+  }
+  assert_true(invalid_rtcp)
+}

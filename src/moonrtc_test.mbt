@@ -83,3 +83,52 @@ test "End-to-end two-peer SDP + ICE + SRTP + SCTP + DataChannel flow" {
   assert_eq(dc_evs.length(), 1)
   assert_eq(dc_evs[0].text, Some("hello moonrtc"))
 }
+
+///|
+test "Peer routes DTLS and unknown datagrams and keeps plain RTP readable" {
+  let addr_a = @moonip.AddrPort::new(@moonip.Addr::v4(127, 0, 0, 1), 61001)
+  let addr_b = @moonip.AddrPort::new(@moonip.Addr::v4(127, 0, 0, 1), 61002)
+  let a = @moonrtc.Peer::new(
+    @moonrtc.Offerer,
+    { ufrag: "ua", pwd: "pwd-a-22-bytes-minimum!", },
+    addr_a,
+    { alg: "sha-256", hash: "AA:11", },
+  )
+  let b = @moonrtc.Peer::new(
+    @moonrtc.Answerer,
+    { ufrag: "ub", pwd: "pwd-b-22-bytes-minimum!", },
+    addr_b,
+    { alg: "sha-256", hash: "BB:22", },
+  )
+  let (out1, evs1) = a.receive(b"\x16\xfe\xfd\x00\x01\x00\x00\x00", addr_b)
+  assert_eq(out1.length(), 0)
+  assert_eq(evs1.length(), 1)
+  match evs1[0] {
+    @moonrtc.DtlsPacket(data) => assert_eq(data.length(), 8)
+    _ => fail("expected DtlsPacket")
+  }
+  let (_, evs2) = a.receive(b"\x50\x00\x01", addr_b)
+  match evs2[0] {
+    @moonrtc.UnknownPacket => ()
+    _ => fail("expected UnknownPacket")
+  }
+  let pkt : @rtp.Packet = {
+    header: {
+      marker: true,
+      payload_type: 96,
+      seq: 1,
+      timestamp: 100U,
+      ssrc: 7U,
+      csrc: [],
+    },
+    payload: b"raw",
+  }
+  let (_, evs3) = b.receive(pkt.encode(), addr_a)
+  match evs3[0] {
+    @moonrtc.RtpPacket(p) => assert_eq(p.payload, b"raw")
+    _ => fail("expected RtpPacket")
+  }
+  let (out4, evs4) = a.receive(b"\x00\x01\x00\x00", addr_b)
+  assert_eq(out4.length(), 0)
+  assert_eq(evs4.length(), 1)
+}

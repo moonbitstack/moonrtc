@@ -146,6 +146,10 @@ assert_eq(events[0].text, Some("hello"))
 - [API reference](https://moonbitstack.github.io/moonrtc/api.html) — every public type, method, function and value.
 - [Live demo](https://moonbitstack.github.io/moonrtc/demo.html) — edit inputs and run the compiled stack in the browser.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering four-target `moon test --target all`.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

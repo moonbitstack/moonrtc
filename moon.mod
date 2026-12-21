@@ -1,6 +1,6 @@
 name = "moonbitstack/moonrtc"
 
-version = "0.1.2"
+version = "0.1.3"
 
 readme = "README.md"
 
@@ -47,9 +47,9 @@ description = "The WebRTC protocol stack for MoonBit."
 source = "src"
 
 import {
-  "moonbitstack/mooncrypt@0.5.4",
-  "moonbitstack/moontls@0.10.8",
-  "moonbitstack/moonasgi@0.14.1",
-  "moonbitstack/moonip@0.2.2",
-  "moonbitstack/moonvar@0.3.4",
+  "moonbitstack/mooncrypt@0.5.5",
+  "moonbitstack/moontls@0.10.9",
+  "moonbitstack/moonasgi@0.14.2",
+  "moonbitstack/moonip@0.2.3",
+  "moonbitstack/moonvar@0.3.5",
 }

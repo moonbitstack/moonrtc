@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonrtc/laws"
+
+// Values
+pub fn clamp_rtp_pt(Int32) -> Int32
+
+pub fn remaining_srtp_budget(Int32, Int32) -> Int32
+
+pub fn valid_ice_priority(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

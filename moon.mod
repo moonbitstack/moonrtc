@@ -1,6 +1,6 @@
 name = "moonbitstack/moonrtc"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -39,7 +39,9 @@ keywords = [
   "rfc8866",
   "rfc3711",
   "rfc8832",
-  "moonbit",
+  "pion",
+  "webrtc-rs",
+  "aiortc",
 ]
 
 description = "The WebRTC protocol stack for MoonBit."

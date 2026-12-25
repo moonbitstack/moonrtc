@@ -1,6 +1,8 @@
 // RFC 5766 & RFC 8656 Traversal Using Relays around NAT (TURN):
 // https://datatracker.ietf.org/doc/html/rfc8656
 import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/mooncrypt/hash/md5",
   "moonbitstack/moonip",
   "moonbitstack/moonrtc/stun",
 }

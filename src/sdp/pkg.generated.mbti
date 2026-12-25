@@ -59,6 +59,7 @@ pub(all) struct MediaDesc {
   fmtps : Array[(Int32, String)]
   attrs : Array[(String, String)]
 }
+pub fn MediaDesc::simulcast_rids(Self) -> Array[(String, String)]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SessionDesc {

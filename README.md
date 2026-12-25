@@ -148,7 +148,7 @@ assert_eq(events[0].text, Some("hello"))
 
 ## Conformance
 
-CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering four-target `moon test --target all`.
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering four-target `moon test --target all`, RFC 5769 STUN / RFC 3711 SRTP / RFC 8656 TURN / RFC 4585 & REMB RTCP vectors, and end-to-end Offerer ↔ Answerer loopback conformance (`src/conformance_test.mbt`: SDP + simulcast RID, ICE nomination, SRTP/SRTCP REMB feedback, SCTP/DCEP DataChannel text & binary echo, and TURN `ChannelData` demux).
 
 ## License
 

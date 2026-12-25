@@ -9,5 +9,6 @@ import {
   "moonbitstack/moonrtc/sctp",
   "moonbitstack/moonrtc/sdp",
   "moonbitstack/moonrtc/srtp",
+  "moonbitstack/moonrtc/turn",
   "moonbitstack/moontls/srtp" @moontls_srtp,
 }

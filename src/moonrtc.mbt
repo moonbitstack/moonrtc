@@ -36,6 +36,8 @@ pub(all) enum IncomingEvent {
   DataChannelEvent(@dc.ChannelEvent)
   /// A DTLS record handed upward for decryption.
   DtlsPacket(Bytes)
+  /// A decoded TURN ChannelData frame (RFC 8656 §12.4).
+  TurnChannelPacket(@turn.ChannelData)
   /// A datagram that did not match any RFC 7983 range.
   UnknownPacket
 }
@@ -186,6 +188,16 @@ pub fn Peer::send_text(self : Peer, channel_id : Int32, text : String) -> Bytes 
 }
 
 ///|
+/// Send a binary payload on an open DataChannel and return the SCTP packet to transmit.
+pub fn Peer::send_binary(
+  self : Peer,
+  channel_id : Int32,
+  data : Bytes,
+) -> Bytes {
+  self.dc.send_binary(channel_id, data)
+}
+
+///|
 /// Encode an RTP packet and protect it with SRTP when keys are installed;
 /// otherwise return the plain RTP bytes.
 pub fn Peer::send_rtp(
@@ -195,6 +207,20 @@ pub fn Peer::send_rtp(
   let raw = pkt.encode()
   match self.srtp_tx {
     Some(ctx) => ctx.protect_rtp(raw)
+    None => raw
+  }
+}
+
+///|
+/// Encode an RTCP feedback/report packet and protect it with SRTCP when keys
+/// are installed; otherwise return the plain RTCP bytes.
+pub fn Peer::send_rtcp(
+  self : Peer,
+  pkt : @rtp.RtcpPacket,
+) -> Bytes raise @srtp.SrtpError {
+  let raw = pkt.encode()
+  match self.srtp_tx {
+    Some(ctx) => ctx.protect_rtcp(raw)
     None => raw
   }
 }
@@ -253,6 +279,11 @@ pub fn Peer::receive(
         }
       }
     @demux.Dtls => events.push(DtlsPacket(packet.to_owned()))
+    @demux.TurnChannel =>
+      match @turn.decode_channel_data(packet) {
+        Some(ch) => events.push(TurnChannelPacket(ch))
+        None => events.push(UnknownPacket)
+      }
     _ => events.push(UnknownPacket)
   }
   (out, events)

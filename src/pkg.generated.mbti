@@ -9,6 +9,7 @@ import {
   "moonbitstack/moonrtc/rtp",
   "moonbitstack/moonrtc/sctp",
   "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moonrtc/turn",
 }
 
 // Values
@@ -23,6 +24,7 @@ pub(all) enum IncomingEvent {
   RtcpPacket(@rtp.RtcpPacket)
   DataChannelEvent(@dc.ChannelEvent)
   DtlsPacket(Bytes)
+  TurnChannelPacket(@turn.ChannelData)
   UnknownPacket
 }
 
@@ -43,6 +45,8 @@ pub fn Peer::new(PeerRole, @sdp.IceCreds, @moonip.AddrPort, @sdp.Fingerprint) ->
 pub fn Peer::open_channel(Self, String) -> (@dc.DataChannel, Bytes)
 pub fn Peer::receive(Self, BytesView, @moonip.AddrPort) -> (Array[Bytes], Array[IncomingEvent])
 pub fn Peer::receive_sctp(Self, BytesView) -> (Array[Bytes], Array[@dc.ChannelEvent]) raise @sctp.SctpError
+pub fn Peer::send_binary(Self, Int32, Bytes) -> Bytes
+pub fn Peer::send_rtcp(Self, @rtp.RtcpPacket) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
 pub fn Peer::send_rtp(Self, @rtp.Packet) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
 pub fn Peer::send_text(Self, Int32, String) -> Bytes
 pub fn Peer::set_remote_sdp(Self, @sdp.SessionDesc) -> Unit

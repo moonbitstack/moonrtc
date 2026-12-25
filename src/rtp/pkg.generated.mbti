@@ -17,6 +17,23 @@ pub(all) suberror RtpError {
 pub impl Show for RtpError
 
 // Types and methods
+pub struct BandwidthEstimator {
+  clock_rate : UInt32
+  min_bps : UInt64
+  max_bps : UInt64
+  mut target_bps : UInt64
+  mut jitter : Double
+  mut last_transit : Int64?
+  mut received_packets : Int64
+  mut lost_packets : Int64
+}
+pub fn BandwidthEstimator::build_remb(Self, UInt32, Array[UInt32]) -> RtcpPacket
+pub fn BandwidthEstimator::jitter(Self) -> Double
+pub fn BandwidthEstimator::new(clock_rate? : UInt32, initial_bps? : UInt64, min_bps? : UInt64, max_bps? : UInt64) -> Self
+pub fn BandwidthEstimator::on_loss(Self, Int64, Int64) -> UInt64
+pub fn BandwidthEstimator::on_packet(Self, UInt32, Int64) -> Unit
+pub fn BandwidthEstimator::target_bps(Self) -> UInt64
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Header {
   marker : Bool
@@ -42,6 +59,7 @@ pub(all) enum RtcpPacket {
   Bye(ssrcs~ : Array[UInt32])
   Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)
   Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)
+  Remb(sender_ssrc~ : UInt32, media_ssrcs~ : Array[UInt32], bitrate_bps~ : UInt64)
 }
 pub fn RtcpPacket::decode(BytesView) -> Self raise RtpError
 pub fn RtcpPacket::encode(Self) -> Bytes

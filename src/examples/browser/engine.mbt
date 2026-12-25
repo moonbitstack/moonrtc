@@ -106,6 +106,7 @@ fn event_name(event : @rtc.IncomingEvent) -> String {
     @rtc.RtcpPacket(_) => "RtcpPacket"
     @rtc.DataChannelEvent(_) => "DataChannelEvent"
     @rtc.DtlsPacket(_) => "DtlsPacket"
+    @rtc.TurnChannelPacket(_) => "TurnChannelPacket"
     @rtc.UnknownPacket => "UnknownPacket"
   }
 }

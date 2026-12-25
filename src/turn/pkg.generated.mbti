@@ -16,6 +16,8 @@ pub fn decode_channel_data(BytesView) -> ChannelData?
 
 pub fn encode_channel_data(ChannelData) -> Bytes
 
+pub fn long_term_key(String, String, String) -> Bytes
+
 pub fn refresh_request(Bytes, UInt32) -> @stun.Message
 
 pub fn send_indication(Bytes, @moonip.AddrPort, Bytes) -> @stun.Message
@@ -27,6 +29,40 @@ pub fn send_indication(Bytes, @moonip.AddrPort, Bytes) -> @stun.Message
 pub(all) struct ChannelData {
   channel : Int32
   payload : Bytes
+}
+
+pub struct Client {
+  server : @moonip.AddrPort
+  username : String
+  password : String
+  mut state : ClientState
+  mut realm : String?
+  mut nonce : String?
+  mut relayed : @moonip.AddrPort?
+  mut lifetime : UInt32
+  permissions : Map[String, Bool]
+  channels : Map[String, Int32]
+  peer_by_channel : Map[Int32, @moonip.AddrPort]
+  mut next_channel : Int32
+}
+pub fn Client::allocate(Self, Bytes, lifetime? : UInt32) -> Bytes
+pub fn Client::bind_channel(Self, Bytes, @moonip.AddrPort) -> (Int32, Bytes)
+pub fn Client::create_permission(Self, Bytes, @moonip.AddrPort) -> Bytes
+pub fn Client::handle_response(Self, BytesView, retry_tx_id? : Bytes) -> Bytes? raise @stun.StunError
+pub fn Client::new(@moonip.AddrPort, username? : String, password? : String) -> Self
+pub fn Client::refresh(Self, Bytes, UInt32) -> Bytes
+pub fn Client::relayed_addr(Self) -> @moonip.AddrPort?
+pub fn Client::state(Self) -> ClientState
+pub fn Client::unwrap_channel(Self, BytesView) -> (@moonip.AddrPort, Bytes)?
+pub fn Client::wrap_data(Self, @moonip.AddrPort, Bytes, tx_id? : Bytes) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ClientState {
+  Idle
+  Allocating
+  Challenged
+  Allocated
+  Closed
 }
 
 // Type aliases

@@ -65,6 +65,12 @@ pub(all) enum RtcpPacket {
   Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)
   /// Transport-Layer Feedback Generic NACK (PT 205, FMT 1).
   Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)
+  /// Receiver Estimated Maximum Bitrate (PT 206, FMT 15, draft-alvestrand-rmcat-remb).
+  Remb(
+    sender_ssrc~ : UInt32,
+    media_ssrcs~ : Array[UInt32],
+    bitrate_bps~ : UInt64,
+  )
 }
 
 ///|
@@ -214,6 +220,33 @@ pub fn RtcpPacket::encode(self : RtcpPacket) -> Bytes {
       put_u16(out, pid)
       put_u16(out, blp)
     }
+    Remb(sender_ssrc~, media_ssrcs~, bitrate_bps~) => {
+      // RFC 4585 PSFB PT=206, FMT=15 (AFB), unique id "REMB"
+      let n = media_ssrcs.length() & 0xff
+      out.push(b'\x8f') // V=2, FMT=15
+      out.push(b'\xce') // PT=206 PSFB
+      put_u16(out, 4 + n) // 32-bit words minus 1
+      put_u32(out, sender_ssrc)
+      put_u32(out, 0U) // media SSRC = 0 per REMB draft
+      out.push(b'R')
+      out.push(b'E')
+      out.push(b'M')
+      out.push(b'B')
+      let mut mantissa = bitrate_bps
+      let mut exp = 0
+      while mantissa > 0x3ffffUL && exp < 63 {
+        mantissa = mantissa >> 1
+        exp += 1
+      }
+      let m = mantissa.to_int() & 0x3ffff
+      out.push(n.to_byte())
+      out.push((((exp & 0x3f) << 2) | ((m >> 16) & 0x03)).to_byte())
+      out.push(((m >> 8) & 0xff).to_byte())
+      out.push((m & 0xff).to_byte())
+      for i = 0; i < n; i = i + 1 {
+        put_u32(out, media_ssrcs[i])
+      }
+    }
   }
   Bytes::from_array(out)
 }
@@ -266,6 +299,35 @@ pub fn RtcpPacket::decode(packet : BytesView) -> RtcpPacket raise RtpError {
     206 => {
       if packet.length() < 12 {
         raise Truncated
+      }
+      if rc == 15 {
+        // Application Layer Feedback: check "REMB" identifier
+        if packet.length() < 20 {
+          raise Truncated
+        }
+        if packet[12] == b'R' &&
+          packet[13] == b'E' &&
+          packet[14] == b'M' &&
+          packet[15] == b'B' {
+          let num_ssrcs = packet[16].to_int()
+          if packet.length() < 20 + num_ssrcs * 4 {
+            raise Truncated
+          }
+          let exp = (packet[17].to_int() >> 2) & 0x3f
+          let mantissa = (((packet[17].to_int() & 0x03) << 16) |
+          (packet[18].to_int() << 8) |
+          packet[19].to_int()).to_uint64()
+          let bitrate_bps = mantissa << exp
+          let media_ssrcs : Array[UInt32] = []
+          for i = 0; i < num_ssrcs; i = i + 1 {
+            media_ssrcs.push(get_u32(packet, 20 + i * 4))
+          }
+          return Remb(
+            sender_ssrc=get_u32(packet, 4),
+            media_ssrcs~,
+            bitrate_bps~,
+          )
+        }
       }
       Pli(sender_ssrc=get_u32(packet, 4), media_ssrc=get_u32(packet, 8))
     }

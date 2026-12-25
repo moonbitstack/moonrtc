@@ -487,6 +487,22 @@ pub fn encode(desc : SessionDesc) -> String {
 }
 
 ///|
+/// Extract WebRTC simulcast RID identifiers declared via `a=rid:<id> send|recv`
+/// (RFC 8851 / RFC 8853) on this media section, preserving declaration order.
+pub fn MediaDesc::simulcast_rids(self : MediaDesc) -> Array[(String, String)] {
+  let out : Array[(String, String)] = []
+  for attr in self.attrs {
+    if attr.0 == "rid" {
+      let parts = split_spaces(attr.1)
+      if parts.length() >= 2 {
+        out.push((parts[0], parts[1]))
+      }
+    }
+  }
+  out
+}
+
+///|
 /// Build a minimal WebRTC DataChannel SDP offer or answer.
 pub fn data_channel_sdp(
   ice : IceCreds,

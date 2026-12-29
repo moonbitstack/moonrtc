@@ -119,21 +119,21 @@
       <p class="filter-status" data-filter-status aria-live="polite"></p>
       <ul class="api-nav">
 <li class="nav-pkg-item"><a href="#moonrtc-top"><span class="nav-pkg">moonrtc</span><span class="nav-route">moonbitstack/moonrtc</span></a><ol class="sub">
-<li><a href="#moonrtc-incomingevent"><span class="nav-kind">enum</span>IncomingEvent</a></li>
-<li><a href="#moonrtc-peer"><span class="nav-kind">struct</span>Peer</a></li>
-<li><a href="#moonrtc-peerrole"><span class="nav-kind">enum</span>PeerRole</a></li>
-<li><a href="#moonrtc-peerstate"><span class="nav-kind">enum</span>PeerState</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#sdp-top"><span class="nav-pkg">sdp</span><span class="nav-route">sdp</span></a><ol class="sub">
 <li><a href="#sdp-candidateline"><span class="nav-kind">struct</span>CandidateLine</a></li>
+<li><a href="#sdp-extmap"><span class="nav-kind">struct</span>ExtMap</a></li>
 <li><a href="#sdp-fingerprint"><span class="nav-kind">struct</span>Fingerprint</a></li>
 <li><a href="#sdp-icecreds"><span class="nav-kind">struct</span>IceCreds</a></li>
+<li><a href="#sdp-jsepsession"><span class="nav-kind">struct</span>JsepSession</a></li>
 <li><a href="#sdp-mediadesc"><span class="nav-kind">struct</span>MediaDesc</a></li>
 <li><a href="#sdp-sdperror"><span class="nav-kind">error</span>SdpError</a></li>
 <li><a href="#sdp-sessiondesc"><span class="nav-kind">struct</span>SessionDesc</a></li>
 <li><a href="#sdp-setuprole"><span class="nav-kind">enum</span>SetupRole</a></li>
+<li><a href="#sdp-signalingstate"><span class="nav-kind">enum</span>SignalingState</a></li>
 <li><a href="#sdp-data-channel-sdp"><span class="nav-kind">fn</span>data_channel_sdp</a></li>
 <li><a href="#sdp-encode"><span class="nav-kind">fn</span>encode</a></li>
+<li><a href="#sdp-negotiate-codecs"><span class="nav-kind">fn</span>negotiate_codecs</a></li>
 <li><a href="#sdp-parse"><span class="nav-kind">fn</span>parse</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#stun-top"><span class="nav-pkg">stun</span><span class="nav-route">stun</span></a><ol class="sub">
@@ -142,21 +142,27 @@
 <li><a href="#stun-message"><span class="nav-kind">struct</span>Message</a></li>
 <li><a href="#stun-method"><span class="nav-kind">enum</span>Method</a></li>
 <li><a href="#stun-stunerror"><span class="nav-kind">error</span>StunError</a></li>
+<li><a href="#stun-compute-userhash"><span class="nav-kind">fn</span>compute_userhash</a></li>
 <li><a href="#stun-decode"><span class="nav-kind">fn</span>decode</a></li>
 <li><a href="#stun-encode"><span class="nav-kind">fn</span>encode</a></li>
 <li><a href="#stun-fingerprint-xor"><span class="nav-kind">let</span>fingerprint_xor</a></li>
 <li><a href="#stun-magic-cookie"><span class="nav-kind">let</span>magic_cookie</a></li>
 <li><a href="#stun-verify-fingerprint"><span class="nav-kind">fn</span>verify_fingerprint</a></li>
 <li><a href="#stun-verify-integrity"><span class="nav-kind">fn</span>verify_integrity</a></li>
+<li><a href="#stun-verify-integrity-sha256"><span class="nav-kind">fn</span>verify_integrity_sha256</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#turn-top"><span class="nav-pkg">turn</span><span class="nav-route">turn</span></a><ol class="sub">
 <li><a href="#turn-channeldata"><span class="nav-kind">struct</span>ChannelData</a></li>
 <li><a href="#turn-client"><span class="nav-kind">struct</span>Client</a></li>
 <li><a href="#turn-clientstate"><span class="nav-kind">enum</span>ClientState</a></li>
+<li><a href="#turn-framedecoder"><span class="nav-kind">struct</span>FrameDecoder</a></li>
+<li><a href="#turn-turntransport"><span class="nav-kind">enum</span>TurnTransport</a></li>
 <li><a href="#turn-allocate-request"><span class="nav-kind">fn</span>allocate_request</a></li>
+<li><a href="#turn-allocate-tcp-request"><span class="nav-kind">fn</span>allocate_tcp_request</a></li>
 <li><a href="#turn-create-permission-request"><span class="nav-kind">fn</span>create_permission_request</a></li>
 <li><a href="#turn-decode-channel-data"><span class="nav-kind">fn</span>decode_channel_data</a></li>
 <li><a href="#turn-encode-channel-data"><span class="nav-kind">fn</span>encode_channel_data</a></li>
+<li><a href="#turn-frame-encode"><span class="nav-kind">fn</span>frame_encode</a></li>
 <li><a href="#turn-long-term-key"><span class="nav-kind">fn</span>long_term_key</a></li>
 <li><a href="#turn-refresh-request"><span class="nav-kind">fn</span>refresh_request</a></li>
 <li><a href="#turn-send-indication"><span class="nav-kind">fn</span>send_indication</a></li>
@@ -170,21 +176,46 @@
 <li><a href="#ice-pairstate"><span class="nav-kind">enum</span>PairState</a></li>
 <li><a href="#ice-role"><span class="nav-kind">enum</span>Role</a></li>
 <li><a href="#ice-candidate-priority"><span class="nav-kind">fn</span>candidate_priority</a></li>
+<li><a href="#ice-is-mdns-hostname"><span class="nav-kind">fn</span>is_mdns_hostname</a></li>
+<li><a href="#ice-mdns-candidate-line"><span class="nav-kind">fn</span>mdns_candidate_line</a></li>
 <li><a href="#ice-pair-priority"><span class="nav-kind">fn</span>pair_priority</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#rtp-top"><span class="nav-pkg">rtp</span><span class="nav-route">rtp</span></a><ol class="sub">
 <li><a href="#rtp-bandwidthestimator"><span class="nav-kind">struct</span>BandwidthEstimator</a></li>
+<li><a href="#rtp-bandwidthusage"><span class="nav-kind">enum</span>BandwidthUsage</a></li>
+<li><a href="#rtp-congestioncontroller"><span class="nav-kind">trait</span>CongestionController</a></li>
+<li><a href="#rtp-decodetargetindication"><span class="nav-kind">enum</span>DecodeTargetIndication</a></li>
+<li><a href="#rtp-dependencydescriptor"><span class="nav-kind">struct</span>DependencyDescriptor</a></li>
+<li><a href="#rtp-extentry"><span class="nav-kind">struct</span>ExtEntry</a></li>
+<li><a href="#rtp-extprofile"><span class="nav-kind">enum</span>ExtProfile</a></li>
+<li><a href="#rtp-gcccontroller"><span class="nav-kind">struct</span>GccController</a></li>
 <li><a href="#rtp-header"><span class="nav-kind">struct</span>Header</a></li>
+<li><a href="#rtp-jitterbuffer"><span class="nav-kind">struct</span>JitterBuffer</a></li>
+<li><a href="#rtp-jitterframe"><span class="nav-kind">struct</span>JitterFrame</a></li>
+<li><a href="#rtp-nackgenerator"><span class="nav-kind">struct</span>NackGenerator</a></li>
+<li><a href="#rtp-pacer"><span class="nav-kind">struct</span>Pacer</a></li>
 <li><a href="#rtp-packet"><span class="nav-kind">struct</span>Packet</a></li>
+<li><a href="#rtp-reportblock"><span class="nav-kind">struct</span>ReportBlock</a></li>
 <li><a href="#rtp-rtcppacket"><span class="nav-kind">enum</span>RtcpPacket</a></li>
 <li><a href="#rtp-rtperror"><span class="nav-kind">error</span>RtpError</a></li>
+<li><a href="#rtp-rtxcache"><span class="nav-kind">struct</span>RtxCache</a></li>
 <li><a href="#rtp-seqtracker"><span class="nav-kind">struct</span>SeqTracker</a></li>
+<li><a href="#rtp-twccfeedback"><span class="nav-kind">struct</span>TwccFeedback</a></li>
+<li><a href="#rtp-twccstatus"><span class="nav-kind">enum</span>TwccStatus</a></li>
+<li><a href="#rtp-decode-extensions"><span class="nav-kind">fn</span>decode_extensions</a></li>
+<li><a href="#rtp-decode-rid-ext"><span class="nav-kind">fn</span>decode_rid_ext</a></li>
+<li><a href="#rtp-encode-extensions"><span class="nav-kind">fn</span>encode_extensions</a></li>
+<li><a href="#rtp-flexfec-encode"><span class="nav-kind">fn</span>flexfec_encode</a></li>
+<li><a href="#rtp-flexfec-recover"><span class="nav-kind">fn</span>flexfec_recover</a></li>
 <li><a href="#rtp-header-len"><span class="nav-kind">fn</span>header_len</a></li>
+<li><a href="#rtp-unwrap-rtx"><span class="nav-kind">fn</span>unwrap_rtx</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#srtp-top"><span class="nav-pkg">srtp</span><span class="nav-route">srtp</span></a><ol class="sub">
 <li><a href="#srtp-context"><span class="nav-kind">struct</span>Context</a></li>
+<li><a href="#srtp-replaywindow"><span class="nav-kind">struct</span>ReplayWindow</a></li>
 <li><a href="#srtp-sessionkeys"><span class="nav-kind">struct</span>SessionKeys</a></li>
 <li><a href="#srtp-srtperror"><span class="nav-kind">error</span>SrtpError</a></li>
+<li><a href="#srtp-crypt-ext-header"><span class="nav-kind">fn</span>crypt_ext_header</a></li>
 <li><a href="#srtp-derive-key"><span class="nav-kind">fn</span>derive_key</a></li>
 <li><a href="#srtp-derive-session-keys"><span class="nav-kind">fn</span>derive_session_keys</a></li>
 </ol></li>
@@ -194,7 +225,9 @@
 <li><a href="#sctp-chunk"><span class="nav-kind">enum</span>Chunk</a></li>
 <li><a href="#sctp-packet"><span class="nav-kind">struct</span>Packet</a></li>
 <li><a href="#sctp-receiveddata"><span class="nav-kind">struct</span>ReceivedData</a></li>
+<li><a href="#sctp-rtxqueue"><span class="nav-kind">struct</span>RtxQueue</a></li>
 <li><a href="#sctp-sctperror"><span class="nav-kind">error</span>SctpError</a></li>
+<li><a href="#sctp-tsn-after"><span class="nav-kind">fn</span>tsn_after</a></li>
 </ol></li>
 <li class="nav-pkg-item"><a href="#dc-top"><span class="nav-pkg">dc</span><span class="nav-route">dc</span></a><ol class="sub">
 <li><a href="#dc-channelevent"><span class="nav-kind">struct</span>ChannelEvent</a></li>
@@ -234,112 +267,28 @@
           <p class="lead" data-i18n="api.lead">Every public type, value, function and method, grouped by package. Generated from each package's interface file and the documentation comments in source.</p>
           <div class="meta-line">
             <span><!-- packages -->12<!-- /packages --> packages</span>
-            <span><!-- items -->150<!-- /items --> public items</span>
-            <span>version <!-- version -->0.3.1<!-- /version --></span>
+            <span><!-- items -->230<!-- /items --> public items</span>
+            <span>version <!-- version -->0.4.0<!-- /version --></span>
             <span>generated by scripts/gen_api.py</span>
           </div>
         </header>
         <p class="api-empty" data-i18n="api.empty">No entries match this filter.</p>
 <section class="api-package" id="moonrtc-top" data-package="moonrtc">
-<header class="package-head"><span class="eyebrow">Package 01 / 12</span><h2 id="moonrtc-title">moonrtc</h2><p class="route"><code>moonbitstack/moonrtc</code></p><p class="package-intro">The Peer facade. One object ties SDP, ICE, SRTP, SCTP and DataChannels together and routes every inbound datagram by its first byte.</p><p class="package-meta">4 types · 13 methods · 0 functions and values</p></header>
-<article class="api-entry api-type" id="moonrtc-incomingevent" data-search="moonrtc IncomingEvent enum">
-<h3><span class="badge badge-enum">enum</span><span class="entry-name">IncomingEvent</span><a class="anchor-link" href="#moonrtc-incomingevent" aria-label="Link to IncomingEvent">#</a></h3>
-<p>An event produced by <code>Peer::receive</code>.</p>
-<pre class="sig" data-lang="mbti"><code>pub(all) enum IncomingEvent {</code></pre>
-<ul class="members"><li><code>StunPacket</code><small><p>A STUN packet handled by the ICE agent.</p></small></li><li><code>RtpPacket(@rtp.Packet)</code><small><p>A decoded RTP media packet.</p></small></li><li><code>RtcpPacket(@rtp.RtcpPacket)</code><small><p>A decoded RTCP sender or receiver report or feedback packet.</p></small></li><li><code>DataChannelEvent(@dc.ChannelEvent)</code><small><p>A DataChannel message or state change.</p></small></li><li><code>DtlsPacket(Bytes)</code><small><p>A DTLS record handed upward for decryption.</p></small></li><li><code>TurnChannelPacket(@turn.ChannelData)</code><small><p>A decoded TURN ChannelData frame (RFC 8656 §12.4).</p></small></li><li><code>UnknownPacket</code><small><p>A datagram that did not match any RFC 7983 range.</p></small></li></ul>
-</article>
-<article class="api-entry api-type" id="moonrtc-peer" data-search="moonrtc Peer struct">
-<h3><span class="badge badge-struct">struct</span><span class="entry-name">Peer</span><a class="anchor-link" href="#moonrtc-peer" aria-label="Link to Peer">#</a></h3>
-<p>High-level WebRTC Peer orchestrating SDP, ICE, SRTP, SCTP, and DataChannels.</p>
-<pre class="sig" data-lang="mbti"><code>pub struct Peer</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
-<div class="method-list">
-<div class="method-entry" id="moonrtc-peer-build-ice-check" data-search="moonrtc Peer::build_ice_check">
-<h4><code>Peer::build_ice_check</code><a class="anchor-link" href="#moonrtc-peer-build-ice-check" aria-label="Link to Peer::build_ice_check">#</a></h4>
-<p>Build a STUN Binding Request for the first candidate pair. <code>nominate</code> adds <code>USE-CANDIDATE</code> so the controlling peer selects the pair on success.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::build_ice_check(Self, Bytes, nominate? : Bool) -&gt; Bytes?</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-create-sdp" data-search="moonrtc Peer::create_sdp">
-<h4><code>Peer::create_sdp</code><a class="anchor-link" href="#moonrtc-peer-create-sdp" aria-label="Link to Peer::create_sdp">#</a></h4>
-<p>Build the local SDP offer or answer: a bundled DataChannel description with the peer's ICE credentials, fingerprint and host candidates.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::create_sdp(Self) -&gt; @sdp.SessionDesc</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-initiate-sctp" data-search="moonrtc Peer::initiate_sctp">
-<h4><code>Peer::initiate_sctp</code><a class="anchor-link" href="#moonrtc-peer-initiate-sctp" aria-label="Link to Peer::initiate_sctp">#</a></h4>
-<p>Start the SCTP association handshake and return the initial packet.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::initiate_sctp(Self) -&gt; Bytes</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-new" data-search="moonrtc Peer::new">
-<h4><code>Peer::new</code><a class="anchor-link" href="#moonrtc-peer-new" aria-label="Link to Peer::new">#</a></h4>
-<p>Create a peer and register its host ICE candidate for <code>local_addr</code>. The offerer starts as the ICE controlling agent, the answerer as controlled.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::new(PeerRole, @sdp.IceCreds, @moonip.AddrPort, @sdp.Fingerprint) -&gt; Self</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-open-channel" data-search="moonrtc Peer::open_channel">
-<h4><code>Peer::open_channel</code><a class="anchor-link" href="#moonrtc-peer-open-channel" aria-label="Link to Peer::open_channel">#</a></h4>
-<p>Open a DataChannel with <code>label</code> and return it with the SCTP packet carrying the DCEP OPEN message.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::open_channel(Self, String) -&gt; (@dc.DataChannel, Bytes)</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-receive" data-search="moonrtc Peer::receive">
-<h4><code>Peer::receive</code><a class="anchor-link" href="#moonrtc-peer-receive" aria-label="Link to Peer::receive">#</a></h4>
-<p>Handle an incoming transport datagram (demultiplexed by RFC 7983) and return <code>(outbound_packets, events)</code>.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::receive(Self, BytesView, @moonip.AddrPort) -&gt; (Array[Bytes], Array[IncomingEvent])</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-receive-sctp" data-search="moonrtc Peer::receive_sctp">
-<h4><code>Peer::receive_sctp</code><a class="anchor-link" href="#moonrtc-peer-receive-sctp" aria-label="Link to Peer::receive_sctp">#</a></h4>
-<p>Handle an incoming decrypted SCTP packet (after DTLS decryption) and return <code>(outbound_sctp_packets, datachannel_events)</code>.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::receive_sctp(Self, BytesView) -&gt; (Array[Bytes], Array[@dc.ChannelEvent]) raise @sctp.SctpError</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-send-binary" data-search="moonrtc Peer::send_binary">
-<h4><code>Peer::send_binary</code><a class="anchor-link" href="#moonrtc-peer-send-binary" aria-label="Link to Peer::send_binary">#</a></h4>
-<p>Send a binary payload on an open DataChannel and return the SCTP packet to transmit.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::send_binary(Self, Int32, Bytes) -&gt; Bytes</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-send-rtcp" data-search="moonrtc Peer::send_rtcp">
-<h4><code>Peer::send_rtcp</code><a class="anchor-link" href="#moonrtc-peer-send-rtcp" aria-label="Link to Peer::send_rtcp">#</a></h4>
-<p>Encode an RTCP feedback/report packet and protect it with SRTCP when keys are installed; otherwise return the plain RTCP bytes.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::send_rtcp(Self, @rtp.RtcpPacket) -&gt; Bytes raise @moonbitstack/moonrtc/srtp.SrtpError</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-send-rtp" data-search="moonrtc Peer::send_rtp">
-<h4><code>Peer::send_rtp</code><a class="anchor-link" href="#moonrtc-peer-send-rtp" aria-label="Link to Peer::send_rtp">#</a></h4>
-<p>Encode an RTP packet and protect it with SRTP when keys are installed; otherwise return the plain RTP bytes.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::send_rtp(Self, @rtp.Packet) -&gt; Bytes raise @moonbitstack/moonrtc/srtp.SrtpError</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-send-text" data-search="moonrtc Peer::send_text">
-<h4><code>Peer::send_text</code><a class="anchor-link" href="#moonrtc-peer-send-text" aria-label="Link to Peer::send_text">#</a></h4>
-<p>Send a UTF-8 text message on an open DataChannel and return the SCTP packet to transmit.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::send_text(Self, Int32, String) -&gt; Bytes</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-set-remote-sdp" data-search="moonrtc Peer::set_remote_sdp">
-<h4><code>Peer::set_remote_sdp</code><a class="anchor-link" href="#moonrtc-peer-set-remote-sdp" aria-label="Link to Peer::set_remote_sdp">#</a></h4>
-<p>Apply a remote SDP description: store its ICE credentials and add every advertised candidate. Moves a <code>New</code> peer to <code>Connecting</code>.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::set_remote_sdp(Self, @sdp.SessionDesc) -&gt; Unit</code></pre>
-</div>
-<div class="method-entry" id="moonrtc-peer-set-srtp-keys" data-search="moonrtc Peer::set_srtp_keys">
-<h4><code>Peer::set_srtp_keys</code><a class="anchor-link" href="#moonrtc-peer-set-srtp-keys" aria-label="Link to Peer::set_srtp_keys">#</a></h4>
-<p>Install SRTP/SRTCP keys for both directions. Packets passed to <code>send_rtp</code> are protected with the TX context; inbound SRTP and SRTCP are unprotected with the RX context.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Peer::set_srtp_keys(Self, @moonbitstack/moontls/srtp.Profile, BytesView, BytesView, BytesView, BytesView) -&gt; Unit raise @moonbitstack/moonrtc/srtp.SrtpError</code></pre>
-</div>
-</div>
-</article>
-<article class="api-entry api-type" id="moonrtc-peerrole" data-search="moonrtc PeerRole enum">
-<h3><span class="badge badge-enum">enum</span><span class="entry-name">PeerRole</span><a class="anchor-link" href="#moonrtc-peerrole" aria-label="Link to PeerRole">#</a></h3>
-<p>Which side of the SDP exchange a <code>Peer</code> plays.</p>
-<pre class="sig" data-lang="mbti"><code>pub(all) enum PeerRole {</code></pre>
-<ul class="members"><li><code>Offerer</code><small><p>Creates the offer and nominates the selected ICE pair.</p></small></li><li><code>Answerer</code><small><p>Answers the offer and waits for nomination.</p></small></li></ul>
-</article>
-<article class="api-entry api-type" id="moonrtc-peerstate" data-search="moonrtc PeerState enum">
-<h3><span class="badge badge-enum">enum</span><span class="entry-name">PeerState</span><a class="anchor-link" href="#moonrtc-peerstate" aria-label="Link to PeerState">#</a></h3>
-<p>Connection state of a <code>Peer</code>.</p>
-<pre class="sig" data-lang="mbti"><code>pub(all) enum PeerState {</code></pre>
-<ul class="members"><li><code>New</code><small><p>No remote description has been applied yet.</p></small></li><li><code>Connecting</code><small><p>A remote description or candidate exists; ICE checks may run.</p></small></li><li><code>Connected</code><small><p>ICE connectivity checks succeeded on at least one pair.</p></small></li><li><code>Closed</code><small><p>The peer has been shut down.</p></small></li></ul>
-</article>
-</section>
+<header class="package-head"><span class="eyebrow">Package 01 / 12</span><h2 id="moonrtc-title">moonrtc</h2><p class="route"><code>moonbitstack/moonrtc</code></p><p class="package-intro">The Peer facade. One object ties SDP, ICE, SRTP, SCTP and DataChannels together and routes every inbound datagram by its first byte.</p><p class="package-meta">0 types · 0 methods · 0 functions and values</p></header>
+<p class="empty-package">No public items in this package.</p></section>
 <section class="api-package" id="sdp-top" data-package="sdp">
-<header class="package-head"><span class="eyebrow">Package 02 / 12</span><h2 id="sdp-title">sdp</h2><p class="route"><code>moonbitstack/moonrtc/sdp</code></p><p class="package-intro">Session Description Protocol: parse <code>a=</code> lines, serialize canonical CRLF SDP, and build the minimal DataChannel offer and answer.</p><p class="package-meta">7 types · 1 methods · 3 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 02 / 12</span><h2 id="sdp-title">sdp</h2><p class="route"><code>moonbitstack/moonrtc/sdp</code></p><p class="package-intro">Session Description Protocol: parse <code>a=</code> lines, serialize canonical CRLF SDP, and build the minimal DataChannel offer and answer.</p><p class="package-meta">10 types · 10 methods · 4 functions and values</p></header>
 <article class="api-entry api-type" id="sdp-candidateline" data-search="sdp CandidateLine struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">CandidateLine</span><a class="anchor-link" href="#sdp-candidateline" aria-label="Link to CandidateLine">#</a></h3>
 <p>One ICE candidate from an <code>a=candidate:</code> attribute.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) struct CandidateLine {</code></pre>
 <ul class="members"><li><code>foundation : String</code><small><p>Foundation grouping equivalent candidates.</p></small></li><li><code>component : Int32</code><small><p>Component identifier, <code>1</code> for RTP.</p></small></li><li><code>transport : String</code><small><p>Transport protocol, usually <code>udp</code>.</p></small></li><li><code>priority : UInt32</code><small><p>32-bit candidate priority.</p></small></li><li><code>address : String</code><small><p>IP address or host name.</p></small></li><li><code>port : Int32</code><small><p>Transport port.</p></small></li><li><code>typ : String</code><small><p>Candidate type: <code>host</code>, <code>srflx</code>, <code>prflx</code> or <code>relay</code>.</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="sdp-extmap" data-search="sdp ExtMap struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">ExtMap</span><a class="anchor-link" href="#sdp-extmap" aria-label="Link to ExtMap">#</a></h3>
+<p>One RTP header extension mapping from <code>a=extmap:&lt;id&gt; &lt;uri&gt;</code> (RFC 8285).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct ExtMap {</code></pre>
+<ul class="members"><li><code>id : Int32</code><small><p>Extension identifier (<code>1..=14</code> for one-byte, <code>1..=255</code> for two-byte).</p></small></li><li><code>uri : String</code><small><p>Extension URI.</p></small></li></ul>
 </article>
 <article class="api-entry api-type" id="sdp-fingerprint" data-search="sdp Fingerprint struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Fingerprint</span><a class="anchor-link" href="#sdp-fingerprint" aria-label="Link to Fingerprint">#</a></h3>
@@ -353,12 +302,64 @@
 <pre class="sig" data-lang="mbti"><code>pub(all) struct IceCreds {</code></pre>
 <ul class="members"><li><code>ufrag : String</code><small><p>Short-term username fragment.</p></small></li><li><code>pwd : String</code><small><p>Long-term credential password.</p></small></li></ul>
 </article>
+<article class="api-entry api-type" id="sdp-jsepsession" data-search="sdp JsepSession struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">JsepSession</span><a class="anchor-link" href="#sdp-jsepsession" aria-label="Link to JsepSession">#</a></h3>
+<p>JSEP offer/answer state machine tracking local/remote descriptions.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct JsepSession</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="sdp-jsepsession-close" data-search="sdp JsepSession::close">
+<h4><code>JsepSession::close</code><a class="anchor-link" href="#sdp-jsepsession-close" aria-label="Link to JsepSession::close">#</a></h4>
+<p>Close the JSEP session.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::close(Self) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="sdp-jsepsession-new" data-search="sdp JsepSession::new">
+<h4><code>JsepSession::new</code><a class="anchor-link" href="#sdp-jsepsession-new" aria-label="Link to JsepSession::new">#</a></h4>
+<p>Create a new JSEP signaling session in <code>Stable</code> state.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::new() -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="sdp-jsepsession-set-local-answer" data-search="sdp JsepSession::set_local_answer">
+<h4><code>JsepSession::set_local_answer</code><a class="anchor-link" href="#sdp-jsepsession-set-local-answer" aria-label="Link to JsepSession::set_local_answer">#</a></h4>
+<p>Apply a local answer description (<code>HaveRemoteOffer</code> -&gt; <code>Stable</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::set_local_answer(Self, SessionDesc) -&gt; Unit raise SdpError</code></pre>
+</div>
+<div class="method-entry" id="sdp-jsepsession-set-local-offer" data-search="sdp JsepSession::set_local_offer">
+<h4><code>JsepSession::set_local_offer</code><a class="anchor-link" href="#sdp-jsepsession-set-local-offer" aria-label="Link to JsepSession::set_local_offer">#</a></h4>
+<p>Apply a local offer description (<code>Stable</code> -&gt; <code>HaveLocalOffer</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::set_local_offer(Self, SessionDesc) -&gt; Unit raise SdpError</code></pre>
+</div>
+<div class="method-entry" id="sdp-jsepsession-set-remote-answer" data-search="sdp JsepSession::set_remote_answer">
+<h4><code>JsepSession::set_remote_answer</code><a class="anchor-link" href="#sdp-jsepsession-set-remote-answer" aria-label="Link to JsepSession::set_remote_answer">#</a></h4>
+<p>Apply a remote answer description (<code>HaveLocalOffer</code> -&gt; <code>Stable</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::set_remote_answer(Self, SessionDesc) -&gt; Unit raise SdpError</code></pre>
+</div>
+<div class="method-entry" id="sdp-jsepsession-set-remote-offer" data-search="sdp JsepSession::set_remote_offer">
+<h4><code>JsepSession::set_remote_offer</code><a class="anchor-link" href="#sdp-jsepsession-set-remote-offer" aria-label="Link to JsepSession::set_remote_offer">#</a></h4>
+<p>Apply a remote offer description (<code>Stable</code> -&gt; <code>HaveRemoteOffer</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JsepSession::set_remote_offer(Self, SessionDesc) -&gt; Unit raise SdpError</code></pre>
+</div>
+</div>
+</article>
 <article class="api-entry api-type" id="sdp-mediadesc" data-search="sdp MediaDesc struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">MediaDesc</span><a class="anchor-link" href="#sdp-mediadesc" aria-label="Link to MediaDesc">#</a></h3>
 <p>One <code>m=</code> media section with its ICE, DTLS and codec attributes.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) struct MediaDesc {</code></pre>
 <ul class="members"><li><code>kind : String</code><small><p>Media kind, for example <code>application</code> or <code>audio</code>.</p></small></li><li><code>port : Int32</code><small><p>Transport port from the <code>m=</code> line.</p></small></li><li><code>proto : String</code><small><p>Transport profile, for example <code>UDP/DTLS/SCTP</code>.</p></small></li><li><code>formats : Array[String]</code><small><p>Media formats or payload types listed on the <code>m=</code> line.</p></small></li><li><code>mid : String?</code><small><p>Bundle group tag from <code>a=mid</code>.</p></small></li><li><code>setup : SetupRole?</code><small><p>DTLS role from <code>a=setup</code>.</p></small></li><li><code>ice : IceCreds?</code><small><p>Media-level ICE credentials when present.</p></small></li><li><code>fingerprint : Fingerprint?</code><small><p>Media-level certificate fingerprint when present.</p></small></li><li><code>candidates : Array[CandidateLine]</code><small><p>Candidates advertised for this media section.</p></small></li><li><code>rtpmaps : Array[(Int32, String)]</code><small><p><code>a=rtpmap</code> entries as <code>(payload type, encoding)</code>.</p></small></li><li><code>fmtps : Array[(Int32, String)]</code><small><p><code>a=fmtp</code> entries as <code>(payload type, parameters)</code>.</p></small></li><li><code>attrs : Array[(String, String)]</code><small><p>Other media-level attributes as <code>(name, value)</code> pairs.</p></small></li></ul>
 <div class="method-list">
+<div class="method-entry" id="sdp-mediadesc-extmaps" data-search="sdp MediaDesc::extmaps">
+<h4><code>MediaDesc::extmaps</code><a class="anchor-link" href="#sdp-mediadesc-extmaps" aria-label="Link to MediaDesc::extmaps">#</a></h4>
+<p>Extract RTP header extension mappings declared via <code>a=extmap:&lt;id&gt; &lt;uri&gt;</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn MediaDesc::extmaps(Self) -&gt; Array[ExtMap]</code></pre>
+</div>
+<div class="method-entry" id="sdp-mediadesc-msids" data-search="sdp MediaDesc::msids">
+<h4><code>MediaDesc::msids</code><a class="anchor-link" href="#sdp-mediadesc-msids" aria-label="Link to MediaDesc::msids">#</a></h4>
+<p>Extract <code>a=msid:&lt;stream_id&gt; [track_id]</code> entries on this media section.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn MediaDesc::msids(Self) -&gt; Array[String]</code></pre>
+</div>
+<div class="method-entry" id="sdp-mediadesc-rtx-groups" data-search="sdp MediaDesc::rtx_groups">
+<h4><code>MediaDesc::rtx_groups</code><a class="anchor-link" href="#sdp-mediadesc-rtx-groups" aria-label="Link to MediaDesc::rtx_groups">#</a></h4>
+<p>Extract RTX SSRC pairs declared via <code>a=ssrc-group:FID &lt;media_ssrc&gt; &lt;rtx_ssrc&gt;</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn MediaDesc::rtx_groups(Self) -&gt; Array[(UInt32, UInt32)]</code></pre>
+</div>
 <div class="method-entry" id="sdp-mediadesc-simulcast-rids" data-search="sdp MediaDesc::simulcast_rids">
 <h4><code>MediaDesc::simulcast_rids</code><a class="anchor-link" href="#sdp-mediadesc-simulcast-rids" aria-label="Link to MediaDesc::simulcast_rids">#</a></h4>
 <p>Extract WebRTC simulcast RID identifiers declared via <code>a=rid:&lt;id&gt; send|recv</code> (RFC 8851 / RFC 8853) on this media section, preserving declaration order.</p>
@@ -368,10 +369,10 @@
 </article>
 <article class="api-entry api-type" id="sdp-sdperror" data-search="sdp SdpError error">
 <h3><span class="badge badge-error">error</span><span class="entry-name">SdpError</span><a class="anchor-link" href="#sdp-sdperror" aria-label="Link to SdpError">#</a></h3>
-<p>Error raised while parsing an SDP description.</p>
+<p>Error raised while parsing or negotiating an SDP description.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) suberror SdpError {</code></pre>
-<ul class="members"><li><code>MalformedLine(String)</code><small><p>A line is shorter than two characters or lacks the <code>x=</code> prefix.</p></small></li><li><code>InvalidValue(String)</code><small><p>A field value has the wrong syntax, range or enum spelling.</p></small></li></ul>
-<p>Implements <code>Show</code>.</p>
+<ul class="members"><li><code>MalformedLine(String)</code><small><p>A line is shorter than two characters or lacks the <code>x=</code> prefix.</p></small></li><li><code>InvalidValue(String)</code><small><p>A field value has the wrong syntax, range or enum spelling.</p></small></li><li><code>InvalidState(String)</code><small><p>An offer/answer transition violated the JSEP signaling state machine.</p></small></li></ul>
+<p>Implements <code>@moonward.ErrorClassified</code>, <code>Show</code>.</p>
 </article>
 <article class="api-entry api-type" id="sdp-sessiondesc" data-search="sdp SessionDesc struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">SessionDesc</span><a class="anchor-link" href="#sdp-sessiondesc" aria-label="Link to SessionDesc">#</a></h3>
@@ -386,6 +387,12 @@
 <ul class="members"><li><code>Actpass</code><small><p>The endpoint can be either the DTLS client or the server.</p></small></li><li><code>Active</code><small><p>The endpoint takes the DTLS client role.</p></small></li><li><code>Passive</code><small><p>The endpoint takes the DTLS server role.</p></small></li></ul>
 <p>Implements <code>Show</code>.</p>
 </article>
+<article class="api-entry api-type" id="sdp-signalingstate" data-search="sdp SignalingState enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">SignalingState</span><a class="anchor-link" href="#sdp-signalingstate" aria-label="Link to SignalingState">#</a></h3>
+<p>JSEP Offer/Answer signaling state (RFC 8829 / RFC 9429).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum SignalingState {</code></pre>
+<ul class="members"><li><code>Stable</code><small><p>No offer/answer exchange in progress.</p></small></li><li><code>HaveLocalOffer</code><small><p>A local offer has been applied and a remote answer is expected.</p></small></li><li><code>HaveRemoteOffer</code><small><p>A remote offer has been applied and a local answer is expected.</p></small></li><li><code>Closed</code><small><p>The signaling session is closed.</p></small></li></ul>
+</article>
 <h3 class="group-title">Functions and values</h3>
 <article class="api-entry api-fn" id="sdp-data-channel-sdp" data-search="sdp data_channel_sdp fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">data_channel_sdp</span><a class="anchor-link" href="#sdp-data-channel-sdp" aria-label="Link to data_channel_sdp">#</a></h4>
@@ -397,6 +404,11 @@
 <p>Serialize a <code>SessionDesc</code> to canonical CRLF-delimited SDP text.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn encode(SessionDesc) -&gt; String</code></pre>
 </article>
+<article class="api-entry api-fn" id="sdp-negotiate-codecs" data-search="sdp negotiate_codecs fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">negotiate_codecs</span><a class="anchor-link" href="#sdp-negotiate-codecs" aria-label="Link to negotiate_codecs">#</a></h4>
+<p>Intersect codecs between <code>offer</code> and <code>answer</code> media descriptions by encoding name (case-insensitive) and matching <code>fmtp</code> profile compatibility when both present.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn negotiate_codecs(MediaDesc, MediaDesc) -&gt; Array[(Int32, String)]</code></pre>
+</article>
 <article class="api-entry api-fn" id="sdp-parse" data-search="sdp parse fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">parse</span><a class="anchor-link" href="#sdp-parse" aria-label="Link to parse">#</a></h4>
 <p>Parse an SDP string (CRLF or LF line endings).</p>
@@ -404,12 +416,12 @@
 </article>
 </section>
 <section class="api-package" id="stun-top" data-package="stun">
-<header class="package-head"><span class="eyebrow">Package 03 / 12</span><h2 id="stun-title">stun</h2><p class="route"><code>moonbitstack/moonrtc/stun</code></p><p class="package-intro">STUN message codec with XOR addresses, HMAC-SHA1 MESSAGE-INTEGRITY and CRC32 FINGERPRINT over IPv4 and IPv6.</p><p class="package-meta">5 types · 0 methods · 6 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 03 / 12</span><h2 id="stun-title">stun</h2><p class="route"><code>moonbitstack/moonrtc/stun</code></p><p class="package-intro">STUN message codec with XOR addresses, HMAC-SHA1 MESSAGE-INTEGRITY and CRC32 FINGERPRINT over IPv4 and IPv6.</p><p class="package-meta">5 types · 0 methods · 8 functions and values</p></header>
 <article class="api-entry api-type" id="stun-attr" data-search="stun Attr enum">
 <h3><span class="badge badge-enum">enum</span><span class="entry-name">Attr</span><a class="anchor-link" href="#stun-attr" aria-label="Link to Attr">#</a></h3>
 <p>A STUN attribute, typed by its attribute number and value layout.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) enum Attr {</code></pre>
-<ul class="members"><li><code>MappedAddress(@moonip.AddrPort)</code><small><p>MAPPED-ADDRESS (0x0001).</p></small></li><li><code>XorMappedAddress(@moonip.AddrPort)</code><small><p>XOR-MAPPED-ADDRESS (0x0020), masked with the magic cookie.</p></small></li><li><code>Username(String)</code><small><p>USERNAME (0x0006).</p></small></li><li><code>MessageIntegrity(Bytes)</code><small><p>MESSAGE-INTEGRITY (0x0008), a 20-byte HMAC-SHA1.</p></small></li><li><code>ErrorCode(Int32, String)</code><small><p>ERROR-CODE (0x0009), numeric code and reason phrase.</p></small></li><li><code>Realm(String)</code><small><p>REALM (0x0014).</p></small></li><li><code>Nonce(String)</code><small><p>NONCE (0x0015).</p></small></li><li><code>XorPeerAddress(@moonip.AddrPort)</code><small><p>XOR-PEER-ADDRESS (0x0012).</p></small></li><li><code>XorRelayedAddress(@moonip.AddrPort)</code><small><p>XOR-RELAYED-ADDRESS (0x0016).</p></small></li><li><code>Lifetime(UInt32)</code><small><p>LIFETIME (0x000D) in seconds.</p></small></li><li><code>RequestedTransport(Byte)</code><small><p>REQUESTED-TRANSPORT (0x0019), <code>17</code> for UDP.</p></small></li><li><code>Priority(UInt32)</code><small><p>PRIORITY (0x0024).</p></small></li><li><code>UseCandidate</code><small><p>USE-CANDIDATE (0x0025), an empty flag attribute.</p></small></li><li><code>IceControlling(UInt64)</code><small><p>ICE-CONTROLLING (0x802A), 64-bit tie-breaker.</p></small></li><li><code>IceControlled(UInt64)</code><small><p>ICE-CONTROLLED (0x8029), 64-bit tie-breaker.</p></small></li><li><code>Fingerprint(UInt32)</code><small><p>FINGERPRINT (0x8028), CRC-32 XOR the fingerprint constant.</p></small></li><li><code>Software(String)</code><small><p>SOFTWARE (0x8022).</p></small></li><li><code>Other(Int32, Bytes)</code><small><p>Any other attribute kept as <code>(type, raw value)</code>.</p></small></li></ul>
+<ul class="members"><li><code>MappedAddress(@moonip.AddrPort)</code><small><p>MAPPED-ADDRESS (0x0001).</p></small></li><li><code>XorMappedAddress(@moonip.AddrPort)</code><small><p>XOR-MAPPED-ADDRESS (0x0020), masked with the magic cookie.</p></small></li><li><code>Username(String)</code><small><p>USERNAME (0x0006).</p></small></li><li><code>MessageIntegrity(Bytes)</code><small><p>MESSAGE-INTEGRITY (0x0008), a 20-byte HMAC-SHA1.</p></small></li><li><code>MessageIntegritySha256(Bytes)</code><small><p>MESSAGE-INTEGRITY-SHA256 (0x001C), a 32-byte HMAC-SHA256 (RFC 8489 §14.6).</p></small></li><li><code>Userhash(Bytes)</code><small><p>USERHASH (0x001E), SHA-256 anonymous username hash (RFC 8489 §14.4).</p></small></li><li><code>PasswordAlgorithms(Bytes)</code><small><p>PASSWORD-ALGORITHMS (0x8002, RFC 8489 §14.12).</p></small></li><li><code>ErrorCode(Int32, String)</code><small><p>ERROR-CODE (0x0009), numeric code and reason phrase.</p></small></li><li><code>Realm(String)</code><small><p>REALM (0x0014).</p></small></li><li><code>Nonce(String)</code><small><p>NONCE (0x0015).</p></small></li><li><code>XorPeerAddress(@moonip.AddrPort)</code><small><p>XOR-PEER-ADDRESS (0x0012).</p></small></li><li><code>XorRelayedAddress(@moonip.AddrPort)</code><small><p>XOR-RELAYED-ADDRESS (0x0016).</p></small></li><li><code>Lifetime(UInt32)</code><small><p>LIFETIME (0x000D) in seconds.</p></small></li><li><code>RequestedTransport(Byte)</code><small><p>REQUESTED-TRANSPORT (0x0019), <code>17</code> for UDP or <code>6</code> for TCP.</p></small></li><li><code>Priority(UInt32)</code><small><p>PRIORITY (0x0024).</p></small></li><li><code>UseCandidate</code><small><p>USE-CANDIDATE (0x0025), an empty flag attribute.</p></small></li><li><code>IceControlling(UInt64)</code><small><p>ICE-CONTROLLING (0x802A), 64-bit tie-breaker.</p></small></li><li><code>IceControlled(UInt64)</code><small><p>ICE-CONTROLLED (0x8029), 64-bit tie-breaker.</p></small></li><li><code>AlternateServer(@moonip.AddrPort)</code><small><p>ALTERNATE-SERVER (0x8023, RFC 8489 §14.10).</p></small></li><li><code>Fingerprint(UInt32)</code><small><p>FINGERPRINT (0x8028), CRC-32 XOR the fingerprint constant.</p></small></li><li><code>Software(String)</code><small><p>SOFTWARE (0x8022).</p></small></li><li><code>Other(Int32, Bytes)</code><small><p>Any other attribute kept as <code>(type, raw value)</code>.</p></small></li></ul>
 </article>
 <article class="api-entry api-type" id="stun-class" data-search="stun Class enum">
 <h3><span class="badge badge-enum">enum</span><span class="entry-name">Class</span><a class="anchor-link" href="#stun-class" aria-label="Link to Class">#</a></h3>
@@ -434,9 +446,14 @@
 <p>Error raised while parsing a STUN message.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) suberror StunError {</code></pre>
 <ul class="members"><li><code>Truncated</code><small><p>The buffer ends before the header or an attribute completes.</p></small></li><li><code>BadHeader</code><small><p>The message type, magic cookie or class is invalid.</p></small></li><li><code>BadAttribute(Int32)</code><small><p>An attribute has a length or value the codec cannot accept.</p></small></li><li><code>InvalidAddress</code><small><p>An address attribute carries an invalid family or address bytes.</p></small></li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>@moonward.ErrorClassified</code>, <code>Show</code>.</p>
 </article>
 <h3 class="group-title">Functions and values</h3>
+<article class="api-entry api-fn" id="stun-compute-userhash" data-search="stun compute_userhash fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">compute_userhash</span><a class="anchor-link" href="#stun-compute-userhash" aria-label="Link to compute_userhash">#</a></h4>
+<p>Compute RFC 8489 §14.4 <code>USERHASH = SHA-256(username ":" realm)</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn compute_userhash(String, String) -&gt; Bytes</code></pre>
+</article>
 <article class="api-entry api-fn" id="stun-decode" data-search="stun decode fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">decode</span><a class="anchor-link" href="#stun-decode" aria-label="Link to decode">#</a></h4>
 <p>Decode a wire-format STUN message.</p>
@@ -444,8 +461,8 @@
 </article>
 <article class="api-entry api-fn" id="stun-encode" data-search="stun encode fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">encode</span><a class="anchor-link" href="#stun-encode" aria-label="Link to encode">#</a></h4>
-<p>Encode a STUN message, optionally appending <code>MESSAGE-INTEGRITY</code> (RFC 5389 §15.4) and <code>FINGERPRINT</code> (RFC 5389 §15.5).</p>
-<pre class="sig" data-lang="mbti"><code>pub fn encode(Message, integrity_key? : BytesView, with_fingerprint? : Bool) -&gt; Bytes</code></pre>
+<p>Encode a STUN message, optionally appending <code>MESSAGE-INTEGRITY</code> (RFC 8489 §14.5), <code>MESSAGE-INTEGRITY-SHA256</code> (RFC 8489 §14.6) and <code>FINGERPRINT</code> (RFC 8489 §14.7).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn encode(Message, integrity_key? : BytesView, integrity_sha256_key? : BytesView, with_fingerprint? : Bool) -&gt; Bytes</code></pre>
 </article>
 <article class="api-entry api-let" id="stun-fingerprint-xor" data-search="stun fingerprint_xor let">
 <h4><span class="badge badge-let">let</span><span class="entry-name">fingerprint_xor</span><a class="anchor-link" href="#stun-fingerprint-xor" aria-label="Link to fingerprint_xor">#</a></h4>
@@ -459,17 +476,22 @@
 </article>
 <article class="api-entry api-fn" id="stun-verify-fingerprint" data-search="stun verify_fingerprint fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">verify_fingerprint</span><a class="anchor-link" href="#stun-verify-fingerprint" aria-label="Link to verify_fingerprint">#</a></h4>
-<p>Verify the trailing <code>FINGERPRINT</code> attribute (RFC 5389 §15.5).</p>
+<p>Verify the trailing <code>FINGERPRINT</code> attribute (RFC 8489 §14.7).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn verify_fingerprint(BytesView) -&gt; Bool</code></pre>
 </article>
 <article class="api-entry api-fn" id="stun-verify-integrity" data-search="stun verify_integrity fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">verify_integrity</span><a class="anchor-link" href="#stun-verify-integrity" aria-label="Link to verify_integrity">#</a></h4>
-<p>Verify <code>MESSAGE-INTEGRITY</code> (RFC 5389 §15.4) with the given HMAC-SHA1 key.</p>
+<p>Verify <code>MESSAGE-INTEGRITY</code> (RFC 8489 §14.5) with the given HMAC-SHA1 key.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn verify_integrity(BytesView, BytesView) -&gt; Bool</code></pre>
+</article>
+<article class="api-entry api-fn" id="stun-verify-integrity-sha256" data-search="stun verify_integrity_sha256 fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">verify_integrity_sha256</span><a class="anchor-link" href="#stun-verify-integrity-sha256" aria-label="Link to verify_integrity_sha256">#</a></h4>
+<p>Verify <code>MESSAGE-INTEGRITY-SHA256</code> (RFC 8489 §14.6) with the given HMAC-SHA256 key.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn verify_integrity_sha256(BytesView, BytesView) -&gt; Bool</code></pre>
 </article>
 </section>
 <section class="api-package" id="turn-top" data-package="turn">
-<header class="package-head"><span class="eyebrow">Package 04 / 12</span><h2 id="turn-title">turn</h2><p class="route"><code>moonbitstack/moonrtc/turn</code></p><p class="package-intro">TURN control messages (Allocate, Refresh, CreatePermission, Send) and RFC 8656 ChannelData framing.</p><p class="package-meta">3 types · 10 methods · 7 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 04 / 12</span><h2 id="turn-title">turn</h2><p class="route"><code>moonbitstack/moonrtc/turn</code></p><p class="package-intro">TURN control messages (Allocate, Refresh, CreatePermission, Send) and RFC 8656 ChannelData framing.</p><p class="package-meta">5 types · 12 methods · 9 functions and values</p></header>
 <article class="api-entry api-type" id="turn-channeldata" data-search="turn ChannelData struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">ChannelData</span><a class="anchor-link" href="#turn-channeldata" aria-label="Link to ChannelData">#</a></h3>
 <p>A TURN ChannelData frame: a 16-bit channel number and opaque payload.</p>
@@ -539,11 +561,39 @@
 <pre class="sig" data-lang="mbti"><code>pub(all) enum ClientState {</code></pre>
 <ul class="members"><li><code>Idle</code><small><p>No allocation requested yet.</p></small></li><li><code>Allocating</code><small><p>Initial unauthenticated or authenticated <code>Allocate</code> request in flight.</p></small></li><li><code>Challenged</code><small><p>Server returned <code>401 Unauthorized</code> with <code>REALM</code> and <code>NONCE</code>; ready to retry authenticated.</p></small></li><li><code>Allocated</code><small><p>Relay address allocated and active.</p></small></li><li><code>Closed</code><small><p>Allocation failed or explicitly closed (<code>lifetime = 0</code>).</p></small></li></ul>
 </article>
+<article class="api-entry api-type" id="turn-framedecoder" data-search="turn FrameDecoder struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">FrameDecoder</span><a class="anchor-link" href="#turn-framedecoder" aria-label="Link to FrameDecoder">#</a></h3>
+<p>Streaming RFC 4571 2-byte length-prefixed frame decoder handling arbitrary TCP chunk splitting and coalescing.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct FrameDecoder</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="turn-framedecoder-feed" data-search="turn FrameDecoder::feed">
+<h4><code>FrameDecoder::feed</code><a class="anchor-link" href="#turn-framedecoder-feed" aria-label="Link to FrameDecoder::feed">#</a></h4>
+<p>Feed raw bytes from a TCP/TLS stream and return all complete decoded frames.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn FrameDecoder::feed(Self, BytesView) -&gt; Array[Bytes]</code></pre>
+</div>
+<div class="method-entry" id="turn-framedecoder-new" data-search="turn FrameDecoder::new">
+<h4><code>FrameDecoder::new</code><a class="anchor-link" href="#turn-framedecoder-new" aria-label="Link to FrameDecoder::new">#</a></h4>
+<p>Create an empty RFC 4571 streaming frame decoder.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn FrameDecoder::new() -&gt; Self</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="turn-turntransport" data-search="turn TurnTransport enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">TurnTransport</span><a class="anchor-link" href="#turn-turntransport" aria-label="Link to TurnTransport">#</a></h3>
+<p>Transport mode for TURN relay allocations and ICE-TCP (RFC 6062 / RFC 6544).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum TurnTransport {</code></pre>
+<ul class="members"><li><code>Udp</code><small><p>Standard UDP transport (<code>REQUESTED-TRANSPORT = 17</code>).</p></small></li><li><code>Tcp</code><small><p>TCP relay transport (<code>REQUESTED-TRANSPORT = 6</code>, RFC 6062).</p></small></li><li><code>Tls</code><small><p>TLS-over-TCP relay transport (<code>REQUESTED-TRANSPORT = 6</code>, RFC 8656).</p></small></li></ul>
+</article>
 <h3 class="group-title">Functions and values</h3>
 <article class="api-entry api-fn" id="turn-allocate-request" data-search="turn allocate_request fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">allocate_request</span><a class="anchor-link" href="#turn-allocate-request" aria-label="Link to allocate_request">#</a></h4>
 <p>Build a TURN <code>Allocate</code> Request (UDP transport = 17).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn allocate_request(Bytes, lifetime? : UInt32) -&gt; @stun.Message</code></pre>
+</article>
+<article class="api-entry api-fn" id="turn-allocate-tcp-request" data-search="turn allocate_tcp_request fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">allocate_tcp_request</span><a class="anchor-link" href="#turn-allocate-tcp-request" aria-label="Link to allocate_tcp_request">#</a></h4>
+<p>Build a TURN <code>Allocate</code> Request for TCP relay allocations (RFC 6062, transport = 6).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn allocate_tcp_request(Bytes, lifetime? : UInt32) -&gt; @stun.Message</code></pre>
 </article>
 <article class="api-entry api-fn" id="turn-create-permission-request" data-search="turn create_permission_request fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">create_permission_request</span><a class="anchor-link" href="#turn-create-permission-request" aria-label="Link to create_permission_request">#</a></h4>
@@ -559,6 +609,11 @@
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">encode_channel_data</span><a class="anchor-link" href="#turn-encode-channel-data" aria-label="Link to encode_channel_data">#</a></h4>
 <p>Encode a TURN ChannelData frame (RFC 8656 §12.4, channel <code>0x4000..=0x7fff</code>).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn encode_channel_data(ChannelData) -&gt; Bytes</code></pre>
+</article>
+<article class="api-entry api-fn" id="turn-frame-encode" data-search="turn frame_encode fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">frame_encode</span><a class="anchor-link" href="#turn-frame-encode" aria-label="Link to frame_encode">#</a></h4>
+<p>Frame a STUN/TURN/RTP datagram with the RFC 4571 2-byte big-endian length prefix used by ICE-TCP (RFC 6544) and TURN-over-TCP/TLS (RFC 8656).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn frame_encode(BytesView) -&gt; Bytes</code></pre>
 </article>
 <article class="api-entry api-fn" id="turn-long-term-key" data-search="turn long_term_key fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">long_term_key</span><a class="anchor-link" href="#turn-long-term-key" aria-label="Link to long_term_key">#</a></h4>
@@ -577,7 +632,7 @@
 </article>
 </section>
 <section class="api-package" id="ice-top" data-package="ice">
-<header class="package-head"><span class="eyebrow">Package 05 / 12</span><h2 id="ice-title">ice</h2><p class="route"><code>moonbitstack/moonrtc/ice</code></p><p class="package-intro">Interactive Connectivity Establishment: candidate priorities, pair ordering, connectivity checks and nomination.</p><p class="package-meta">7 types · 9 methods · 2 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 05 / 12</span><h2 id="ice-title">ice</h2><p class="route"><code>moonbitstack/moonrtc/ice</code></p><p class="package-intro">Interactive Connectivity Establishment: candidate priorities, pair ordering, connectivity checks and nomination.</p><p class="package-meta">7 types · 14 methods · 4 functions and values</p></header>
 <article class="api-entry api-type" id="ice-agent" data-search="ice Agent struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Agent</span><a class="anchor-link" href="#ice-agent" aria-label="Link to Agent">#</a></h3>
 <p>The ICE agent of one peer: candidates, pairs and connectivity checks.</p>
@@ -590,23 +645,48 @@
 </div>
 <div class="method-entry" id="ice-agent-add-remote-candidate" data-search="ice Agent::add_remote_candidate">
 <h4><code>Agent::add_remote_candidate</code><a class="anchor-link" href="#ice-agent-add-remote-candidate" aria-label="Link to Agent::add_remote_candidate">#</a></h4>
-<p>Register a remote candidate and pair it with every local candidate on the same component, ordered by <code>pair_priority</code>.</p>
+<p>Register a remote candidate and pair it with every local candidate on the same component, ordering by <code>pair_priority</code> and queueing checks (except for <code>Role::Lite</code>).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Agent::add_remote_candidate(Self, Candidate) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="ice-agent-add-remote-trickle" data-search="ice Agent::add_remote_trickle">
+<h4><code>Agent::add_remote_trickle</code><a class="anchor-link" href="#ice-agent-add-remote-trickle" aria-label="Link to Agent::add_remote_trickle">#</a></h4>
+<p>Ingest a trickled remote candidate line (ignoring unresolvable <code>.local</code> mDNS hostnames while still letting callers resolve them externally).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::add_remote_trickle(Self, @sdp.CandidateLine) -&gt; Bool</code></pre>
 </div>
 <div class="method-entry" id="ice-agent-build-check" data-search="ice Agent::build_check">
 <h4><code>Agent::build_check</code><a class="anchor-link" href="#ice-agent-build-check" aria-label="Link to Agent::build_check">#</a></h4>
-<p>Build a STUN Binding Request for connectivity checking on pair <code>idx</code>.</p>
+<p>Build a STUN Binding Request for connectivity checking on pair <code>idx</code>. Returns <code>None</code> in <code>Role::Lite</code> (ICE-Lite sends zero proactive checks).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Agent::build_check(Self, Int32, Bytes, nominate? : Bool) -&gt; Bytes?</code></pre>
 </div>
 <div class="method-entry" id="ice-agent-handle-stun" data-search="ice Agent::handle_stun">
 <h4><code>Agent::handle_stun</code><a class="anchor-link" href="#ice-agent-handle-stun" aria-label="Link to Agent::handle_stun">#</a></h4>
-<p>Handle an incoming STUN connectivity check packet from <code>from</code>. Returns an encoded STUN Binding SuccessResponse if the packet was a valid Request.</p>
+<p>Handle an incoming STUN connectivity check packet from <code>from</code>. Discovers <code>prflx</code> remote candidates when a valid Request arrives from an unknown address. Returns an encoded STUN Binding SuccessResponse if valid.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Agent::handle_stun(Self, BytesView, @moonip.AddrPort) -&gt; Bytes?</code></pre>
+</div>
+<div class="method-entry" id="ice-agent-has-pending-checks" data-search="ice Agent::has_pending_checks">
+<h4><code>Agent::has_pending_checks</code><a class="anchor-link" href="#ice-agent-has-pending-checks" aria-label="Link to Agent::has_pending_checks">#</a></h4>
+<p>Trickle ICE (RFC 8838) paced connectivity check scheduler. Returns <code>true</code> when at least one pair is queued for a check.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::has_pending_checks(Self) -&gt; Bool</code></pre>
 </div>
 <div class="method-entry" id="ice-agent-new" data-search="ice Agent::new">
 <h4><code>Agent::new</code><a class="anchor-link" href="#ice-agent-new" aria-label="Link to Agent::new">#</a></h4>
 <p>Create an agent for <code>role</code> with local ICE credentials and the given tie-breaker used in <code>ICE-CONTROLLING</code> and <code>ICE-CONTROLLED</code> attributes.</p>
-<pre class="sig" data-lang="mbti"><code>pub fn Agent::new(Role, @sdp.IceCreds, tie_breaker? : UInt64) -&gt; Self</code></pre>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::new(Role, @sdp.IceCreds, tie_breaker? : UInt64, ta_ns? : Int64) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="ice-agent-next-check-ns" data-search="ice Agent::next_check_ns">
+<h4><code>Agent::next_check_ns</code><a class="anchor-link" href="#ice-agent-next-check-ns" aria-label="Link to Agent::next_check_ns">#</a></h4>
+<p>Return the next timestamp (in ns) when <code>poll_check</code> may emit a STUN check, honoring the RFC 8445 / RFC 8838 <code>Ta</code> pacing interval.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::next_check_ns(Self) -&gt; Int64?</code></pre>
+</div>
+<div class="method-entry" id="ice-agent-poll-check" data-search="ice Agent::poll_check">
+<h4><code>Agent::poll_check</code><a class="anchor-link" href="#ice-agent-poll-check" aria-label="Link to Agent::poll_check">#</a></h4>
+<p>Pop the next queued check pair and build a STUN Binding Request when <code>now_ns</code> has passed the <code>Ta</code> pacing interval.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::poll_check(Self, Int64, Bytes, nominate? : Bool) -&gt; (CandidatePair, Bytes)?</code></pre>
+</div>
+<div class="method-entry" id="ice-agent-restart" data-search="ice Agent::restart">
+<h4><code>Agent::restart</code><a class="anchor-link" href="#ice-agent-restart" aria-label="Link to Agent::restart">#</a></h4>
+<p>Perform an ICE restart (RFC 8445 §9.1.1): rotate local credentials and reset pair states so fresh connectivity checks run.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Agent::restart(Self, @sdp.IceCreds) -&gt; Unit</code></pre>
 </div>
 <div class="method-entry" id="ice-agent-selected-pair" data-search="ice Agent::selected_pair">
 <h4><code>Agent::selected_pair</code><a class="anchor-link" href="#ice-agent-selected-pair" aria-label="Link to Agent::selected_pair">#</a></h4>
@@ -665,15 +745,25 @@
 </article>
 <article class="api-entry api-type" id="ice-role" data-search="ice Role enum">
 <h3><span class="badge badge-enum">enum</span><span class="entry-name">Role</span><a class="anchor-link" href="#ice-role" aria-label="Link to Role">#</a></h3>
-<p>ICE controlling or controlled role of the agent.</p>
+<p>ICE controlling, controlled, or ICE-Lite role of the agent (RFC 8445 §2.7).</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) enum Role {</code></pre>
-<ul class="members"><li><code>Controlling</code><small><p>The offerer: runs checks, nominates the selected pair and drives state.</p></small></li><li><code>Controlled</code><small><p>The answerer: responds to checks and accepts the nomination.</p></small></li></ul>
+<ul class="members"><li><code>Controlling</code><small><p>The offerer: runs checks, nominates the selected pair and drives state.</p></small></li><li><code>Controlled</code><small><p>The answerer: responds to checks and accepts the nomination.</p></small></li><li><code>Lite</code><small><p>Server-side ICE-Lite: zero proactive connectivity checks, answers valid requests.</p></small></li></ul>
 </article>
 <h3 class="group-title">Functions and values</h3>
 <article class="api-entry api-fn" id="ice-candidate-priority" data-search="ice candidate_priority fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">candidate_priority</span><a class="anchor-link" href="#ice-candidate-priority" aria-label="Link to candidate_priority">#</a></h4>
 <p>RFC 8445 §5.1.2.1 candidate priority calculation.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn candidate_priority(CandidateType, local_pref? : UInt32, component? : Int32) -&gt; UInt32</code></pre>
+</article>
+<article class="api-entry api-fn" id="ice-is-mdns-hostname" data-search="ice is_mdns_hostname fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">is_mdns_hostname</span><a class="anchor-link" href="#ice-is-mdns-hostname" aria-label="Link to is_mdns_hostname">#</a></h4>
+<p>Return true when an SDP candidate address is an RFC 8828 <code>.local</code> mDNS hostname.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn is_mdns_hostname(String) -&gt; Bool</code></pre>
+</article>
+<article class="api-entry api-fn" id="ice-mdns-candidate-line" data-search="ice mdns_candidate_line fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">mdns_candidate_line</span><a class="anchor-link" href="#ice-mdns-candidate-line" aria-label="Link to mdns_candidate_line">#</a></h4>
+<p>Build an RFC 8828 obfuscated host candidate SDP line using an mDNS <code>.local</code> name.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn mdns_candidate_line(String, String, Int32, component? : Int32) -&gt; @sdp.CandidateLine</code></pre>
 </article>
 <article class="api-entry api-fn" id="ice-pair-priority" data-search="ice pair_priority fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">pair_priority</span><a class="anchor-link" href="#ice-pair-priority" aria-label="Link to pair_priority">#</a></h4>
@@ -682,7 +772,7 @@
 </article>
 </section>
 <section class="api-package" id="rtp-top" data-package="rtp">
-<header class="package-head"><span class="eyebrow">Package 06 / 12</span><h2 id="rtp-title">rtp</h2><p class="route"><code>moonbitstack/moonrtc/rtp</code></p><p class="package-intro">RTP media packets, RTCP sender/receiver reports and feedback (PLI, NACK, BYE), plus the 48-bit sequence index tracker.</p><p class="package-meta">6 types · 13 methods · 1 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 06 / 12</span><h2 id="rtp-title">rtp</h2><p class="route"><code>moonbitstack/moonrtc/rtp</code></p><p class="package-intro">RTP media packets, RTCP sender/receiver reports and feedback (PLI, NACK, BYE), plus the 48-bit sequence index tracker.</p><p class="package-meta">21 types · 41 methods · 7 functions and values</p></header>
 <article class="api-entry api-type" id="rtp-bandwidthestimator" data-search="rtp BandwidthEstimator struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">BandwidthEstimator</span><a class="anchor-link" href="#rtp-bandwidthestimator" aria-label="Link to BandwidthEstimator">#</a></h3>
 <p>RFC 3550 §6.4.1 interarrival jitter and AIMD receiver bandwidth estimator for generating RTCP REMB feedback without external timers or sockets.</p>
@@ -720,11 +810,188 @@
 </div>
 </div>
 </article>
+<article class="api-entry api-type" id="rtp-bandwidthusage" data-search="rtp BandwidthUsage enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">BandwidthUsage</span><a class="anchor-link" href="#rtp-bandwidthusage" aria-label="Link to BandwidthUsage">#</a></h3>
+<p>Delay-based overuse signal produced by the GCC trendline detector.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum BandwidthUsage {</code></pre>
+<ul class="members"><li><code>Normal</code><small><p>Queueing delay is stable.</p></small></li><li><code>Underusing</code><small><p>Queueing delay is shrinking.</p></small></li><li><code>Overusing</code><small><p>Queueing delay is growing; sender should back off.</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-decodetargetindication" data-search="rtp DecodeTargetIndication enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">DecodeTargetIndication</span><a class="anchor-link" href="#rtp-decodetargetindication" aria-label="Link to DecodeTargetIndication">#</a></h3>
+<p>Decode Target Indication (DTI) for one SVC decode target.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum DecodeTargetIndication {</code></pre>
+<ul class="members"><li><code>NotPresent</code><small><p>Not present in this decode target (<code>0</code>).</p></small></li><li><code>Discardable</code><small><p>Discardable frame (<code>1</code>).</p></small></li><li><code>Switch</code><small><p>Switch point frame (<code>2</code>).</p></small></li><li><code>Required</code><small><p>Required frame (<code>3</code>).</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-dependencydescriptor" data-search="rtp DependencyDescriptor struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">DependencyDescriptor</span><a class="anchor-link" href="#rtp-dependencydescriptor" aria-label="Link to DependencyDescriptor">#</a></h3>
+<p>Compact representation of the AOMedia WebRTC <code>DependencyDescriptor</code> RTP header extension carrying SVC spatial/temporal layer metadata.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct DependencyDescriptor {</code></pre>
+<ul class="members"><li><code>start_of_frame : Bool</code><small><p>True on the first packet of a frame.</p></small></li><li><code>end_of_frame : Bool</code><small><p>True on the last packet of a frame.</p></small></li><li><code>template_id : Int32</code><small><p>Frame dependency template id (<code>0..63</code>).</p></small></li><li><code>frame_number : Int32</code><small><p>16-bit frame number.</p></small></li><li><code>spatial_id : Int32</code><small><p>Spatial layer index (<code>0..3</code>).</p></small></li><li><code>temporal_id : Int32</code><small><p>Temporal layer index (<code>0..3</code>).</p></small></li><li><code>ref_deltas : Array[Int32]</code><small><p>Reference frame deltas relative to <code>frame_number</code>.</p></small></li></ul>
+<div class="method-list">
+<div class="method-entry" id="rtp-dependencydescriptor-decode" data-search="rtp DependencyDescriptor::decode">
+<h4><code>DependencyDescriptor::decode</code><a class="anchor-link" href="#rtp-dependencydescriptor-decode" aria-label="Link to DependencyDescriptor::decode">#</a></h4>
+<p>Decode a <code>DependencyDescriptor</code> extension payload.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn DependencyDescriptor::decode(BytesView) -&gt; Self raise RtpError</code></pre>
+</div>
+<div class="method-entry" id="rtp-dependencydescriptor-encode" data-search="rtp DependencyDescriptor::encode">
+<h4><code>DependencyDescriptor::encode</code><a class="anchor-link" href="#rtp-dependencydescriptor-encode" aria-label="Link to DependencyDescriptor::encode">#</a></h4>
+<p>Encode a <code>DependencyDescriptor</code> into compact bytes suitable for an RFC 8285 RTP header extension entry.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn DependencyDescriptor::encode(Self) -&gt; Bytes</code></pre>
+</div>
+<div class="method-entry" id="rtp-dependencydescriptor-refs-satisfied" data-search="rtp DependencyDescriptor::refs_satisfied">
+<h4><code>DependencyDescriptor::refs_satisfied</code><a class="anchor-link" href="#rtp-dependencydescriptor-refs-satisfied" aria-label="Link to DependencyDescriptor::refs_satisfied">#</a></h4>
+<p>Verify that every referenced frame number implied by <code>ref_deltas</code> exists in <code>available_frames</code> (no dangling reference chain after dropping higher layers).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn DependencyDescriptor::refs_satisfied(Self, Array[Int32]) -&gt; Bool</code></pre>
+</div>
+<div class="method-entry" id="rtp-dependencydescriptor-should-forward" data-search="rtp DependencyDescriptor::should_forward">
+<h4><code>DependencyDescriptor::should_forward</code><a class="anchor-link" href="#rtp-dependencydescriptor-should-forward" aria-label="Link to DependencyDescriptor::should_forward">#</a></h4>
+<p>Return true when a frame at <code>(spatial_id, temporal_id)</code> should be forwarded for a subscriber requesting <code>(max_spatial, max_temporal)</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn DependencyDescriptor::should_forward(Self, Int32, Int32) -&gt; Bool</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="rtp-extentry" data-search="rtp ExtEntry struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">ExtEntry</span><a class="anchor-link" href="#rtp-extentry" aria-label="Link to ExtEntry">#</a></h3>
+<p>Single RFC 8285 RTP header extension element.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct ExtEntry {</code></pre>
+<ul class="members"><li><code>id : Int32</code><small><p>Extension element identifier.</p></small></li><li><code>data : Bytes</code><small><p>Raw extension element bytes.</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-extprofile" data-search="rtp ExtProfile enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">ExtProfile</span><a class="anchor-link" href="#rtp-extprofile" aria-label="Link to ExtProfile">#</a></h3>
+<p>RFC 8285 RTP header extension profile (one-byte <code>0xBEDE</code> or two-byte <code>0x1000</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum ExtProfile {</code></pre>
+<ul class="members"><li><code>OneByte</code><small><p>One-byte header form (<code>0xBEDE</code>, IDs <code>1..=14</code>, lengths <code>1..=16</code>).</p></small></li><li><code>TwoByte</code><small><p>Two-byte header form (<code>0x1000</code>, IDs <code>1..=255</code>, lengths <code>0..=255</code>).</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-gcccontroller" data-search="rtp GccController struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">GccController</span><a class="anchor-link" href="#rtp-gcccontroller" aria-label="Link to GccController">#</a></h3>
+<p>Dual-stage IETF RMCAT GCC congestion controller combining: 1. Delay-based trendline / overuse detector (Carlucci et al., MMSys 2016) 2. Loss-based AIMD controller (clamped to <code>[min_bps, max_bps]</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub struct GccController</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="rtp-gcccontroller-new" data-search="rtp GccController::new">
+<h4><code>GccController::new</code><a class="anchor-link" href="#rtp-gcccontroller-new" aria-label="Link to GccController::new">#</a></h4>
+<p>Create a new GCC controller bounded to <code>[min_bps, max_bps]</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn GccController::new(initial_bps? : UInt64, min_bps? : UInt64, max_bps? : UInt64, window_size? : Int32, threshold? : Double) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="rtp-gcccontroller-on-delay-sample" data-search="rtp GccController::on_delay_sample">
+<h4><code>GccController::on_delay_sample</code><a class="anchor-link" href="#rtp-gcccontroller-on-delay-sample" aria-label="Link to GccController::on_delay_sample">#</a></h4>
+<p>Feed an arrival-time delay gradient observation <code>(send_delta_us, recv_delta_us, now_us)</code> and update the overuse detector and delay-based target bitrate.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn GccController::on_delay_sample(Self, Int64, Int64, Int64) -&gt; BandwidthUsage</code></pre>
+</div>
+<div class="method-entry" id="rtp-gcccontroller-on-feedback" data-search="rtp GccController::on_feedback">
+<h4><code>GccController::on_feedback</code><a class="anchor-link" href="#rtp-gcccontroller-on-feedback" aria-label="Link to GccController::on_feedback">#</a></h4>
+<p>Feed one combined delay and loss feedback observation into GCC.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn GccController::on_feedback(Self, Int64, Int64, Int64, Int64, Int64) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="rtp-gcccontroller-on-loss" data-search="rtp GccController::on_loss">
+<h4><code>GccController::on_loss</code><a class="anchor-link" href="#rtp-gcccontroller-on-loss" aria-label="Link to GccController::on_loss">#</a></h4>
+<p>Update the loss-based stage and combine <code>min(delay_bps, loss_bps)</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn GccController::on_loss(Self, Int64, Int64) -&gt; UInt64</code></pre>
+</div>
+<div class="method-entry" id="rtp-gcccontroller-target-bps" data-search="rtp GccController::target_bps">
+<h4><code>GccController::target_bps</code><a class="anchor-link" href="#rtp-gcccontroller-target-bps" aria-label="Link to GccController::target_bps">#</a></h4>
+<p>Current target sending bitrate in bits per second (<code>min(delay_bps, loss_bps)</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn GccController::target_bps(Self) -&gt; UInt64</code></pre>
+</div>
+</div>
+<p>Implements <code>CongestionController</code>.</p>
+</article>
 <article class="api-entry api-type" id="rtp-header" data-search="rtp Header struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Header</span><a class="anchor-link" href="#rtp-header" aria-label="Link to Header">#</a></h3>
 <p>Fixed and CSRC fields of an RTP header (RFC 3550 §5.1).</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) struct Header {</code></pre>
 <ul class="members"><li><code>marker : Bool</code><small><p>Marker bit, set on the last packet of a video frame or audio talkspurt.</p></small></li><li><code>payload_type : Int32</code><small><p>7-bit payload type, for example <code>96</code> for dynamic Opus.</p></small></li><li><code>seq : Int32</code><small><p>16-bit sequence number; wraps at 65536.</p></small></li><li><code>timestamp : UInt32</code><small><p>32-bit sampling instant in the payload's clock rate.</p></small></li><li><code>ssrc : UInt32</code><small><p>Synchronization source identifier of the stream.</p></small></li><li><code>csrc : Array[UInt32]</code><small><p>Contributing source identifiers that shaped the payload.</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-jitterbuffer" data-search="rtp JitterBuffer struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">JitterBuffer</span><a class="anchor-link" href="#rtp-jitterbuffer" aria-label="Link to JitterBuffer">#</a></h3>
+<p>Adaptive jitter buffer reordering out-of-order RTP packets and assembling complete frames bounded by <code>max_packets</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct JitterBuffer</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="rtp-jitterbuffer-adapt-delay" data-search="rtp JitterBuffer::adapt_delay">
+<h4><code>JitterBuffer::adapt_delay</code><a class="anchor-link" href="#rtp-jitterbuffer-adapt-delay" aria-label="Link to JitterBuffer::adapt_delay">#</a></h4>
+<p>Adjust playout delay based on observed jitter (clamped to <code>10..=500 ms</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::adapt_delay(Self, Int32) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="rtp-jitterbuffer-len" data-search="rtp JitterBuffer::len">
+<h4><code>JitterBuffer::len</code><a class="anchor-link" href="#rtp-jitterbuffer-len" aria-label="Link to JitterBuffer::len">#</a></h4>
+<p>Current number of buffered packets.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::len(Self) -&gt; Int32</code></pre>
+</div>
+<div class="method-entry" id="rtp-jitterbuffer-new" data-search="rtp JitterBuffer::new">
+<h4><code>JitterBuffer::new</code><a class="anchor-link" href="#rtp-jitterbuffer-new" aria-label="Link to JitterBuffer::new">#</a></h4>
+<p>Create a jitter buffer with bounded capacity and initial playout delay.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::new(max_packets? : Int32, target_delay_ms? : Int32) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="rtp-jitterbuffer-pop" data-search="rtp JitterBuffer::pop">
+<h4><code>JitterBuffer::pop</code><a class="anchor-link" href="#rtp-jitterbuffer-pop" aria-label="Link to JitterBuffer::pop">#</a></h4>
+<p>Drain the next contiguous sequence-ordered packet when available.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::pop(Self) -&gt; Packet?</code></pre>
+</div>
+<div class="method-entry" id="rtp-jitterbuffer-pop-frame" data-search="rtp JitterBuffer::pop_frame">
+<h4><code>JitterBuffer::pop_frame</code><a class="anchor-link" href="#rtp-jitterbuffer-pop-frame" aria-label="Link to JitterBuffer::pop_frame">#</a></h4>
+<p>Pop a complete frame (up to and including a packet with <code>marker == true</code>) once all its sequence numbers are present in order.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::pop_frame(Self, Int64) -&gt; JitterFrame?</code></pre>
+</div>
+<div class="method-entry" id="rtp-jitterbuffer-push" data-search="rtp JitterBuffer::push">
+<h4><code>JitterBuffer::push</code><a class="anchor-link" href="#rtp-jitterbuffer-push" aria-label="Link to JitterBuffer::push">#</a></h4>
+<p>Insert an incoming RTP packet into the jitter buffer. Drops excess oldest entries when full to preserve the memory bound.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn JitterBuffer::push(Self, Packet) -&gt; Unit</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="rtp-jitterframe" data-search="rtp JitterFrame struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">JitterFrame</span><a class="anchor-link" href="#rtp-jitterframe" aria-label="Link to JitterFrame">#</a></h3>
+<p>Assembled RTP frame emitted by <code>JitterBuffer</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct JitterFrame {</code></pre>
+<ul class="members"><li><code>timestamp : UInt32</code><small><p>RTP timestamp shared by all packets in the frame.</p></small></li><li><code>packets : Array[Packet]</code><small><p>Ordered RTP packets belonging to this frame.</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-nackgenerator" data-search="rtp NackGenerator struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">NackGenerator</span><a class="anchor-link" href="#rtp-nackgenerator" aria-label="Link to NackGenerator">#</a></h3>
+<p>Receive-side NACK generator with RTT cooldown suppression.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct NackGenerator</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="rtp-nackgenerator-new" data-search="rtp NackGenerator::new">
+<h4><code>NackGenerator::new</code><a class="anchor-link" href="#rtp-nackgenerator-new" aria-label="Link to NackGenerator::new">#</a></h4>
+<p>Create a NACK generator with re-request cooldown <code>cooldown_us</code> (default 50 ms).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn NackGenerator::new(cooldown_us? : Int64) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="rtp-nackgenerator-on-seq" data-search="rtp NackGenerator::on_seq">
+<h4><code>NackGenerator::on_seq</code><a class="anchor-link" href="#rtp-nackgenerator-on-seq" aria-label="Link to NackGenerator::on_seq">#</a></h4>
+<p>Record an arriving RTP sequence number and return any missing sequence numbers ready to be requested via RTCP NACK.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn NackGenerator::on_seq(Self, Int32, Int64) -&gt; Array[Int32]</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="rtp-pacer" data-search="rtp Pacer struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">Pacer</span><a class="anchor-link" href="#rtp-pacer" aria-label="Link to Pacer">#</a></h3>
+<p>Leaky-bucket packet pacer with explicit nanosecond timestamps for deterministic Sans-I/O media smoothing.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct Pacer</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="rtp-pacer-enqueue" data-search="rtp Pacer::enqueue">
+<h4><code>Pacer::enqueue</code><a class="anchor-link" href="#rtp-pacer-enqueue" aria-label="Link to Pacer::enqueue">#</a></h4>
+<p>Enqueue a packet for paced transmission.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Pacer::enqueue(Self, Bytes) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="rtp-pacer-new" data-search="rtp Pacer::new">
+<h4><code>Pacer::new</code><a class="anchor-link" href="#rtp-pacer-new" aria-label="Link to Pacer::new">#</a></h4>
+<p>Create a packet pacer targeting <code>bitrate_bps</code> with a burst allowance in ms.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Pacer::new(UInt64, burst_ms? : Int32) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="rtp-pacer-pending" data-search="rtp Pacer::pending">
+<h4><code>Pacer::pending</code><a class="anchor-link" href="#rtp-pacer-pending" aria-label="Link to Pacer::pending">#</a></h4>
+<p>Number of packets currently waiting in the pacer queue.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Pacer::pending(Self) -&gt; Int32</code></pre>
+</div>
+<div class="method-entry" id="rtp-pacer-poll" data-search="rtp Pacer::poll">
+<h4><code>Pacer::poll</code><a class="anchor-link" href="#rtp-pacer-poll" aria-label="Link to Pacer::poll">#</a></h4>
+<p>Refill token budget up to <code>now_ns</code> and drain all packets permitted by the current pacing budget.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Pacer::poll(Self, Int64) -&gt; Array[Bytes]</code></pre>
+</div>
+<div class="method-entry" id="rtp-pacer-set-bitrate" data-search="rtp Pacer::set_bitrate">
+<h4><code>Pacer::set_bitrate</code><a class="anchor-link" href="#rtp-pacer-set-bitrate" aria-label="Link to Pacer::set_bitrate">#</a></h4>
+<p>Update the pacing bitrate (e.g. from <code>GccController::target_bps</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Pacer::set_bitrate(Self, UInt64) -&gt; Unit</code></pre>
+</div>
+</div>
 </article>
 <article class="api-entry api-type" id="rtp-packet" data-search="rtp Packet struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Packet</span><a class="anchor-link" href="#rtp-packet" aria-label="Link to Packet">#</a></h3>
@@ -742,17 +1009,28 @@
 <p>Encode the packet in network byte order: fixed header, CSRC list, payload.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Packet::encode(Self) -&gt; Bytes</code></pre>
 </div>
+<div class="method-entry" id="rtp-packet-encode-with-ext" data-search="rtp Packet::encode_with_ext">
+<h4><code>Packet::encode_with_ext</code><a class="anchor-link" href="#rtp-packet-encode-with-ext" aria-label="Link to Packet::encode_with_ext">#</a></h4>
+<p>Encode an RTP packet with an RFC 8285 header extension block attached.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Packet::encode_with_ext(Self, Array[ExtEntry], profile? : ExtProfile) -&gt; Bytes</code></pre>
 </div>
+</div>
+</article>
+<article class="api-entry api-type" id="rtp-reportblock" data-search="rtp ReportBlock struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">ReportBlock</span><a class="anchor-link" href="#rtp-reportblock" aria-label="Link to ReportBlock">#</a></h3>
+<p>RFC 3550 §6.4.1 Reception Report Block carried inside SR/RR packets.</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct ReportBlock {</code></pre>
+<ul class="members"><li><code>ssrc : UInt32</code><small><p>SSRC of the source being reported.</p></small></li><li><code>fraction_lost : Byte</code><small><p>Fraction of packets lost since the previous report (0..255).</p></small></li><li><code>total_lost : Int32</code><small><p>Cumulative number of packets lost (24-bit signed).</p></small></li><li><code>last_seq : UInt32</code><small><p>Extended highest sequence number received.</p></small></li><li><code>jitter : UInt32</code><small><p>Interarrival jitter estimate.</p></small></li><li><code>lsr : UInt32</code><small><p>Middle 32 bits of NTP timestamp of last SR.</p></small></li><li><code>dlsr : UInt32</code><small><p>Delay since last SR in units of 1/65536 seconds.</p></small></li></ul>
 </article>
 <article class="api-entry api-type" id="rtp-rtcppacket" data-search="rtp RtcpPacket enum">
 <h3><span class="badge badge-enum">enum</span><span class="entry-name">RtcpPacket</span><a class="anchor-link" href="#rtp-rtcppacket" aria-label="Link to RtcpPacket">#</a></h3>
-<p>An RTCP packet: reports and feedback messages from RFC 3550 and RFC 4585.</p>
+<p>An RTCP packet: reports and feedback messages from RFC 3550, 3611, 4585, 5104.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) enum RtcpPacket {</code></pre>
-<ul class="members"><li><code>SenderReport(ssrc~ : UInt32, ntp_hi~ : UInt32, ntp_lo~ : UInt32, rtp_ts~ : UInt32, packets~ : UInt32, octets~ : UInt32)</code><small><p>Sender Report (PT 200) with NTP timestamp, RTP timestamp and counters.</p></small></li><li><code>ReceiverReport(ssrc~ : UInt32)</code><small><p>Receiver Report (PT 201) carrying the reporter SSRC.</p></small></li><li><code>Bye(ssrcs~ : Array[UInt32])</code><small><p>BYE (PT 203) listing the SSRCs leaving the session.</p></small></li><li><code>Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)</code><small><p>Payload-Specific Feedback Picture Loss Indication (PT 206, FMT 1).</p></small></li><li><code>Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)</code><small><p>Transport-Layer Feedback Generic NACK (PT 205, FMT 1).</p></small></li><li><code>Remb(sender_ssrc~ : UInt32, media_ssrcs~ : Array[UInt32], bitrate_bps~ : UInt64)</code><small><p>Receiver Estimated Maximum Bitrate (PT 206, FMT 15, draft-alvestrand-rmcat-remb).</p></small></li></ul>
+<ul class="members"><li><code>SenderReport(ssrc~ : UInt32, ntp_hi~ : UInt32, ntp_lo~ : UInt32, rtp_ts~ : UInt32, packets~ : UInt32, octets~ : UInt32)</code><small><p>Sender Report (PT 200) with NTP timestamp, RTP timestamp and counters.</p></small></li><li><code>ReceiverReport(ssrc~ : UInt32)</code><small><p>Receiver Report (PT 201) carrying the reporter SSRC.</p></small></li><li><code>ReceiverReportFull(ssrc~ : UInt32, reports~ : Array[ReportBlock])</code><small><p>Receiver Report (PT 201) carrying full reception report blocks.</p></small></li><li><code>Sdes(ssrc~ : UInt32, cname~ : String)</code><small><p>Source Description CNAME chunk (PT 202).</p></small></li><li><code>Bye(ssrcs~ : Array[UInt32])</code><small><p>BYE (PT 203) listing the SSRCs leaving the session.</p></small></li><li><code>Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)</code><small><p>Payload-Specific Feedback Picture Loss Indication (PT 206, FMT 1).</p></small></li><li><code>Fir(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, seq_nr~ : Byte)</code><small><p>Full Intra Request (PT 206, FMT 4, RFC 5104).</p></small></li><li><code>Xr(ssrc~ : UInt32, body~ : Bytes)</code><small><p>Extended Report (PT 207, RFC 3611) raw block payload.</p></small></li><li><code>Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)</code><small><p>Transport-Layer Feedback Generic NACK (PT 205, FMT 1).</p></small></li><li><code>Remb(sender_ssrc~ : UInt32, media_ssrcs~ : Array[UInt32], bitrate_bps~ : UInt64)</code><small><p>Receiver Estimated Maximum Bitrate (PT 206, FMT 15).</p></small></li></ul>
 <div class="method-list">
 <div class="method-entry" id="rtp-rtcppacket-decode" data-search="rtp RtcpPacket::decode">
 <h4><code>RtcpPacket::decode</code><a class="anchor-link" href="#rtp-rtcppacket-decode" aria-label="Link to RtcpPacket::decode">#</a></h4>
-<p>Decode an RTCP packet by payload type (200, 201, 203, 205, 206).</p>
+<p>Decode an RTCP packet by payload type (200..203, 205..207).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn RtcpPacket::decode(BytesView) -&gt; Self raise RtpError</code></pre>
 </div>
 <div class="method-entry" id="rtp-rtcppacket-encode" data-search="rtp RtcpPacket::encode">
@@ -767,7 +1045,29 @@
 <p>Error raised while parsing an RTP or RTCP packet.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) suberror RtpError {</code></pre>
 <ul class="members"><li><code>Truncated</code><small><p>The buffer ends before a required header or field completes.</p></small></li><li><code>BadVersion(Int32)</code><small><p>The two-bit version field is not <code>2</code>.</p></small></li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>@moonward.ErrorClassified</code>, <code>Show</code>.</p>
+</article>
+<article class="api-entry api-type" id="rtp-rtxcache" data-search="rtp RtxCache struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">RtxCache</span><a class="anchor-link" href="#rtp-rtxcache" aria-label="Link to RtxCache">#</a></h3>
+<p>Send-side ring buffer cache supporting RFC 4588 RTX retransmission wrapping.</p>
+<pre class="sig" data-lang="mbti"><code>pub struct RtxCache</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="rtp-rtxcache-build-rtx" data-search="rtp RtxCache::build_rtx">
+<h4><code>RtxCache::build_rtx</code><a class="anchor-link" href="#rtp-rtxcache-build-rtx" aria-label="Link to RtxCache::build_rtx">#</a></h4>
+<p>Wrap a cached packet into an RFC 4588 RTX packet carrying the original 16-bit sequence number prepended to the payload.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxCache::build_rtx(Self, Int32, Int32, UInt32) -&gt; Packet?</code></pre>
+</div>
+<div class="method-entry" id="rtp-rtxcache-new" data-search="rtp RtxCache::new">
+<h4><code>RtxCache::new</code><a class="anchor-link" href="#rtp-rtxcache-new" aria-label="Link to RtxCache::new">#</a></h4>
+<p>Create an RTX packet cache holding at most <code>cap</code> recent RTP packets.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxCache::new(cap? : Int32) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="rtp-rtxcache-put" data-search="rtp RtxCache::put">
+<h4><code>RtxCache::put</code><a class="anchor-link" href="#rtp-rtxcache-put" aria-label="Link to RtxCache::put">#</a></h4>
+<p>Store an outgoing RTP packet in the cache by its 16-bit sequence number.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxCache::put(Self, Packet) -&gt; Unit</code></pre>
+</div>
+</div>
 </article>
 <article class="api-entry api-type" id="rtp-seqtracker" data-search="rtp SeqTracker struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">SeqTracker</span><a class="anchor-link" href="#rtp-seqtracker" aria-label="Link to SeqTracker">#</a></h3>
@@ -791,18 +1091,78 @@
 </div>
 </div>
 </article>
+<article class="api-entry api-type" id="rtp-twccfeedback" data-search="rtp TwccFeedback struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">TwccFeedback</span><a class="anchor-link" href="#rtp-twccfeedback" aria-label="Link to TwccFeedback">#</a></h3>
+<p>Decoded transport-wide congestion control feedback message (<code>draft-holmer-rmcat-transport-wide-cc-extensions</code>, PT=205, FMT=15).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) struct TwccFeedback {</code></pre>
+<ul class="members"><li><code>sender_ssrc : UInt32</code><small><p>SSRC of the feedback sender.</p></small></li><li><code>media_ssrc : UInt32</code><small><p>SSRC of the media stream.</p></small></li><li><code>base_seq : Int32</code><small><p>First transport-wide sequence number reported.</p></small></li><li><code>reference_time : Int32</code><small><p>Reference time in 64 ms units (24-bit).</p></small></li><li><code>fb_pkt_count : Byte</code><small><p>Feedback packet counter (8-bit).</p></small></li><li><code>statuses : Array[TwccStatus]</code><small><p>Per-packet receive statuses starting at <code>base_seq</code>.</p></small></li></ul>
+<div class="method-list">
+<div class="method-entry" id="rtp-twccfeedback-decode" data-search="rtp TwccFeedback::decode">
+<h4><code>TwccFeedback::decode</code><a class="anchor-link" href="#rtp-twccfeedback-decode" aria-label="Link to TwccFeedback::decode">#</a></h4>
+<p>Decode a TWCC feedback RTCP packet (<code>PT=205, FMT=15</code>).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn TwccFeedback::decode(BytesView) -&gt; Self raise RtpError</code></pre>
+</div>
+<div class="method-entry" id="rtp-twccfeedback-encode" data-search="rtp TwccFeedback::encode">
+<h4><code>TwccFeedback::encode</code><a class="anchor-link" href="#rtp-twccfeedback-encode" aria-label="Link to TwccFeedback::encode">#</a></h4>
+<p>Encode a TWCC feedback RTCP packet using status vector chunks and delta bytes.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn TwccFeedback::encode(Self) -&gt; Bytes</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="rtp-twccstatus" data-search="rtp TwccStatus enum">
+<h3><span class="badge badge-enum">enum</span><span class="entry-name">TwccStatus</span><a class="anchor-link" href="#rtp-twccstatus" aria-label="Link to TwccStatus">#</a></h3>
+<p>Per-packet receive status in a TWCC feedback message (PT=205, FMT=15).</p>
+<pre class="sig" data-lang="mbti"><code>pub(all) enum TwccStatus {</code></pre>
+<ul class="members"><li><code>NotReceived</code><small><p>Packet not received (<code>0</code>).</p></small></li><li><code>SmallDelta(Int32)</code><small><p>Packet received with small delta (<code>1</code>, 1 byte, 250 us units).</p></small></li><li><code>LargeDelta(Int32)</code><small><p>Packet received with large or negative delta (<code>2</code>, 2 bytes, 250 us units).</p></small></li></ul>
+</article>
+<article class="api-entry api-type" id="rtp-congestioncontroller" data-search="rtp CongestionController trait">
+<h3><span class="badge badge-trait">trait</span><span class="entry-name">CongestionController</span><a class="anchor-link" href="#rtp-congestioncontroller" aria-label="Link to CongestionController">#</a></h3>
+<p>Open congestion-control interface so callers can plug custom algorithms (e.g. SCReAM, NADA, RL) in place of the built-in RMCAT GCC controller.</p>
+<pre class="sig" data-lang="mbti"><code>pub(open) trait CongestionController {</code></pre>
+<ul class="members"><li><code class="member-sig">fn on_feedback(Self, Int64, Int64, Int64, Int64, Int64) -&gt; Unit</code></li><li><code class="member-sig">fn target_bps(Self) -&gt; UInt64</code></li></ul>
+</article>
 <h3 class="group-title">Functions and values</h3>
+<article class="api-entry api-fn" id="rtp-decode-extensions" data-search="rtp decode_extensions fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">decode_extensions</span><a class="anchor-link" href="#rtp-decode-extensions" aria-label="Link to decode_extensions">#</a></h4>
+<p>Decode RFC 8285 header extensions from an RTP packet's extension block. Returns <code>(profile, entries)</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn decode_extensions(BytesView) -&gt; (ExtProfile, Array[ExtEntry]) raise RtpError</code></pre>
+</article>
+<article class="api-entry api-fn" id="rtp-decode-rid-ext" data-search="rtp decode_rid_ext fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">decode_rid_ext</span><a class="anchor-link" href="#rtp-decode-rid-ext" aria-label="Link to decode_rid_ext">#</a></h4>
+<p>Parse an RFC 8851 RID or Repaired-RID extension entry payload as UTF-8 ASCII.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn decode_rid_ext(BytesView) -&gt; String</code></pre>
+</article>
+<article class="api-entry api-fn" id="rtp-encode-extensions" data-search="rtp encode_extensions fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">encode_extensions</span><a class="anchor-link" href="#rtp-encode-extensions" aria-label="Link to encode_extensions">#</a></h4>
+<p>Encode RFC 8285 header extensions into a 32-bit-aligned extension block including the 4-byte profile + length preamble.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn encode_extensions(Array[ExtEntry], profile? : ExtProfile) -&gt; Bytes</code></pre>
+</article>
+<article class="api-entry api-fn" id="rtp-flexfec-encode" data-search="rtp flexfec_encode fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">flexfec_encode</span><a class="anchor-link" href="#rtp-flexfec-encode" aria-label="Link to flexfec_encode">#</a></h4>
+<p>Encode a single-packet XOR parity block (RFC 8627 FlexFEC-style recovery).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn flexfec_encode(Array[Bytes]) -&gt; Bytes</code></pre>
+</article>
+<article class="api-entry api-fn" id="rtp-flexfec-recover" data-search="rtp flexfec_recover fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">flexfec_recover</span><a class="anchor-link" href="#rtp-flexfec-recover" aria-label="Link to flexfec_recover">#</a></h4>
+<p>Recover one missing packet from the remaining packets and their FlexFEC parity.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn flexfec_recover(Array[Bytes], Bytes, Int32) -&gt; Bytes</code></pre>
+</article>
 <article class="api-entry api-fn" id="rtp-header-len" data-search="rtp header_len fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">header_len</span><a class="anchor-link" href="#rtp-header-len" aria-label="Link to header_len">#</a></h4>
 <p>Compute the byte length of the fixed + CSRC + optional extension RTP header.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn header_len(BytesView) -&gt; Int32 raise RtpError</code></pre>
 </article>
+<article class="api-entry api-fn" id="rtp-unwrap-rtx" data-search="rtp unwrap_rtx fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">unwrap_rtx</span><a class="anchor-link" href="#rtp-unwrap-rtx" aria-label="Link to unwrap_rtx">#</a></h4>
+<p>Unwrap an RFC 4588 RTX packet back to its original RTP packet given the original payload type and media SSRC.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn unwrap_rtx(Packet, Int32, UInt32) -&gt; Packet raise RtpError</code></pre>
+</article>
 </section>
 <section class="api-package" id="srtp-top" data-package="srtp">
-<header class="package-head"><span class="eyebrow">Package 07 / 12</span><h2 id="srtp-title">srtp</h2><p class="route"><code>moonbitstack/moonrtc/srtp</code></p><p class="package-intro">SRTP and SRTCP protection: RFC 3711 key derivation, AES-CM and AES-GCM profiles, authentication tags and replay-safe indices.</p><p class="package-meta">3 types · 6 methods · 2 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 07 / 12</span><h2 id="srtp-title">srtp</h2><p class="route"><code>moonbitstack/moonrtc/srtp</code></p><p class="package-intro">SRTP and SRTCP protection: RFC 3711 key derivation, AES-CM and AES-GCM profiles, authentication tags and replay-safe indices.</p><p class="package-meta">4 types · 10 methods · 3 functions and values</p></header>
 <article class="api-entry api-type" id="srtp-context" data-search="srtp Context struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Context</span><a class="anchor-link" href="#srtp-context" aria-label="Link to Context">#</a></h3>
-<p>One direction of an SRTP session: derived keys, RTP sequence tracker and SRTCP index counter.</p>
+<p>One direction of an SRTP session: derived keys, RTP sequence tracker, 128-bit sliding replay windows, and SRTCP index counter.</p>
 <pre class="sig" data-lang="mbti"><code>pub struct Context</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
 <div class="method-list">
 <div class="method-entry" id="srtp-context-from-dtls-keys" data-search="srtp Context::from_dtls_keys">
@@ -825,15 +1185,42 @@
 <p>Protect an RTP packet into SRTP.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Context::protect_rtp(Self, BytesView) -&gt; Bytes raise SrtpError</code></pre>
 </div>
+<div class="method-entry" id="srtp-context-set-header-ext-encryption" data-search="srtp Context::set_header_ext_encryption">
+<h4><code>Context::set_header_ext_encryption</code><a class="anchor-link" href="#srtp-context-set-header-ext-encryption" aria-label="Link to Context::set_header_ext_encryption">#</a></h4>
+<p>Enable or disable RFC 6904 RTP header extension encryption.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Context::set_header_ext_encryption(Self, Bool) -&gt; Unit</code></pre>
+</div>
 <div class="method-entry" id="srtp-context-unprotect-rtcp" data-search="srtp Context::unprotect_rtcp">
 <h4><code>Context::unprotect_rtcp</code><a class="anchor-link" href="#srtp-context-unprotect-rtcp" aria-label="Link to Context::unprotect_rtcp">#</a></h4>
-<p>Verify and unprotect an SRTCP packet back to plaintext RTCP.</p>
+<p>Verify and unprotect an SRTCP packet back to plaintext RTCP, enforcing the 128-bit sliding anti-replay window.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Context::unprotect_rtcp(Self, BytesView) -&gt; Bytes raise SrtpError</code></pre>
 </div>
 <div class="method-entry" id="srtp-context-unprotect-rtp" data-search="srtp Context::unprotect_rtp">
 <h4><code>Context::unprotect_rtp</code><a class="anchor-link" href="#srtp-context-unprotect-rtp" aria-label="Link to Context::unprotect_rtp">#</a></h4>
-<p>Verify and unprotect an SRTP packet back to plaintext RTP.</p>
+<p>Verify and unprotect an SRTP packet back to plaintext RTP, enforcing the 128-bit sliding anti-replay window.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Context::unprotect_rtp(Self, BytesView) -&gt; Bytes raise SrtpError</code></pre>
+</div>
+</div>
+</article>
+<article class="api-entry api-type" id="srtp-replaywindow" data-search="srtp ReplayWindow struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">ReplayWindow</span><a class="anchor-link" href="#srtp-replaywindow" aria-label="Link to ReplayWindow">#</a></h3>
+<p>128-bit sliding bitmap anti-replay window (RFC 3711 §3.3.2 / RFC 6479).</p>
+<pre class="sig" data-lang="mbti"><code>pub struct ReplayWindow</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="srtp-replaywindow-accept" data-search="srtp ReplayWindow::accept">
+<h4><code>ReplayWindow::accept</code><a class="anchor-link" href="#srtp-replaywindow-accept" aria-label="Link to ReplayWindow::accept">#</a></h4>
+<p>Record <code>index</code> as authenticated and received, advancing the sliding window when <code>index &gt; max_index</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn ReplayWindow::accept(Self, UInt64) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="srtp-replaywindow-check" data-search="srtp ReplayWindow::check">
+<h4><code>ReplayWindow::check</code><a class="anchor-link" href="#srtp-replaywindow-check" aria-label="Link to ReplayWindow::check">#</a></h4>
+<p>Return true when <code>index</code> is acceptable (not previously seen and within the 128-packet window behind <code>max_index</code>). Does not mutate the window.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn ReplayWindow::check(Self, UInt64) -&gt; Bool</code></pre>
+</div>
+<div class="method-entry" id="srtp-replaywindow-new" data-search="srtp ReplayWindow::new">
+<h4><code>ReplayWindow::new</code><a class="anchor-link" href="#srtp-replaywindow-new" aria-label="Link to ReplayWindow::new">#</a></h4>
+<p>Create an empty 128-packet sliding replay window.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn ReplayWindow::new() -&gt; Self</code></pre>
 </div>
 </div>
 </article>
@@ -847,9 +1234,14 @@
 <p>Error raised by SRTP key derivation and packet protection.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) suberror SrtpError {</code></pre>
 <ul class="members"><li><code>InvalidKey</code><small><p>The master key, salt or derived key has an unusable size or value.</p></small></li><li><code>InvalidPacket</code><small><p>The packet is shorter than its RTP header or authentication tag.</p></small></li><li><code>AuthFailed</code><small><p>The authentication tag or GCM tag did not verify.</p></small></li><li><code>Replay</code><small><p>The packet index was already seen (replay).</p></small></li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>@moonward.ErrorClassified</code>, <code>Show</code>.</p>
 </article>
 <h3 class="group-title">Functions and values</h3>
+<article class="api-entry api-fn" id="srtp-crypt-ext-header" data-search="srtp crypt_ext_header fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">crypt_ext_header</span><a class="anchor-link" href="#srtp-crypt-ext-header" aria-label="Link to crypt_ext_header">#</a></h4>
+<p>RFC 6904 §3.2 selective RTP header extension encryption / decryption using AES-CTR keyed by the derived <code>ext_key</code>. Leaves the 4-byte extension preamble untouched and XORs the extension element bytes in place.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn crypt_ext_header(BytesView, Bytes, UInt32, UInt64, BytesView) -&gt; Bytes raise SrtpError</code></pre>
+</article>
 <article class="api-entry api-fn" id="srtp-derive-key" data-search="srtp derive_key fn">
 <h4><span class="badge badge-fn">fn</span><span class="entry-name">derive_key</span><a class="anchor-link" href="#srtp-derive-key" aria-label="Link to derive_key">#</a></h4>
 <p>RFC 3711 §4.3.1 AES-CM key derivation PRF (with <code>kdr = 0</code>).</p>
@@ -862,10 +1254,10 @@
 </article>
 </section>
 <section class="api-package" id="sctp-top" data-package="sctp">
-<header class="package-head"><span class="eyebrow">Package 08 / 12</span><h2 id="sctp-title">sctp</h2><p class="route"><code>moonbitstack/moonrtc/sctp</code></p><p class="package-intro">User-space SCTP: the 4-way association handshake, DATA and SACK chunks, heartbeat replies and the CRC32c packet checksum.</p><p class="package-meta">6 types · 7 methods · 0 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 08 / 12</span><h2 id="sctp-title">sctp</h2><p class="route"><code>moonbitstack/moonrtc/sctp</code></p><p class="package-intro">User-space SCTP: the 4-way association handshake, DATA and SACK chunks, heartbeat replies and the CRC32c packet checksum.</p><p class="package-meta">7 types · 16 methods · 1 functions and values</p></header>
 <article class="api-entry api-type" id="sctp-association" data-search="sctp Association struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Association</span><a class="anchor-link" href="#sctp-association" aria-label="Link to Association">#</a></h3>
-<p>User-space SCTP association driving the 4-way handshake and data framing.</p>
+<p>User-space SCTP association driving the 4-way handshake, MTU fragmentation, stream reassembly, RE-CONFIG resets, and <code>T3-rtx</code> retransmission queue.</p>
 <pre class="sig" data-lang="mbti"><code>pub struct Association</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
 <div class="method-list">
 <div class="method-entry" id="sctp-association-drain-received" data-search="sctp Association::drain_received">
@@ -875,7 +1267,7 @@
 </div>
 <div class="method-entry" id="sctp-association-handle-packet" data-search="sctp Association::handle_packet">
 <h4><code>Association::handle_packet</code><a class="anchor-link" href="#sctp-association-handle-packet" aria-label="Link to Association::handle_packet">#</a></h4>
-<p>Process an incoming SCTP packet: answer INIT, INIT ACK, COOKIE ECHO, HEARTBEAT and SHUTDOWN, queue DATA chunks and SACK received data. Returns the packets to send back.</p>
+<p>Process an incoming SCTP packet: answer INIT, INIT ACK, COOKIE ECHO, HEARTBEAT and SHUTDOWN, reassemble fragmented DATA chunks, handle SACK/RE-CONFIG.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Association::handle_packet(Self, BytesView) -&gt; Array[Bytes] raise SctpError</code></pre>
 </div>
 <div class="method-entry" id="sctp-association-initiate" data-search="sctp Association::initiate">
@@ -888,10 +1280,25 @@
 <p>Create a closed association. WebRTC uses ports <code>5000</code>, a local verification tag and an initial TSN of <code>1</code>.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Association::new(local_port? : Int32, remote_port? : Int32, local_vtag? : UInt32, initial_tsn? : UInt32) -&gt; Self</code></pre>
 </div>
+<div class="method-entry" id="sctp-association-poll-rtx" data-search="sctp Association::poll_rtx">
+<h4><code>Association::poll_rtx</code><a class="anchor-link" href="#sctp-association-poll-rtx" aria-label="Link to Association::poll_rtx">#</a></h4>
+<p>Poll any unacknowledged packets whose <code>T3-rtx</code> timer has expired at <code>now_ms</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Association::poll_rtx(Self, Int64) -&gt; Array[Bytes]</code></pre>
+</div>
 <div class="method-entry" id="sctp-association-send" data-search="sctp Association::send">
 <h4><code>Association::send</code><a class="anchor-link" href="#sctp-association-send" aria-label="Link to Association::send">#</a></h4>
 <p>Wrap <code>payload</code> in a DATA chunk on <code>stream_id</code> with <code>ppid</code>, allocating the next TSN and, for ordered delivery, the next stream sequence number.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Association::send(Self, Int32, UInt32, Bytes, unordered? : Bool) -&gt; Bytes</code></pre>
+</div>
+<div class="method-entry" id="sctp-association-send-fragmented" data-search="sctp Association::send_fragmented">
+<h4><code>Association::send_fragmented</code><a class="anchor-link" href="#sctp-association-send-fragmented" aria-label="Link to Association::send_fragmented">#</a></h4>
+<p>Split a large payload into MTU-bounded SCTP DATA packets using <code>B</code> (0x02) and <code>E</code> (0x01) fragmentation flags per RFC 9260 §6.9.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Association::send_fragmented(Self, Int32, UInt32, Bytes, max_chunk? : Int32, unordered? : Bool) -&gt; Array[Bytes]</code></pre>
+</div>
+<div class="method-entry" id="sctp-association-send-reconfig" data-search="sctp Association::send_reconfig">
+<h4><code>Association::send_reconfig</code><a class="anchor-link" href="#sctp-association-send-reconfig" aria-label="Link to Association::send_reconfig">#</a></h4>
+<p>Build an RFC 6525 <code>RE-CONFIG</code> packet resetting <code>stream_ids</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Association::send_reconfig(Self, Array[Int32]) -&gt; Bytes</code></pre>
 </div>
 </div>
 </article>
@@ -903,9 +1310,9 @@
 </article>
 <article class="api-entry api-type" id="sctp-chunk" data-search="sctp Chunk enum">
 <h3><span class="badge badge-enum">enum</span><span class="entry-name">Chunk</span><a class="anchor-link" href="#sctp-chunk" aria-label="Link to Chunk">#</a></h3>
-<p>An SCTP chunk (RFC 9260 §3.2) as carried inside a packet.</p>
+<p>An SCTP chunk (RFC 9260 §3.2 / RFC 6525) as carried inside a packet.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) enum Chunk {</code></pre>
-<ul class="members"><li><code>Data(flags~ : Byte, tsn~ : UInt32, stream_id~ : Int32, seq~ : Int32, ppid~ : UInt32, payload~ : Bytes)</code><small><p>DATA chunk (type 0): user data on one stream with TSN and PPID.</p></small></li><li><code>Init(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32)</code><small><p>INIT chunk (type 1): association initiation parameters.</p></small></li><li><code>InitAck(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32, cookie~ : Bytes)</code><small><p>INIT ACK chunk (type 2): initiation parameters plus the state cookie.</p></small></li><li><code>Sack(cum_tsn_ack~ : UInt32, a_rwnd~ : UInt32)</code><small><p>SACK chunk (type 3): cumulative TSN acknowledgement and receive window.</p></small></li><li><code>Heartbeat(info~ : Bytes)</code><small><p>HEARTBEAT chunk (type 4) carrying opaque info.</p></small></li><li><code>HeartbeatAck(info~ : Bytes)</code><small><p>HEARTBEAT ACK chunk (type 5) echoing the heartbeat info.</p></small></li><li><code>Abort</code><small><p>ABORT chunk (type 6).</p></small></li><li><code>Shutdown(cum_tsn_ack~ : UInt32)</code><small><p>SHUTDOWN chunk (type 7) with the final cumulative TSN.</p></small></li><li><code>ShutdownAck</code><small><p>SHUTDOWN ACK chunk (type 8).</p></small></li><li><code>CookieEcho(cookie~ : Bytes)</code><small><p>COOKIE ECHO chunk (type 10) returning the state cookie.</p></small></li><li><code>CookieAck</code><small><p>COOKIE ACK chunk (type 11) completing the handshake.</p></small></li><li><code>ForwardTsn(new_cum_tsn~ : UInt32)</code><small><p>FORWARD TSN chunk (type 192) moving the cumulative TSN forward.</p></small></li></ul>
+<ul class="members"><li><code>Data(flags~ : Byte, tsn~ : UInt32, stream_id~ : Int32, seq~ : Int32, ppid~ : UInt32, payload~ : Bytes)</code><small><p>DATA chunk (type 0): user data on one stream with TSN and PPID.</p></small></li><li><code>Init(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32)</code><small><p>INIT chunk (type 1): association initiation parameters.</p></small></li><li><code>InitAck(init_tag~ : UInt32, a_rwnd~ : UInt32, out_streams~ : Int32, in_streams~ : Int32, init_tsn~ : UInt32, cookie~ : Bytes)</code><small><p>INIT ACK chunk (type 2): initiation parameters plus the state cookie.</p></small></li><li><code>Sack(cum_tsn_ack~ : UInt32, a_rwnd~ : UInt32)</code><small><p>SACK chunk (type 3): cumulative TSN acknowledgement and receive window.</p></small></li><li><code>Heartbeat(info~ : Bytes)</code><small><p>HEARTBEAT chunk (type 4) carrying opaque info.</p></small></li><li><code>HeartbeatAck(info~ : Bytes)</code><small><p>HEARTBEAT ACK chunk (type 5) echoing the heartbeat info.</p></small></li><li><code>Abort</code><small><p>ABORT chunk (type 6).</p></small></li><li><code>Shutdown(cum_tsn_ack~ : UInt32)</code><small><p>SHUTDOWN chunk (type 7) with the final cumulative TSN.</p></small></li><li><code>ShutdownAck</code><small><p>SHUTDOWN ACK chunk (type 8).</p></small></li><li><code>CookieEcho(cookie~ : Bytes)</code><small><p>COOKIE ECHO chunk (type 10) returning the state cookie.</p></small></li><li><code>CookieAck</code><small><p>COOKIE ACK chunk (type 11) completing the handshake.</p></small></li><li><code>Reconfig(stream_ids~ : Array[Int32])</code><small><p>RE-CONFIG chunk (type 130, RFC 6525) requesting stream resets.</p></small></li><li><code>ForwardTsn(new_cum_tsn~ : UInt32)</code><small><p>FORWARD TSN chunk (type 192) moving the cumulative TSN forward.</p></small></li></ul>
 </article>
 <article class="api-entry api-type" id="sctp-packet" data-search="sctp Packet struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Packet</span><a class="anchor-link" href="#sctp-packet" aria-label="Link to Packet">#</a></h3>
@@ -920,7 +1327,7 @@
 </div>
 <div class="method-entry" id="sctp-packet-encode" data-search="sctp Packet::encode">
 <h4><code>Packet::encode</code><a class="anchor-link" href="#sctp-packet-encode" aria-label="Link to Packet::encode">#</a></h4>
-<p>Encode an SCTP packet with CRC32c Castagnoli checksum (RFC 4960 §6.8).</p>
+<p>Encode an SCTP packet with CRC32c Castagnoli checksum (RFC 9260 §6.8).</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Packet::encode(Self) -&gt; Bytes</code></pre>
 </div>
 </div>
@@ -931,16 +1338,59 @@
 <pre class="sig" data-lang="mbti"><code>pub(all) struct ReceivedData {</code></pre>
 <ul class="members"><li><code>stream_id : Int32</code><small><p>SCTP stream identifier.</p></small></li><li><code>ppid : UInt32</code><small><p>Payload Protocol Identifier, for example <code>51</code> for UTF-8 text.</p></small></li><li><code>payload : Bytes</code><small><p>Delivered payload bytes.</p></small></li></ul>
 </article>
+<article class="api-entry api-type" id="sctp-rtxqueue" data-search="sctp RtxQueue struct">
+<h3><span class="badge badge-struct">struct</span><span class="entry-name">RtxQueue</span><a class="anchor-link" href="#sctp-rtxqueue" aria-label="Link to RtxQueue">#</a></h3>
+<p><code>T3-rtx</code> retransmission queue and congestion window controller (RFC 9260 §7).</p>
+<pre class="sig" data-lang="mbti"><code>pub struct RtxQueue</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
+<div class="method-list">
+<div class="method-entry" id="sctp-rtxqueue-ack-up-to" data-search="sctp RtxQueue::ack_up_to">
+<h4><code>RtxQueue::ack_up_to</code><a class="anchor-link" href="#sctp-rtxqueue-ack-up-to" aria-label="Link to RtxQueue::ack_up_to">#</a></h4>
+<p>Retire all in-flight packets cumulatively acknowledged up to <code>cum_tsn_ack</code> and advance <code>cwnd</code> (slow start / congestion avoidance).</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::ack_up_to(Self, UInt32) -&gt; Unit</code></pre>
+</div>
+<div class="method-entry" id="sctp-rtxqueue-new" data-search="sctp RtxQueue::new">
+<h4><code>RtxQueue::new</code><a class="anchor-link" href="#sctp-rtxqueue-new" aria-label="Link to RtxQueue::new">#</a></h4>
+<p>Create an empty <code>T3-rtx</code> queue with default <code>rto_ms = 1000</code> and <code>cwnd = 4380</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::new(rto_ms? : Int64, cwnd? : Int32, ssthresh? : Int32) -&gt; Self</code></pre>
+</div>
+<div class="method-entry" id="sctp-rtxqueue-pending" data-search="sctp RtxQueue::pending">
+<h4><code>RtxQueue::pending</code><a class="anchor-link" href="#sctp-rtxqueue-pending" aria-label="Link to RtxQueue::pending">#</a></h4>
+<p>Number of currently unacknowledged in-flight packets.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::pending(Self) -&gt; Int32</code></pre>
+</div>
+<div class="method-entry" id="sctp-rtxqueue-poll-expired" data-search="sctp RtxQueue::poll_expired">
+<h4><code>RtxQueue::poll_expired</code><a class="anchor-link" href="#sctp-rtxqueue-poll-expired" aria-label="Link to RtxQueue::poll_expired">#</a></h4>
+<p>Return encoded packets whose <code>T3-rtx</code> timer expired at <code>now_ms</code>, halving <code>cwnd</code> on timeout per RFC 9260 §7.2.3.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::poll_expired(Self, Int64) -&gt; Array[Bytes]</code></pre>
+</div>
+<div class="method-entry" id="sctp-rtxqueue-total-retries" data-search="sctp RtxQueue::total_retries">
+<h4><code>RtxQueue::total_retries</code><a class="anchor-link" href="#sctp-rtxqueue-total-retries" aria-label="Link to RtxQueue::total_retries">#</a></h4>
+<p>Total number of retransmissions recorded across currently in-flight packets.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::total_retries(Self) -&gt; Int32</code></pre>
+</div>
+<div class="method-entry" id="sctp-rtxqueue-track" data-search="sctp RtxQueue::track">
+<h4><code>RtxQueue::track</code><a class="anchor-link" href="#sctp-rtxqueue-track" aria-label="Link to RtxQueue::track">#</a></h4>
+<p>Record a newly sent packet keyed by its TSN.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn RtxQueue::track(Self, UInt32, Bytes, Int64) -&gt; Unit</code></pre>
+</div>
+</div>
+</article>
 <article class="api-entry api-type" id="sctp-sctperror" data-search="sctp SctpError error">
 <h3><span class="badge badge-error">error</span><span class="entry-name">SctpError</span><a class="anchor-link" href="#sctp-sctperror" aria-label="Link to SctpError">#</a></h3>
 <p>Error raised while decoding an SCTP packet.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) suberror SctpError {</code></pre>
 <ul class="members"><li><code>Truncated</code><small><p>The buffer ends before the header or a chunk completes.</p></small></li><li><code>BadChecksum</code><small><p>The CRC32c checksum does not match the packet contents.</p></small></li><li><code>InvalidChunk</code><small><p>A chunk has an unknown type, a bad length or a short body.</p></small></li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>@moonward.ErrorClassified</code>, <code>Show</code>.</p>
+</article>
+<h3 class="group-title">Functions and values</h3>
+<article class="api-entry api-fn" id="sctp-tsn-after" data-search="sctp tsn_after fn">
+<h4><span class="badge badge-fn">fn</span><span class="entry-name">tsn_after</span><a class="anchor-link" href="#sctp-tsn-after" aria-label="Link to tsn_after">#</a></h4>
+<p>RFC 1982 serial-number comparison for 32-bit TSNs: returns true when <code>a &gt; b</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn tsn_after(UInt32, UInt32) -&gt; Bool</code></pre>
 </article>
 </section>
 <section class="api-package" id="dc-top" data-package="dc">
-<header class="package-head"><span class="eyebrow">Package 09 / 12</span><h2 id="dc-title">dc</h2><p class="route"><code>moonbitstack/moonrtc/dc</code></p><p class="package-intro">WebRTC DataChannels over SCTP: DCEP OPEN and ACK messages, channel state and text or binary messages.</p><p class="package-meta">5 types · 7 methods · 5 functions and values</p></header>
+<header class="package-head"><span class="eyebrow">Package 09 / 12</span><h2 id="dc-title">dc</h2><p class="route"><code>moonbitstack/moonrtc/dc</code></p><p class="package-intro">WebRTC DataChannels over SCTP: DCEP OPEN and ACK messages, channel state and text or binary messages.</p><p class="package-meta">5 types · 10 methods · 5 functions and values</p></header>
 <article class="api-entry api-type" id="dc-channelevent" data-search="dc ChannelEvent struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">ChannelEvent</span><a class="anchor-link" href="#dc-channelevent" aria-label="Link to ChannelEvent">#</a></h3>
 <p>An inbound DataChannel message or state change.</p>
@@ -957,22 +1407,37 @@
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">DataChannel</span><a class="anchor-link" href="#dc-datachannel" aria-label="Link to DataChannel">#</a></h3>
 <p>An open DataChannel as tracked by the <code>Manager</code>.</p>
 <pre class="sig" data-lang="mbti"><code>pub(all) struct DataChannel {</code></pre>
-<ul class="members"><li><code>id : Int32</code><small><p>SCTP stream identifier carrying the channel.</p></small></li><li><code>label : String</code><small><p>Channel label announced in DCEP.</p></small></li><li><code>protocol : String</code><small><p>Subprotocol announced in DCEP.</p></small></li><li><code>channel_type : ChannelType</code><small><p>Reliability and ordering mode.</p></small></li><li><code>mut open : Bool</code><small><p>True once the peer acknowledged the channel and traffic may flow.</p></small></li></ul>
+<ul class="members"><li><code>id : Int32</code><small><p>SCTP stream identifier carrying the channel.</p></small></li><li><code>label : String</code><small><p>Channel label announced in DCEP.</p></small></li><li><code>protocol : String</code><small><p>Subprotocol announced in DCEP.</p></small></li><li><code>channel_type : ChannelType</code><small><p>Reliability and ordering mode.</p></small></li><li><code>negotiated : Bool</code><small><p>True when the channel was pre-negotiated out-of-band (<code>negotiated=true</code>).</p></small></li><li><code>mut open : Bool</code><small><p>True once the peer acknowledged the channel and traffic may flow.</p></small></li><li><code>mut buffered_amount : Int32</code><small><p>Bytes queued above the transport not yet drained.</p></small></li><li><code>mut buffered_amount_low_threshold : Int32</code><small><p>Threshold below which <code>is_low_watermark</code> returns true.</p></small></li></ul>
 </article>
 <article class="api-entry api-type" id="dc-manager" data-search="dc Manager struct">
 <h3><span class="badge badge-struct">struct</span><span class="entry-name">Manager</span><a class="anchor-link" href="#dc-manager" aria-label="Link to Manager">#</a></h3>
 <p>State machine for DataChannels carried by one SCTP association.</p>
 <pre class="sig" data-lang="mbti"><code>pub struct Manager</code></pre><p class="opaque-note">Fields are private. Construct values through the methods below.</p>
 <div class="method-list">
+<div class="method-entry" id="dc-manager-close-channel" data-search="dc Manager::close_channel">
+<h4><code>Manager::close_channel</code><a class="anchor-link" href="#dc-manager-close-channel" aria-label="Link to Manager::close_channel">#</a></h4>
+<p>Close a DataChannel and emit an RFC 6525 SCTP <code>RE-CONFIG</code> stream reset packet.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Manager::close_channel(Self, Int32) -&gt; Bytes</code></pre>
+</div>
 <div class="method-entry" id="dc-manager-new" data-search="dc Manager::new">
 <h4><code>Manager::new</code><a class="anchor-link" href="#dc-manager-new" aria-label="Link to Manager::new">#</a></h4>
 <p>Wrap an SCTP association. <code>is_dtls_client</code> selects the even stream ids a DTLS client owns; the server side takes odd ids.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Manager::new(@sctp.Association, Bool) -&gt; Self</code></pre>
 </div>
+<div class="method-entry" id="dc-manager-on-drained" data-search="dc Manager::on_drained">
+<h4><code>Manager::on_drained</code><a class="anchor-link" href="#dc-manager-on-drained" aria-label="Link to Manager::on_drained">#</a></h4>
+<p>Acknowledge drained outbound bytes for backpressure tracking and return true when <code>buffered_amount &lt;= buffered_amount_low_threshold</code>.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Manager::on_drained(Self, Int32, Int32) -&gt; Bool</code></pre>
+</div>
 <div class="method-entry" id="dc-manager-open-channel" data-search="dc Manager::open_channel">
 <h4><code>Manager::open_channel</code><a class="anchor-link" href="#dc-manager-open-channel" aria-label="Link to Manager::open_channel">#</a></h4>
-<p>Open a new DataChannel and return <code>(channel, sctp_packet)</code>.</p>
+<p>Open a new in-band DCEP DataChannel and return <code>(channel, sctp_packet)</code>.</p>
 <pre class="sig" data-lang="mbti"><code>pub fn Manager::open_channel(Self, String, protocol? : String, channel_type? : ChannelType) -&gt; (DataChannel, Bytes)</code></pre>
+</div>
+<div class="method-entry" id="dc-manager-open-negotiated" data-search="dc Manager::open_negotiated">
+<h4><code>Manager::open_negotiated</code><a class="anchor-link" href="#dc-manager-open-negotiated" aria-label="Link to Manager::open_negotiated">#</a></h4>
+<p>Register an out-of-band pre-negotiated DataChannel (<code>negotiated=true</code>) on a fixed <code>stream_id</code> without sending DCEP OPEN.</p>
+<pre class="sig" data-lang="mbti"><code>pub fn Manager::open_negotiated(Self, Int32, String, protocol? : String, channel_type? : ChannelType) -&gt; DataChannel</code></pre>
 </div>
 <div class="method-entry" id="dc-manager-poll-events" data-search="dc Manager::poll_events">
 <h4><code>Manager::poll_events</code><a class="anchor-link" href="#dc-manager-poll-events" aria-label="Link to Manager::poll_events">#</a></h4>
@@ -1198,7 +1663,7 @@
         </ul>
       </div>
       <button class="fab fab-version" type="button" data-fab-toggle="fab-version" aria-expanded="false" aria-controls="fab-version" aria-label="Module version" data-i18n-aria="fab.version">
-        <span><span class="fab-version-long" data-i18n="fab.version">Module version</span><span class="fab-version-long">: </span><strong><!-- version -->0.3.1<!-- /version --></strong></span>
+        <span><span class="fab-version-long" data-i18n="fab.version">Module version</span><span class="fab-version-long">: </span><strong><!-- version -->0.4.0<!-- /version --></strong></span>
         <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
       </button>
     </div>

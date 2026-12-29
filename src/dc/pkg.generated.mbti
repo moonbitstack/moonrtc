@@ -43,7 +43,10 @@ pub(all) struct DataChannel {
   label : String
   protocol : String
   channel_type : ChannelType
+  negotiated : Bool
   mut open : Bool
+  mut buffered_amount : Int32
+  mut buffered_amount_low_threshold : Int32
 }
 
 pub struct Manager {
@@ -51,8 +54,11 @@ pub struct Manager {
   channels : Map[Int32, DataChannel]
   mut next_stream_id : Int32
 }
+pub fn Manager::close_channel(Self, Int32) -> Bytes
 pub fn Manager::new(@sctp.Association, Bool) -> Self
+pub fn Manager::on_drained(Self, Int32, Int32) -> Bool
 pub fn Manager::open_channel(Self, String, protocol? : String, channel_type? : ChannelType) -> (DataChannel, Bytes)
+pub fn Manager::open_negotiated(Self, Int32, String, protocol? : String, channel_type? : ChannelType) -> DataChannel
 pub fn Manager::poll_events(Self) -> (Array[Bytes], Array[ChannelEvent])
 pub fn Manager::send_binary(Self, Int32, Bytes) -> Bytes
 pub fn Manager::send_text(Self, Int32, String) -> Bytes

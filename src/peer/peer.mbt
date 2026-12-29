@@ -43,10 +43,12 @@ pub(all) enum IncomingEvent {
 }
 
 ///|
-/// High-level WebRTC Peer orchestrating SDP, ICE, SRTP, SCTP, and DataChannels.
+/// High-level WebRTC Peer orchestrating SDP, ICE, DTLS, SRTP, SCTP, and DataChannels.
 pub struct Peer {
   role : PeerRole
   ice : @ice.Agent
+  dtls : DtlsDriver
+  config : RtcConfig
   local_fingerprint : @sdp.Fingerprint
   sctp : @sctp.Association
   dc : @dc.Manager
@@ -57,18 +59,24 @@ pub struct Peer {
 
 ///|
 /// Create a peer and register its host ICE candidate for `local_addr`.
-/// The offerer starts as the ICE controlling agent, the answerer as controlled.
+/// The offerer starts as the ICE controlling agent, the answerer as controlled
+/// (or ICE-Lite when `config.ice_lite` is true).
 pub fn Peer::new(
   role : PeerRole,
   ice_creds : @sdp.IceCreds,
   local_addr : @moonip.AddrPort,
   fingerprint : @sdp.Fingerprint,
+  config~ : RtcConfig = RtcConfig::default(),
 ) -> Peer {
-  let ice_role = match role {
-    Offerer => @ice.Controlling
-    Answerer => @ice.Controlled
+  let ice_role = if config.ice_lite {
+    @ice.Lite
+  } else {
+    match role {
+      Offerer => @ice.Controlling
+      Answerer => @ice.Controlled
+    }
   }
-  let ice = @ice.Agent::new(ice_role, ice_creds)
+  let ice = @ice.Agent::new(ice_role, ice_creds, ta_ns=config.ice_ta_ns)
   ice.add_local_candidate({
     foundation: "1",
     component: 1,
@@ -81,6 +89,8 @@ pub fn Peer::new(
   {
     role,
     ice,
+    dtls: DtlsDriver::new(),
+    config,
     local_fingerprint: fingerprint,
     sctp,
     dc,
@@ -138,9 +148,7 @@ pub fn Peer::set_remote_sdp(self : Peer, desc : @sdp.SessionDesc) -> Unit {
 }
 
 ///|
-/// Install SRTP/SRTCP keys for both directions. Packets passed to `send_rtp`
-/// are protected with the TX context; inbound SRTP and SRTCP are unprotected
-/// with the RX context.
+/// Install SRTP/SRTCP keys for both directions and mark DTLS established.
 pub fn Peer::set_srtp_keys(
   self : Peer,
   profile : @moontls_srtp.Profile,
@@ -151,17 +159,43 @@ pub fn Peer::set_srtp_keys(
 ) -> Unit raise @srtp.SrtpError {
   self.srtp_tx = Some(@srtp.Context::new(profile, tx_key, tx_salt))
   self.srtp_rx = Some(@srtp.Context::new(profile, rx_key, rx_salt))
+  self.dtls.complete()
 }
 
 ///|
-/// Build a STUN Binding Request for the first candidate pair. `nominate`
-/// adds `USE-CANDIDATE` so the controlling peer selects the pair on success.
+/// Build a STUN Binding Request for the first candidate pair.
 pub fn Peer::build_ice_check(
   self : Peer,
   tx_id : Bytes,
   nominate~ : Bool = true,
 ) -> Bytes? {
   self.ice.build_check(0, tx_id, nominate~)
+}
+
+///|
+/// Return the earliest scheduled timeout (ns) across ICE pacing and DTLS timers.
+pub fn Peer::poll_timeout(self : Peer) -> Int64? {
+  match (self.ice.next_check_ns(), self.dtls.poll_timeout()) {
+    (Some(a), Some(b)) => Some(if a < b { a } else { b })
+    (Some(a), None) => Some(a)
+    (None, Some(b)) => Some(b)
+    (None, None) => None
+  }
+}
+
+///|
+/// Advance ICE pacing, DTLS flight retransmission, and SCTP `T3-rtx` timers to
+/// `now_ns`, returning all outbound datagrams due.
+pub fn Peer::handle_timeout(self : Peer, now_ns : Int64) -> Array[Bytes] {
+  let out : Array[Bytes] = []
+  match self.dtls.handle_timeout(now_ns) {
+    Some(flight) => out.push(flight)
+    None => ()
+  }
+  for pkt in self.sctp.poll_rtx(now_ns / 1_000_000L) {
+    out.push(pkt)
+  }
+  out
 }
 
 ///|
@@ -181,14 +215,13 @@ pub fn Peer::open_channel(
 }
 
 ///|
-/// Send a UTF-8 text message on an open DataChannel and return the SCTP
-/// packet to transmit.
+/// Send a UTF-8 text message on an open DataChannel.
 pub fn Peer::send_text(self : Peer, channel_id : Int32, text : String) -> Bytes {
   self.dc.send_text(channel_id, text)
 }
 
 ///|
-/// Send a binary payload on an open DataChannel and return the SCTP packet to transmit.
+/// Send a binary payload on an open DataChannel.
 pub fn Peer::send_binary(
   self : Peer,
   channel_id : Int32,
@@ -198,8 +231,7 @@ pub fn Peer::send_binary(
 }
 
 ///|
-/// Encode an RTP packet and protect it with SRTP when keys are installed;
-/// otherwise return the plain RTP bytes.
+/// Encode an RTP packet and protect it with SRTP when keys are installed.
 pub fn Peer::send_rtp(
   self : Peer,
   pkt : @rtp.Packet,
@@ -212,8 +244,7 @@ pub fn Peer::send_rtp(
 }
 
 ///|
-/// Encode an RTCP feedback/report packet and protect it with SRTCP when keys
-/// are installed; otherwise return the plain RTCP bytes.
+/// Encode an RTCP packet and protect it with SRTCP when keys are installed.
 pub fn Peer::send_rtcp(
   self : Peer,
   pkt : @rtp.RtcpPacket,
@@ -290,8 +321,7 @@ pub fn Peer::receive(
 }
 
 ///|
-/// Handle an incoming decrypted SCTP packet (after DTLS decryption) and return
-/// `(outbound_sctp_packets, datachannel_events)`.
+/// Handle an incoming decrypted SCTP packet and return `(outbound, dc_events)`.
 pub fn Peer::receive_sctp(
   self : Peer,
   packet : BytesView,
@@ -302,4 +332,11 @@ pub fn Peer::receive_sctp(
     out.push(p)
   }
   (out, evs)
+}
+
+///|
+/// Close the peer cleanly.
+pub fn Peer::close(self : Peer) -> Unit {
+  self.state = Closed
+  self.dtls.state = Closed
 }

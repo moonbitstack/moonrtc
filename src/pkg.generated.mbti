@@ -2,14 +2,7 @@
 package "moonbitstack/moonrtc"
 
 import {
-  "moonbitlang/core/debug",
-  "moonbitstack/moonip",
-  "moonbitstack/moonrtc/dc",
-  "moonbitstack/moonrtc/ice",
-  "moonbitstack/moonrtc/rtp",
-  "moonbitstack/moonrtc/sctp",
-  "moonbitstack/moonrtc/sdp",
-  "moonbitstack/moonrtc/turn",
+  "moonbitstack/moonrtc/peer",
 }
 
 // Values
@@ -17,55 +10,20 @@ import {
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
-pub(all) enum IncomingEvent {
-  StunPacket
-  RtpPacket(@rtp.Packet)
-  RtcpPacket(@rtp.RtcpPacket)
-  DataChannelEvent(@dc.ChannelEvent)
-  DtlsPacket(Bytes)
-  TurnChannelPacket(@turn.ChannelData)
-  UnknownPacket
-}
-
-pub struct Peer {
-  role : PeerRole
-  ice : @ice.Agent
-  local_fingerprint : @sdp.Fingerprint
-  sctp : @sctp.Association
-  dc : @dc.Manager
-  mut srtp_tx : @moonbitstack/moonrtc/srtp.Context?
-  mut srtp_rx : @moonbitstack/moonrtc/srtp.Context?
-  mut state : PeerState
-}
-pub fn Peer::build_ice_check(Self, Bytes, nominate? : Bool) -> Bytes?
-pub fn Peer::create_sdp(Self) -> @sdp.SessionDesc
-pub fn Peer::initiate_sctp(Self) -> Bytes
-pub fn Peer::new(PeerRole, @sdp.IceCreds, @moonip.AddrPort, @sdp.Fingerprint) -> Self
-pub fn Peer::open_channel(Self, String) -> (@dc.DataChannel, Bytes)
-pub fn Peer::receive(Self, BytesView, @moonip.AddrPort) -> (Array[Bytes], Array[IncomingEvent])
-pub fn Peer::receive_sctp(Self, BytesView) -> (Array[Bytes], Array[@dc.ChannelEvent]) raise @sctp.SctpError
-pub fn Peer::send_binary(Self, Int32, Bytes) -> Bytes
-pub fn Peer::send_rtcp(Self, @rtp.RtcpPacket) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
-pub fn Peer::send_rtp(Self, @rtp.Packet) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
-pub fn Peer::send_text(Self, Int32, String) -> Bytes
-pub fn Peer::set_remote_sdp(Self, @sdp.SessionDesc) -> Unit
-pub fn Peer::set_srtp_keys(Self, @moonbitstack/moontls/srtp.Profile, BytesView, BytesView, BytesView, BytesView) -> Unit raise @moonbitstack/moonrtc/srtp.SrtpError
-
-#derive(Eq, @debug.Debug)
-pub(all) enum PeerRole {
-  Offerer
-  Answerer
-}
-
-#derive(Eq, @debug.Debug)
-pub(all) enum PeerState {
-  New
-  Connecting
-  Connected
-  Closed
-}
 
 // Type aliases
+pub using @peer {type DtlsDriver}
+
+pub using @peer {type DtlsState}
+
+pub using @peer {type IncomingEvent}
+
+pub using @peer {type Peer}
+
+pub using @peer {type PeerRole}
+
+pub using @peer {type PeerState}
+
+pub using @peer {type RtcConfig}
 
 // Traits

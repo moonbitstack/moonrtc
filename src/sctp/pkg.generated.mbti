@@ -3,9 +3,11 @@ package "moonbitstack/moonrtc/sctp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn tsn_after(UInt32, UInt32) -> Bool
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -15,6 +17,7 @@ pub(all) suberror SctpError {
   InvalidChunk
 }
 pub impl Show for SctpError
+pub impl @moonward.ErrorClassified for SctpError
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -33,14 +36,20 @@ pub struct Association {
   mut next_tsn : UInt32
   mut peer_cum_tsn : UInt32
   stream_seqs : Map[Int32, Int32]
+  reassembly : Map[Int32, Array[Byte]]
+  reassembly_ppid : Map[Int32, UInt32]
   mut state : AssocState
   received : Array[ReceivedData]
+  rtx : RtxQueue
 }
 pub fn Association::drain_received(Self) -> Array[ReceivedData]
 pub fn Association::handle_packet(Self, BytesView) -> Array[Bytes] raise SctpError
 pub fn Association::initiate(Self) -> Bytes
 pub fn Association::new(local_port? : Int32, remote_port? : Int32, local_vtag? : UInt32, initial_tsn? : UInt32) -> Self
+pub fn Association::poll_rtx(Self, Int64) -> Array[Bytes]
 pub fn Association::send(Self, Int32, UInt32, Bytes, unordered? : Bool) -> Bytes
+pub fn Association::send_fragmented(Self, Int32, UInt32, Bytes, max_chunk? : Int32, unordered? : Bool) -> Array[Bytes]
+pub fn Association::send_reconfig(Self, Array[Int32]) -> Bytes
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Chunk {
@@ -55,8 +64,11 @@ pub(all) enum Chunk {
   ShutdownAck
   CookieEcho(cookie~ : Bytes)
   CookieAck
+  Reconfig(stream_ids~ : Array[Int32])
   ForwardTsn(new_cum_tsn~ : UInt32)
 }
+
+type InFlight
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Packet {
@@ -74,6 +86,19 @@ pub(all) struct ReceivedData {
   ppid : UInt32
   payload : Bytes
 }
+
+pub struct RtxQueue {
+  inflight : Array[InFlight]
+  rto_ms : Int64
+  mut cwnd : Int32
+  mut ssthresh : Int32
+}
+pub fn RtxQueue::ack_up_to(Self, UInt32) -> Unit
+pub fn RtxQueue::new(rto_ms? : Int64, cwnd? : Int32, ssthresh? : Int32) -> Self
+pub fn RtxQueue::pending(Self) -> Int32
+pub fn RtxQueue::poll_expired(Self, Int64) -> Array[Bytes]
+pub fn RtxQueue::total_retries(Self) -> Int32
+pub fn RtxQueue::track(Self, UInt32, Bytes, Int64) -> Unit
 
 // Type aliases
 

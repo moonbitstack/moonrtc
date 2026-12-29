@@ -3,10 +3,23 @@ package "moonbitstack/moonrtc/rtp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn decode_extensions(BytesView) -> (ExtProfile, Array[ExtEntry]) raise RtpError
+
+pub fn decode_rid_ext(BytesView) -> String
+
+pub fn encode_extensions(Array[ExtEntry], profile? : ExtProfile) -> Bytes
+
+pub fn flexfec_encode(Array[Bytes]) -> Bytes
+
+pub fn flexfec_recover(Array[Bytes], Bytes, Int32) -> Bytes
+
 pub fn header_len(BytesView) -> Int32 raise RtpError
+
+pub fn unwrap_rtx(Packet, Int32, UInt32) -> Packet raise RtpError
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -15,6 +28,7 @@ pub(all) suberror RtpError {
   BadVersion(Int32)
 }
 pub impl Show for RtpError
+pub impl @moonward.ErrorClassified for RtpError
 
 // Types and methods
 pub struct BandwidthEstimator {
@@ -35,6 +49,70 @@ pub fn BandwidthEstimator::on_packet(Self, UInt32, Int64) -> Unit
 pub fn BandwidthEstimator::target_bps(Self) -> UInt64
 
 #derive(Eq, @debug.Debug)
+pub(all) enum BandwidthUsage {
+  Normal
+  Underusing
+  Overusing
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DecodeTargetIndication {
+  NotPresent
+  Discardable
+  Switch
+  Required
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DependencyDescriptor {
+  start_of_frame : Bool
+  end_of_frame : Bool
+  template_id : Int32
+  frame_number : Int32
+  spatial_id : Int32
+  temporal_id : Int32
+  ref_deltas : Array[Int32]
+}
+pub fn DependencyDescriptor::decode(BytesView) -> Self raise RtpError
+pub fn DependencyDescriptor::encode(Self) -> Bytes
+pub fn DependencyDescriptor::refs_satisfied(Self, Array[Int32]) -> Bool
+pub fn DependencyDescriptor::should_forward(Self, Int32, Int32) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExtEntry {
+  id : Int32
+  data : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ExtProfile {
+  OneByte
+  TwoByte
+}
+
+pub struct GccController {
+  min_bps : UInt64
+  max_bps : UInt64
+  mut target_bps : UInt64
+  mut delay_bps : UInt64
+  mut loss_bps : UInt64
+  mut accumulated_delay_ms : Double
+  mut smoothed_delay_ms : Double
+  mut prev_trend : Double
+  mut overuse_counter : Int32
+  mut usage : BandwidthUsage
+  samples : Array[(Double, Double)]
+  window_size : Int32
+  threshold : Double
+}
+pub fn GccController::new(initial_bps? : UInt64, min_bps? : UInt64, max_bps? : UInt64, window_size? : Int32, threshold? : Double) -> Self
+pub fn GccController::on_delay_sample(Self, Int64, Int64, Int64) -> BandwidthUsage
+pub fn GccController::on_feedback(Self, Int64, Int64, Int64, Int64, Int64) -> Unit
+pub fn GccController::on_loss(Self, Int64, Int64) -> UInt64
+pub fn GccController::target_bps(Self) -> UInt64
+pub impl CongestionController for GccController
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Header {
   marker : Bool
   payload_type : Int32
@@ -44,6 +122,48 @@ pub(all) struct Header {
   csrc : Array[UInt32]
 }
 
+pub struct JitterBuffer {
+  max_packets : Int32
+  packets : Map[Int32, Packet]
+  mut target_delay_ms : Int32
+  mut next_seq : Int32?
+  mut last_emit_ms : Int64
+}
+pub fn JitterBuffer::adapt_delay(Self, Int32) -> Unit
+pub fn JitterBuffer::len(Self) -> Int32
+pub fn JitterBuffer::new(max_packets? : Int32, target_delay_ms? : Int32) -> Self
+pub fn JitterBuffer::pop(Self) -> Packet?
+pub fn JitterBuffer::pop_frame(Self, Int64) -> JitterFrame?
+pub fn JitterBuffer::push(Self, Packet) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JitterFrame {
+  timestamp : UInt32
+  packets : Array[Packet]
+}
+
+pub struct NackGenerator {
+  mut initialized : Bool
+  mut highest_seq : Int32
+  missing : Map[Int32, Int64]
+  cooldown_us : Int64
+}
+pub fn NackGenerator::new(cooldown_us? : Int64) -> Self
+pub fn NackGenerator::on_seq(Self, Int32, Int64) -> Array[Int32]
+
+pub struct Pacer {
+  mut bitrate_bps : UInt64
+  mut budget_bytes : Double
+  mut max_burst_bytes : Double
+  mut last_ns : Int64
+  queue : Array[Bytes]
+}
+pub fn Pacer::enqueue(Self, Bytes) -> Unit
+pub fn Pacer::new(UInt64, burst_ms? : Int32) -> Self
+pub fn Pacer::pending(Self) -> Int32
+pub fn Pacer::poll(Self, Int64) -> Array[Bytes]
+pub fn Pacer::set_bitrate(Self, UInt64) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Packet {
   header : Header
@@ -51,18 +171,44 @@ pub(all) struct Packet {
 }
 pub fn Packet::decode(BytesView) -> Self raise RtpError
 pub fn Packet::encode(Self) -> Bytes
+pub fn Packet::encode_with_ext(Self, Array[ExtEntry], profile? : ExtProfile) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReportBlock {
+  ssrc : UInt32
+  fraction_lost : Byte
+  total_lost : Int32
+  last_seq : UInt32
+  jitter : UInt32
+  lsr : UInt32
+  dlsr : UInt32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum RtcpPacket {
   SenderReport(ssrc~ : UInt32, ntp_hi~ : UInt32, ntp_lo~ : UInt32, rtp_ts~ : UInt32, packets~ : UInt32, octets~ : UInt32)
   ReceiverReport(ssrc~ : UInt32)
+  ReceiverReportFull(ssrc~ : UInt32, reports~ : Array[ReportBlock])
+  Sdes(ssrc~ : UInt32, cname~ : String)
   Bye(ssrcs~ : Array[UInt32])
   Pli(sender_ssrc~ : UInt32, media_ssrc~ : UInt32)
+  Fir(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, seq_nr~ : Byte)
+  Xr(ssrc~ : UInt32, body~ : Bytes)
   Nack(sender_ssrc~ : UInt32, media_ssrc~ : UInt32, pid~ : Int32, blp~ : Int32)
   Remb(sender_ssrc~ : UInt32, media_ssrcs~ : Array[UInt32], bitrate_bps~ : UInt64)
 }
 pub fn RtcpPacket::decode(BytesView) -> Self raise RtpError
 pub fn RtcpPacket::encode(Self) -> Bytes
+
+pub struct RtxCache {
+  cap : Int32
+  entries : Map[Int32, Packet]
+  order : Array[Int32]
+  mut next_rtx_seq : Int32
+}
+pub fn RtxCache::build_rtx(Self, Int32, Int32, UInt32) -> Packet?
+pub fn RtxCache::new(cap? : Int32) -> Self
+pub fn RtxCache::put(Self, Packet) -> Unit
 
 pub struct SeqTracker {
   mut initialized : Bool
@@ -73,6 +219,29 @@ pub fn SeqTracker::estimate_index(Self, Int32) -> UInt64
 pub fn SeqTracker::new() -> Self
 pub fn SeqTracker::update(Self, Int32) -> UInt64
 
+#derive(Eq, @debug.Debug)
+pub(all) struct TwccFeedback {
+  sender_ssrc : UInt32
+  media_ssrc : UInt32
+  base_seq : Int32
+  reference_time : Int32
+  fb_pkt_count : Byte
+  statuses : Array[TwccStatus]
+}
+pub fn TwccFeedback::decode(BytesView) -> Self raise RtpError
+pub fn TwccFeedback::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TwccStatus {
+  NotReceived
+  SmallDelta(Int32)
+  LargeDelta(Int32)
+}
+
 // Type aliases
 
 // Traits
+pub(open) trait CongestionController {
+  fn on_feedback(Self, Int64, Int64, Int64, Int64, Int64) -> Unit
+  fn target_bps(Self) -> UInt64
+}

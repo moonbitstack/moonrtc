@@ -1,0 +1,112 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrtc/peer"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonrtc/dc",
+  "moonbitstack/moonrtc/ice",
+  "moonbitstack/moonrtc/rtp",
+  "moonbitstack/moonrtc/sctp",
+  "moonbitstack/moonrtc/sdp",
+  "moonbitstack/moonrtc/turn",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DtlsDriver {
+  mut state : DtlsState
+  mut last_flight : Bytes?
+  mut next_retransmit_ns : Int64?
+  rto_ns : Int64
+  mut attempts : Int32
+  max_attempts : Int32
+}
+pub fn DtlsDriver::complete(Self) -> Unit
+pub fn DtlsDriver::handle_timeout(Self, Int64) -> Bytes?
+pub fn DtlsDriver::new(rto_ns? : Int64, max_attempts? : Int32) -> Self
+pub fn DtlsDriver::poll_timeout(Self) -> Int64?
+pub fn DtlsDriver::record_flight(Self, Bytes, Int64) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DtlsState {
+  Idle
+  Handshaking
+  Established
+  Closed
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IncomingEvent {
+  StunPacket
+  RtpPacket(@rtp.Packet)
+  RtcpPacket(@rtp.RtcpPacket)
+  DataChannelEvent(@dc.ChannelEvent)
+  DtlsPacket(Bytes)
+  TurnChannelPacket(@turn.ChannelData)
+  UnknownPacket
+}
+
+pub struct Peer {
+  role : PeerRole
+  ice : @ice.Agent
+  dtls : DtlsDriver
+  config : RtcConfig
+  local_fingerprint : @sdp.Fingerprint
+  sctp : @sctp.Association
+  dc : @dc.Manager
+  mut srtp_tx : @moonbitstack/moonrtc/srtp.Context?
+  mut srtp_rx : @moonbitstack/moonrtc/srtp.Context?
+  mut state : PeerState
+}
+pub fn Peer::build_ice_check(Self, Bytes, nominate? : Bool) -> Bytes?
+pub fn Peer::close(Self) -> Unit
+pub fn Peer::create_sdp(Self) -> @sdp.SessionDesc
+pub fn Peer::handle_timeout(Self, Int64) -> Array[Bytes]
+pub fn Peer::initiate_sctp(Self) -> Bytes
+pub fn Peer::new(PeerRole, @sdp.IceCreds, @moonip.AddrPort, @sdp.Fingerprint, config? : RtcConfig) -> Self
+pub fn Peer::open_channel(Self, String) -> (@dc.DataChannel, Bytes)
+pub fn Peer::poll_timeout(Self) -> Int64?
+pub fn Peer::receive(Self, BytesView, @moonip.AddrPort) -> (Array[Bytes], Array[IncomingEvent])
+pub fn Peer::receive_sctp(Self, BytesView) -> (Array[Bytes], Array[@dc.ChannelEvent]) raise @sctp.SctpError
+pub fn Peer::send_binary(Self, Int32, Bytes) -> Bytes
+pub fn Peer::send_rtcp(Self, @rtp.RtcpPacket) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
+pub fn Peer::send_rtp(Self, @rtp.Packet) -> Bytes raise @moonbitstack/moonrtc/srtp.SrtpError
+pub fn Peer::send_text(Self, Int32, String) -> Bytes
+pub fn Peer::set_remote_sdp(Self, @sdp.SessionDesc) -> Unit
+pub fn Peer::set_srtp_keys(Self, @moonbitstack/moontls/srtp.Profile, BytesView, BytesView, BytesView, BytesView) -> Unit raise @moonbitstack/moonrtc/srtp.SrtpError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PeerRole {
+  Offerer
+  Answerer
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PeerState {
+  New
+  Connecting
+  Connected
+  Closed
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RtcConfig {
+  mtu : Int32
+  ice_ta_ns : Int64
+  gcc_min_bps : UInt64
+  gcc_max_bps : UInt64
+  sctp_rwnd : UInt32
+  rtx_cache_size : Int32
+  ice_lite : Bool
+}
+pub fn RtcConfig::default() -> Self
+pub fn RtcConfig::merge(Self, mtu? : Int32, ice_ta_ns? : Int64, gcc_min_bps? : UInt64, gcc_max_bps? : UInt64, sctp_rwnd? : UInt32, rtx_cache_size? : Int32, ice_lite? : Bool, wins? : @moonknob.Wins) -> Self
+
+// Type aliases
+
+// Traits

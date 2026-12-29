@@ -1,3 +1,7 @@
 predicate valid_rtp_pt(pt : Int) {
   pt >= 0 && pt <= 127
 }
+
+predicate bounded_bitrate(bps : Int, lo : Int, hi : Int) {
+  bps >= lo && bps <= hi
+}

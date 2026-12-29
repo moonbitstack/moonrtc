@@ -4,12 +4,15 @@ package "moonbitstack/moonrtc/stun"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonip",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn compute_userhash(String, String) -> Bytes
+
 pub fn decode(BytesView) -> Message raise StunError
 
-pub fn encode(Message, integrity_key? : BytesView, with_fingerprint? : Bool) -> Bytes
+pub fn encode(Message, integrity_key? : BytesView, integrity_sha256_key? : BytesView, with_fingerprint? : Bool) -> Bytes
 
 pub let fingerprint_xor : UInt32
 
@@ -18,6 +21,8 @@ pub let magic_cookie : UInt32
 pub fn verify_fingerprint(BytesView) -> Bool
 
 pub fn verify_integrity(BytesView, BytesView) -> Bool
+
+pub fn verify_integrity_sha256(BytesView, BytesView) -> Bool
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -28,6 +33,7 @@ pub(all) suberror StunError {
   InvalidAddress
 }
 pub impl Show for StunError
+pub impl @moonward.ErrorClassified for StunError
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -36,6 +42,9 @@ pub(all) enum Attr {
   XorMappedAddress(@moonip.AddrPort)
   Username(String)
   MessageIntegrity(Bytes)
+  MessageIntegritySha256(Bytes)
+  Userhash(Bytes)
+  PasswordAlgorithms(Bytes)
   ErrorCode(Int32, String)
   Realm(String)
   Nonce(String)
@@ -47,6 +56,7 @@ pub(all) enum Attr {
   UseCandidate
   IceControlling(UInt64)
   IceControlled(UInt64)
+  AlternateServer(@moonip.AddrPort)
   Fingerprint(UInt32)
   Software(String)
   Other(Int32, Bytes)

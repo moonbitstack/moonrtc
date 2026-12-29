@@ -172,13 +172,13 @@
             <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
             <pre data-lang="mbt"><code>let alice_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 10), 60001)
 let alice = @moonrtc.Peer::new(
-  @moonrtc.Offerer,
+  @moonrtc.PeerRole::Offerer,
   { ufrag: "alice", pwd: "alice-password-22-bytes!" },
   alice_addr,
   { alg: "sha-256", hash: "AA:BB:CC:DD" },
 )
 println("local candidates: " + alice.ice.local_candidates.length().to_string())
-println("state is New: " + (alice.state == @moonrtc.New).to_string())</code></pre>
+println("state is New: " + (alice.state == @moonrtc.PeerState::New).to_string())</code></pre>
           </figure>
           <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B01">local candidates: 1
 state is New: true</pre></div>
@@ -191,7 +191,7 @@ state is New: true</pre></div>
             <figcaption><span>MoonBit</span><button class="copy-btn" type="button" data-copy data-label="Copy">Copy</button></figcaption>
             <pre data-lang="mbt"><code>let bob_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 20), 60002)
 let bob = @moonrtc.Peer::new(
-  @moonrtc.Answerer,
+  @moonrtc.PeerRole::Answerer,
   { ufrag: "bob", pwd: "bob-password-22-bytes!!" },
   bob_addr,
   { alg: "sha-256", hash: "11:22:33:44" },
@@ -203,7 +203,7 @@ alice.set_remote_sdp(@sdp.parse(answer))
 println(offer)
 println("--- answer ---")
 println(answer)
-let connecting = alice.state == @moonrtc.Connecting &amp;&amp; bob.state == @moonrtc.Connecting
+let connecting = alice.state == @moonrtc.PeerState::Connecting &amp;&amp; bob.state == @moonrtc.PeerState::Connecting
 println("peers connecting: " + connecting.to_string())</code></pre>
           </figure>
           <div class="output-plate"><span class="plate-label">Output</span><pre data-out="B02">v=0
@@ -490,7 +490,7 @@ let srtp_wire = alice.send_rtp(media_packet)
 let (_, media_events) = bob.receive(srtp_wire, alice_addr)
 println("srtp wire=" + srtp_wire.length().to_string() + " bytes, events=" + media_events.length().to_string())
 let decoded_media = match media_events[0] {
-  @moonrtc.RtpPacket(p) =&gt; @utf8.decode_lossy(p.payload)
+  @moonrtc.IncomingEvent::RtpPacket(p) =&gt; @utf8.decode_lossy(p.payload)
   _ =&gt; "unexpected"
 }
 println("bob decoded payload: " + decoded_media)</code></pre>
@@ -616,7 +616,7 @@ rtcp flag: sr=true rtp=false</pre></div>
         </ul>
       </div>
       <button class="fab fab-version" type="button" data-fab-toggle="fab-version" aria-expanded="false" aria-controls="fab-version" aria-label="Module version" data-i18n-aria="fab.version">
-        <span><span class="fab-version-long" data-i18n="fab.version">Module version</span><span class="fab-version-long">: </span><strong><!-- version -->0.3.1<!-- /version --></strong></span>
+        <span><span class="fab-version-long" data-i18n="fab.version">Module version</span><span class="fab-version-long">: </span><strong><!-- version -->0.4.0<!-- /version --></strong></span>
         <svg class="fab-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
       </button>
     </div>

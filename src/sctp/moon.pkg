@@ -1,6 +1,7 @@
-// RFC 4960 & RFC 8261 Stream Control Transmission Protocol (SCTP over DTLS):
+// RFC 9260, RFC 8261 & RFC 6525 Stream Control Transmission Protocol (SCTP over DTLS):
 // https://datatracker.ietf.org/doc/html/rfc8261
 import {
   "moonbitstack/mooncrypt/sum/crc32",
   "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonward",
 }

@@ -59,7 +59,7 @@ Create an offerer, generate its DataChannel offer, and parse it back:
 ```mbt
 let alice_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 10), 60001)
 let alice = @moonrtc.Peer::new(
-  @moonrtc.Offerer,
+  @moonrtc.PeerRole::Offerer,
   { ufrag: "alice", pwd: "alice-password-22-bytes!" },
   alice_addr,
   { alg: "sha-256", hash: "AA:BB:CC:DD" },
@@ -98,7 +98,7 @@ Finish the WebRTC loopback: exchange SDP, exchange a STUN check, complete the SC
 ```mbt
 let bob_addr = @moonip.AddrPort::new(@moonip.Addr::v4(203, 0, 113, 20), 60002)
 let bob = @moonrtc.Peer::new(
-  @moonrtc.Answerer,
+  @moonrtc.PeerRole::Answerer,
   { ufrag: "bob", pwd: "bob-password-22-bytes!!" },
   bob_addr,
   { alg: "sha-256", hash: "11:22:33:44" },

@@ -12,6 +12,7 @@ fn sdp_error_text(error : @sdp.SdpError) -> String {
   match error {
     @sdp.MalformedLine(line) => "malformed line: " + line
     @sdp.InvalidValue(value) => "invalid value: " + value
+    @sdp.InvalidState(state) => "invalid state: " + state
   }
 }
 
@@ -55,10 +56,10 @@ fn sctp_error_text(error : @sctp.SctpError) -> String {
 ///|
 fn peer_state_name(state : @rtc.PeerState) -> String {
   match state {
-    @rtc.New => "New"
-    @rtc.Connecting => "Connecting"
-    @rtc.Connected => "Connected"
-    @rtc.Closed => "Closed"
+    @rtc.PeerState::New => "New"
+    @rtc.PeerState::Connecting => "Connecting"
+    @rtc.PeerState::Connected => "Connected"
+    @rtc.PeerState::Closed => "Closed"
   }
 }
 
@@ -101,13 +102,13 @@ fn addr_text(ap : @moonip.AddrPort) -> String {
 ///|
 fn event_name(event : @rtc.IncomingEvent) -> String {
   match event {
-    @rtc.StunPacket => "StunPacket"
-    @rtc.RtpPacket(_) => "RtpPacket"
-    @rtc.RtcpPacket(_) => "RtcpPacket"
-    @rtc.DataChannelEvent(_) => "DataChannelEvent"
-    @rtc.DtlsPacket(_) => "DtlsPacket"
-    @rtc.TurnChannelPacket(_) => "TurnChannelPacket"
-    @rtc.UnknownPacket => "UnknownPacket"
+    @rtc.IncomingEvent::StunPacket => "StunPacket"
+    @rtc.IncomingEvent::RtpPacket(_) => "RtpPacket"
+    @rtc.IncomingEvent::RtcpPacket(_) => "RtcpPacket"
+    @rtc.IncomingEvent::DataChannelEvent(_) => "DataChannelEvent"
+    @rtc.IncomingEvent::DtlsPacket(_) => "DtlsPacket"
+    @rtc.IncomingEvent::TurnChannelPacket(_) => "TurnChannelPacket"
+    @rtc.IncomingEvent::UnknownPacket => "UnknownPacket"
   }
 }
 
@@ -244,8 +245,8 @@ fn sdp_negotiate_impl(
   let creds_b : @sdp.IceCreds = { ufrag: b_ufrag, pwd: b_pwd, }
   let fp_a : @sdp.Fingerprint = { alg: "sha-256", hash: "AA:11", }
   let fp_b : @sdp.Fingerprint = { alg: "sha-256", hash: "BB:22", }
-  let p_a = @rtc.Peer::new(@rtc.Offerer, creds_a, addr_a, fp_a)
-  let p_b = @rtc.Peer::new(@rtc.Answerer, creds_b, addr_b, fp_b)
+  let p_a = @rtc.Peer::new(@rtc.PeerRole::Offerer, creds_a, addr_a, fp_a)
+  let p_b = @rtc.Peer::new(@rtc.PeerRole::Answerer, creds_b, addr_b, fp_b)
   let offer_desc = p_a.create_sdp()
   let offer_text = @sdp.encode(offer_desc)
   let parsed_offer = try @sdp.parse(offer_text) catch {
@@ -286,6 +287,11 @@ fn attr_parts(attr : @stun.Attr) -> (String, String, String) {
     @stun.Username(s) => ("USERNAME", s, s.length().to_string() + " bytes")
     @stun.MessageIntegrity(b) =>
       ("MESSAGE-INTEGRITY", hex_of(b), "HMAC-SHA1, 20 bytes")
+    @stun.MessageIntegritySha256(b) =>
+      ("MESSAGE-INTEGRITY-SHA256", hex_of(b), "HMAC-SHA256, 32 bytes")
+    @stun.Userhash(b) => ("USERHASH", hex_of(b), "SHA-256, 32 bytes")
+    @stun.PasswordAlgorithms(b) =>
+      ("PASSWORD-ALGORITHMS", hex_of(b), b.length().to_string() + " bytes")
     @stun.ErrorCode(code, reason) =>
       ("ERROR-CODE", code.to_string() + " " + reason, "")
     @stun.Realm(s) => ("REALM", s, s.length().to_string() + " bytes")
@@ -305,6 +311,8 @@ fn attr_parts(attr : @stun.Attr) -> (String, String, String) {
     @stun.Fingerprint(v) =>
       ("FINGERPRINT", "0x" + hex_of_u32(v), "CRC-32 XOR 0x5354554e")
     @stun.Software(s) => ("SOFTWARE", s, s.length().to_string() + " bytes")
+    @stun.AlternateServer(ap) =>
+      ("ALTERNATE-SERVER", addr_text(ap), "IPv4/IPv6")
     @stun.Other(t, v) =>
       ("ATTR 0x" + hex4(t), hex_of(v), v.length().to_string() + " bytes")
   }
@@ -468,13 +476,13 @@ fn ice_punch_impl(
       )
   }
   let p_a = @rtc.Peer::new(
-    @rtc.Offerer,
+    @rtc.PeerRole::Offerer,
     { ufrag: a_ufrag, pwd: a_pwd, },
     addr_a,
     { alg: "sha-256", hash: "AA:11", },
   )
   let p_b = @rtc.Peer::new(
-    @rtc.Answerer,
+    @rtc.PeerRole::Answerer,
     { ufrag: b_ufrag, pwd: b_pwd, },
     addr_b,
     { alg: "sha-256", hash: "BB:22", },
@@ -1056,6 +1064,7 @@ fn chunk_type_name(chunk : @sctp.Chunk) -> String {
     @sctp.ShutdownAck => "SHUTDOWN ACK"
     @sctp.CookieEcho(..) => "COOKIE ECHO"
     @sctp.CookieAck => "COOKIE ACK"
+    @sctp.Reconfig(..) => "RE-CONFIG"
     @sctp.ForwardTsn(..) => "FORWARD TSN"
   }
 }
@@ -1074,6 +1083,7 @@ fn chunk_type_code(chunk : @sctp.Chunk) -> Int32 {
     @sctp.ShutdownAck => 8
     @sctp.CookieEcho(..) => 10
     @sctp.CookieAck => 11
+    @sctp.Reconfig(..) => 130
     @sctp.ForwardTsn(..) => 192
   }
 }
@@ -1245,6 +1255,16 @@ fn chunk_body_fields(
           "State Cookie",
           hex_of(cookie),
           @utf8.decode_lossy(cookie),
+        ),
+      ]
+    @sctp.Reconfig(stream_ids~) =>
+      [
+        field_json(
+          off + 4,
+          wire.length() - (off + 4),
+          "Stream reset IDs",
+          stream_ids.length().to_string(),
+          "RFC 6525 RE-CONFIG",
         ),
       ]
     @sctp.Sack(cum_tsn_ack~, a_rwnd~) =>
@@ -1587,13 +1607,13 @@ fn sctp_lab_impl(label_in : String, text_in : String) -> String {
     None => return err_json("loopback address failed to parse")
   }
   let p_a = @rtc.Peer::new(
-    @rtc.Offerer,
+    @rtc.PeerRole::Offerer,
     { ufrag: "ua", pwd: "pwd-a-22-bytes-minimum!", },
     addr_a,
     { alg: "sha-256", hash: "AA:11", },
   )
   let p_b = @rtc.Peer::new(
-    @rtc.Answerer,
+    @rtc.PeerRole::Answerer,
     { ufrag: "ub", pwd: "pwd-b-22-bytes-minimum!", },
     addr_b,
     { alg: "sha-256", hash: "BB:22", },

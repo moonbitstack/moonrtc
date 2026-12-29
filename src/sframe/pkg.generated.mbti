@@ -1,0 +1,68 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrtc/sframe"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonward",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SframeError {
+  InvalidKey
+  InvalidFrame
+  AuthFailed
+}
+pub impl Show for SframeError
+pub impl @moonward.ErrorClassified for SframeError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CipherSuite {
+  Aes128GcmSha256
+  Aes256GcmSha512
+  Aes128CtrHmacSha256
+}
+
+pub struct Context {
+  suite : CipherSuite
+  ratchet : &KeyRatchet
+  mut counter : UInt64
+}
+pub fn Context::new(CipherSuite, &KeyRatchet) -> Self
+pub fn Context::protect_frame(Self, UInt64, BytesView, meta? : BytesView) -> Bytes raise SframeError
+pub fn Context::unprotect_frame(Self, BytesView, meta? : BytesView) -> Bytes raise SframeError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Header {
+  kid : UInt64
+  ctr : UInt64
+}
+pub fn Header::decode(BytesView) -> (Self, Int32) raise SframeError
+pub fn Header::encode(Self) -> Bytes
+
+pub struct HkdfKeyRatchet {
+  base_secret : Bytes
+  key_len : Int32
+  salt_len : Int32
+}
+pub fn HkdfKeyRatchet::key_for(Self, UInt64) -> (Bytes, Bytes)
+pub fn HkdfKeyRatchet::new(Bytes, key_len? : Int32, salt_len? : Int32) -> Self
+pub impl KeyRatchet for HkdfKeyRatchet
+
+pub struct StaticKeyRatchet {
+  key : Bytes
+  salt : Bytes
+}
+pub fn StaticKeyRatchet::key_for(Self, UInt64) -> (Bytes, Bytes)
+pub fn StaticKeyRatchet::new(Bytes, Bytes) -> Self
+pub impl KeyRatchet for StaticKeyRatchet
+
+// Type aliases
+
+// Traits
+pub(open) trait KeyRatchet {
+  fn key_for(Self, UInt64) -> (Bytes, Bytes)
+}

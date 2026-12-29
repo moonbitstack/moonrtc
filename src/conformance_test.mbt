@@ -8,13 +8,13 @@ test "WebRTC end-to-end loopback: SDP + simulcast RID + ICE + SRTP/SRTCP REMB + 
   let fp_a : @sdp.Fingerprint = { alg: "sha-256", hash: "AA:BB:CC:DD", }
   let fp_b : @sdp.Fingerprint = { alg: "sha-256", hash: "11:22:33:44", }
   let peer_a = @moonrtc.Peer::new(
-    Offerer,
+    @moonrtc.PeerRole::Offerer,
     { ufrag: "ufrgA", pwd: "password-alpha-0123456789", },
     addr_a,
     fp_a,
   )
   let peer_b = @moonrtc.Peer::new(
-    Answerer,
+    @moonrtc.PeerRole::Answerer,
     { ufrag: "ufrgB", pwd: "password-bravo-0123456789", },
     addr_b,
     fp_b,
@@ -38,12 +38,12 @@ test "WebRTC end-to-end loopback: SDP + simulcast RID + ICE + SRTP/SRTCP REMB + 
     None => fail("missing ICE check")
   }
   let (b_out, b_evs) = peer_b.receive(stun_req, addr_a)
-  assert_eq(b_evs, [@moonrtc.StunPacket])
+  assert_eq(b_evs, [@moonrtc.IncomingEvent::StunPacket])
   assert_eq(b_out.length(), 1)
   let (_, a_evs) = peer_a.receive(b_out[0], addr_b)
-  assert_eq(a_evs, [@moonrtc.StunPacket])
-  assert_eq(peer_a.state, @moonrtc.Connected)
-  assert_eq(peer_b.state, @moonrtc.Connected)
+  assert_eq(a_evs, [@moonrtc.IncomingEvent::StunPacket])
+  assert_eq(peer_a.state, @moonrtc.PeerState::Connected)
+  assert_eq(peer_b.state, @moonrtc.PeerState::Connected)
 
   // 3. SRTP / SRTCP media + REMB feedback exchange
   let key_ab = b"\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"
@@ -66,7 +66,7 @@ test "WebRTC end-to-end loopback: SDP + simulcast RID + ICE + SRTP/SRTCP REMB + 
   }
   let protected_rtp = peer_a.send_rtp(media_pkt)
   let (_, b_rtp_evs) = peer_b.receive(protected_rtp, addr_a)
-  assert_eq(b_rtp_evs, [@moonrtc.RtpPacket(media_pkt)])
+  assert_eq(b_rtp_evs, [@moonrtc.IncomingEvent::RtpPacket(media_pkt)])
 
   let bwe = @rtp.BandwidthEstimator::new(initial_bps=600_000UL)
   bwe.on_packet(90000U, 1000L)
@@ -76,7 +76,9 @@ test "WebRTC end-to-end loopback: SDP + simulcast RID + ICE + SRTP/SRTCP REMB + 
   let (_, a_rtcp_evs) = peer_a.receive(protected_rtcp, addr_b)
   assert_eq(a_rtcp_evs.length(), 1)
   match a_rtcp_evs[0] {
-    @moonrtc.RtcpPacket(@rtp.Remb(sender_ssrc~, media_ssrcs~, bitrate_bps~)) => {
+    @moonrtc.IncomingEvent::RtcpPacket(
+      @rtp.Remb(sender_ssrc~, media_ssrcs~, bitrate_bps~),
+    ) => {
       assert_eq(sender_ssrc, 0xcafebabeU)
       assert_eq(media_ssrcs, [0xdeadbeefU])
       assert_true(bitrate_bps >= 600_000UL)
@@ -113,6 +115,9 @@ test "WebRTC end-to-end loopback: SDP + simulcast RID + ICE + SRTP/SRTCP REMB + 
   })
   let (_, turn_evs) = peer_a.receive(turn_wire, addr_b)
   assert_eq(turn_evs, [
-    @moonrtc.TurnChannelPacket({ channel: 0x4005, payload: b"relay-payload", }),
+    @moonrtc.IncomingEvent::TurnChannelPacket({
+      channel: 0x4005,
+      payload: b"relay-payload",
+    }),
   ])
 }

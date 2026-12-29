@@ -1,0 +1,113 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrtc/codec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonward",
+}
+
+// Values
+pub fn is_opus_dtx(BytesView) -> Bool
+
+pub fn parse_opus_toc(BytesView) -> OpusToc raise CodecError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CodecError {
+  Truncated
+  InvalidPayload
+}
+pub impl Show for CodecError
+pub impl @moonward.ErrorClassified for CodecError
+
+// Types and methods
+pub struct Av1Depayloader {
+  buf : Array[Byte]
+}
+pub fn Av1Depayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn Av1Depayloader::new() -> Self
+pub impl Depayloader for Av1Depayloader
+
+pub struct Av1Payloader(Unit)
+pub fn Av1Payloader::new() -> Self
+pub fn Av1Payloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for Av1Payloader
+
+pub struct G711Payloader(Unit)
+pub fn G711Payloader::new() -> Self
+pub fn G711Payloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for G711Payloader
+
+pub struct H264Depayloader {
+  buf : Array[Byte]
+}
+pub fn H264Depayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn H264Depayloader::new() -> Self
+pub impl Depayloader for H264Depayloader
+
+pub struct H264Payloader(Unit)
+pub fn H264Payloader::new() -> Self
+pub fn H264Payloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for H264Payloader
+
+pub struct HevcDepayloader {
+  buf : Array[Byte]
+}
+pub fn HevcDepayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn HevcDepayloader::new() -> Self
+pub impl Depayloader for HevcDepayloader
+
+pub struct HevcPayloader(Unit)
+pub fn HevcPayloader::new() -> Self
+pub fn HevcPayloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for HevcPayloader
+
+pub struct OpusDepayloader(Unit)
+pub fn OpusDepayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn OpusDepayloader::new() -> Self
+pub impl Depayloader for OpusDepayloader
+
+pub struct OpusPayloader(Unit)
+pub fn OpusPayloader::new() -> Self
+pub fn OpusPayloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for OpusPayloader
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpusToc {
+  config : Int32
+  stereo : Bool
+  frame_code : Int32
+}
+
+pub struct Vp8Depayloader(Unit)
+pub fn Vp8Depayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn Vp8Depayloader::new() -> Self
+pub impl Depayloader for Vp8Depayloader
+
+pub struct Vp8Payloader(Unit)
+pub fn Vp8Payloader::new() -> Self
+pub fn Vp8Payloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for Vp8Payloader
+
+pub struct Vp9Depayloader {
+  buf : Array[Byte]
+}
+pub fn Vp9Depayloader::depayload(Self, BytesView) -> Bytes? raise CodecError
+pub fn Vp9Depayloader::new() -> Self
+pub impl Depayloader for Vp9Depayloader
+
+pub struct Vp9Payloader(Unit)
+pub fn Vp9Payloader::new() -> Self
+pub fn Vp9Payloader::payload(Self, BytesView, Int32) -> Array[Bytes]
+pub impl Payloader for Vp9Payloader
+
+// Type aliases
+
+// Traits
+pub(open) trait Depayloader {
+  fn depayload(Self, BytesView) -> Bytes? raise CodecError
+}
+
+pub(open) trait Payloader {
+  fn payload(Self, BytesView, Int32) -> Array[Bytes]
+}

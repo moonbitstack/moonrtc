@@ -1,0 +1,5 @@
+// Transport abstraction and Sans-I/O event loop runner for moonrtc Peer:
+import {
+  "moonbitstack/moonip",
+  "moonbitstack/moonrtc/peer",
+}

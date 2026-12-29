@@ -10,11 +10,15 @@ import {
 // Values
 pub fn allocate_request(Bytes, lifetime? : UInt32) -> @stun.Message
 
+pub fn allocate_tcp_request(Bytes, lifetime? : UInt32) -> @stun.Message
+
 pub fn create_permission_request(Bytes, @moonip.AddrPort) -> @stun.Message
 
 pub fn decode_channel_data(BytesView) -> ChannelData?
 
 pub fn encode_channel_data(ChannelData) -> Bytes
+
+pub fn frame_encode(BytesView) -> Bytes
 
 pub fn long_term_key(String, String, String) -> Bytes
 
@@ -63,6 +67,19 @@ pub(all) enum ClientState {
   Challenged
   Allocated
   Closed
+}
+
+pub struct FrameDecoder {
+  buf : Array[Byte]
+}
+pub fn FrameDecoder::feed(Self, BytesView) -> Array[Bytes]
+pub fn FrameDecoder::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TurnTransport {
+  Udp
+  Tcp
+  Tls
 }
 
 // Type aliases

@@ -4,9 +4,12 @@ package "moonbitstack/moonrtc/srtp"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonrtc/rtp",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn crypt_ext_header(BytesView, Bytes, UInt32, UInt64, BytesView) -> Bytes raise SrtpError
+
 pub fn derive_key(BytesView, BytesView, Byte, Int32) -> Bytes raise SrtpError
 
 pub fn derive_session_keys(@moonbitstack/moontls/srtp.Profile, BytesView, BytesView, is_srtcp? : Bool) -> SessionKeys raise SrtpError
@@ -20,6 +23,7 @@ pub(all) suberror SrtpError {
   Replay
 }
 pub impl Show for SrtpError
+pub impl @moonward.ErrorClassified for SrtpError
 
 // Types and methods
 pub struct Context {
@@ -27,20 +31,35 @@ pub struct Context {
   rtp_keys : SessionKeys
   rtcp_keys : SessionKeys
   tracker : @rtp.SeqTracker
+  rtp_replay : ReplayWindow
+  rtcp_replay : ReplayWindow
   mut srtcp_index : UInt32
+  mut encrypt_header_ext : Bool
 }
 pub fn Context::from_dtls_keys(@moonbitstack/moontls/srtp.Profile, @moonbitstack/moontls/srtp.Keys, Bool) -> Self raise SrtpError
 pub fn Context::new(@moonbitstack/moontls/srtp.Profile, BytesView, BytesView) -> Self raise SrtpError
 pub fn Context::protect_rtcp(Self, BytesView) -> Bytes raise SrtpError
 pub fn Context::protect_rtp(Self, BytesView) -> Bytes raise SrtpError
+pub fn Context::set_header_ext_encryption(Self, Bool) -> Unit
 pub fn Context::unprotect_rtcp(Self, BytesView) -> Bytes raise SrtpError
 pub fn Context::unprotect_rtp(Self, BytesView) -> Bytes raise SrtpError
+
+pub struct ReplayWindow {
+  mut initialized : Bool
+  mut max_index : UInt64
+  mut bitmap_lo : UInt64
+  mut bitmap_hi : UInt64
+}
+pub fn ReplayWindow::accept(Self, UInt64) -> Unit
+pub fn ReplayWindow::check(Self, UInt64) -> Bool
+pub fn ReplayWindow::new() -> Self
 
 #derive(Eq, @debug.Debug)
 pub struct SessionKeys {
   cipher_key : Bytes
   auth_key : Bytes
   cipher_salt : Bytes
+  ext_key : Bytes
 }
 
 // Type aliases

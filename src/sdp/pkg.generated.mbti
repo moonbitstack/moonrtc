@@ -3,12 +3,15 @@ package "moonbitstack/moonrtc/sdp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonward",
 }
 
 // Values
 pub fn data_channel_sdp(IceCreds, Fingerprint, SetupRole, candidates? : Array[CandidateLine], mid? : String) -> SessionDesc
 
 pub fn encode(SessionDesc) -> String
+
+pub fn negotiate_codecs(MediaDesc, MediaDesc) -> Array[(Int32, String)]
 
 pub fn parse(StringView) -> SessionDesc raise SdpError
 
@@ -17,8 +20,10 @@ pub fn parse(StringView) -> SessionDesc raise SdpError
 pub(all) suberror SdpError {
   MalformedLine(String)
   InvalidValue(String)
+  InvalidState(String)
 }
 pub impl Show for SdpError
+pub impl @moonward.ErrorClassified for SdpError
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -33,6 +38,12 @@ pub(all) struct CandidateLine {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct ExtMap {
+  id : Int32
+  uri : String
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Fingerprint {
   alg : String
   hash : String
@@ -43,6 +54,18 @@ pub(all) struct IceCreds {
   ufrag : String
   pwd : String
 }
+
+pub struct JsepSession {
+  mut state : SignalingState
+  mut local_desc : SessionDesc?
+  mut remote_desc : SessionDesc?
+}
+pub fn JsepSession::close(Self) -> Unit
+pub fn JsepSession::new() -> Self
+pub fn JsepSession::set_local_answer(Self, SessionDesc) -> Unit raise SdpError
+pub fn JsepSession::set_local_offer(Self, SessionDesc) -> Unit raise SdpError
+pub fn JsepSession::set_remote_answer(Self, SessionDesc) -> Unit raise SdpError
+pub fn JsepSession::set_remote_offer(Self, SessionDesc) -> Unit raise SdpError
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MediaDesc {
@@ -59,6 +82,9 @@ pub(all) struct MediaDesc {
   fmtps : Array[(Int32, String)]
   attrs : Array[(String, String)]
 }
+pub fn MediaDesc::extmaps(Self) -> Array[ExtMap]
+pub fn MediaDesc::msids(Self) -> Array[String]
+pub fn MediaDesc::rtx_groups(Self) -> Array[(UInt32, UInt32)]
 pub fn MediaDesc::simulcast_rids(Self) -> Array[(String, String)]
 
 #derive(Eq, @debug.Debug)
@@ -80,6 +106,14 @@ pub(all) enum SetupRole {
   Passive
 }
 pub impl Show for SetupRole
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SignalingState {
+  Stable
+  HaveLocalOffer
+  HaveRemoteOffer
+  Closed
+}
 
 // Type aliases
 

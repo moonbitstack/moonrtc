@@ -1,0 +1,44 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrtc/net"
+
+import {
+  "moonbitstack/moonip",
+  "moonbitstack/moonrtc/peer",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MemoryTransport {
+  local_addr : @moonip.AddrPort
+  inbox : Array[(@moonip.AddrPort, Bytes)]
+  outbox : Array[(@moonip.AddrPort, Bytes)]
+  mut closed : Bool
+}
+pub fn MemoryTransport::close(Self) -> Unit
+pub fn MemoryTransport::drain_outbox(Self) -> Array[(@moonip.AddrPort, Bytes)]
+pub fn MemoryTransport::inject(Self, @moonip.AddrPort, Bytes) -> Unit
+pub fn MemoryTransport::new(@moonip.AddrPort) -> Self
+pub fn MemoryTransport::recv_from(Self) -> (@moonip.AddrPort, Bytes)?
+pub fn MemoryTransport::send_to(Self, @moonip.AddrPort, Bytes) -> Unit
+pub impl RtcTransport for MemoryTransport
+
+pub struct RtcLoop {
+  peer : @peer.Peer
+  transport : &RtcTransport
+  mut closed : Bool
+}
+pub fn RtcLoop::close(Self) -> Unit
+pub fn RtcLoop::new(@peer.Peer, &RtcTransport) -> Self
+pub fn RtcLoop::step(Self, Int64) -> Array[@peer.IncomingEvent]
+
+// Type aliases
+
+// Traits
+pub(open) trait RtcTransport {
+  fn send_to(Self, @moonip.AddrPort, Bytes) -> Unit
+  fn recv_from(Self) -> (@moonip.AddrPort, Bytes)?
+  fn close(Self) -> Unit
+}

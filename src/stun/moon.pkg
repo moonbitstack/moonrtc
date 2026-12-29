@@ -2,9 +2,11 @@
 // https://datatracker.ietf.org/doc/html/rfc8489
 import {
   "moonbitstack/mooncrypt/hash/sha1",
+  "moonbitstack/mooncrypt/hash/sha2",
   "moonbitstack/mooncrypt/mac/hmac",
   "moonbitstack/mooncrypt/sum/crc32",
   "moonbitstack/moonip",
   "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonward",
   "moonbitlang/core/encoding/utf8",
 }

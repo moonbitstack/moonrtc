@@ -4,13 +4,13 @@ fn main {
     let addr_a = @moonip.AddrPort::new(@moonip.Addr::v4(127, 0, 0, 1), 60001)
     let addr_b = @moonip.AddrPort::new(@moonip.Addr::v4(127, 0, 0, 1), 60002)
     let a = @moonrtc.Peer::new(
-      @moonrtc.Offerer,
+      @moonrtc.PeerRole::Offerer,
       { ufrag: "ua", pwd: "pwd-a-22-bytes-minimum!", },
       addr_a,
       { alg: "sha-256", hash: "AA:11", },
     )
     let b = @moonrtc.Peer::new(
-      @moonrtc.Answerer,
+      @moonrtc.PeerRole::Answerer,
       { ufrag: "ub", pwd: "pwd-b-22-bytes-minimum!", },
       addr_b,
       { alg: "sha-256", hash: "BB:22", },

@@ -1,0 +1,54 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonrtc/sfu"
+
+import {
+  "moonbitstack/moonrtc/rtp",
+}
+
+// Values
+pub fn parse_audio_level(Byte) -> (Bool, Int32)
+
+// Errors
+
+// Types and methods
+pub struct Router {
+  subscribers : Array[Subscriber]
+  speaker_levels : Map[String, Int32]
+  pli_cooldown_ms : Int64
+}
+pub fn Router::active_speaker(Self) -> String?
+pub fn Router::add_subscriber(Self, Subscriber) -> Unit
+pub fn Router::allow_pli(Self, String, Int64) -> Bool
+pub fn Router::forward(Self, @rtp.Packet, dd? : @rtp.DependencyDescriptor) -> Array[(String, @rtp.Packet)]
+pub fn Router::new(pli_cooldown_ms? : Int64) -> Self
+pub fn Router::update_audio_level(Self, String, Int32) -> Unit
+
+pub struct SsrcRewriter {
+  out_ssrc : UInt32
+  mut initialized : Bool
+  mut last_in_ssrc : UInt32
+  mut last_in_seq : Int32
+  mut last_in_ts : UInt32
+  mut last_out_seq : Int32
+  mut last_out_ts : UInt32
+  mut seq_offset : Int32
+  mut ts_offset : UInt32
+}
+pub fn SsrcRewriter::new(UInt32) -> Self
+pub fn SsrcRewriter::rewrite(Self, @rtp.Packet) -> @rtp.Packet
+
+pub struct Subscriber {
+  id : String
+  rewriter : SsrcRewriter
+  mut target_spatial : Int32
+  mut target_temporal : Int32
+  mut active_ssrc : UInt32?
+  mut last_pli_ms : Int64
+}
+pub fn Subscriber::new(String, UInt32, target_spatial? : Int32, target_temporal? : Int32) -> Self
+pub fn Subscriber::select_layer(Self, Int32, Int32) -> Unit
+pub fn Subscriber::switch_ssrc(Self, UInt32) -> Unit
+
+// Type aliases
+
+// Traits

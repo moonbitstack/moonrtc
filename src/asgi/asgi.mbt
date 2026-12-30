@@ -64,6 +64,8 @@ pub fn signaling_to_asgi(
           }
         }
       }
+      @asgi_spec.WebTransport(_) =>
+        send(@asgi_spec.WebTransportReject(status=404, headers=[]))
     }
   }
 }
